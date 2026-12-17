@@ -9,3 +9,5 @@ GitHub **Actions** tab → **Build APK** → ပြီးဆုံးသော r
 ၁။ Nara TTS app ထဲမှာ အသံ (Shoon/Thazin/Ko Banyar/Htet Myat) ကို download လုပ်ပါ (internet တစ်ခါ၊ 181 MB ခန့်)။
 ၂။ ဖုန်း Settings → Text-to-speech မှာ "Nara TTS" ကို engine ရွေးပါ။
 ၃။ Language: Burmese ရွေးပါ။ ပြီးရင် offline မြန်မာအသံ ဖတ်ပြပါမယ်။
+
+Build: GitHub Actions (Build APK workflow).
