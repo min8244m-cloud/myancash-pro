@@ -5,7 +5,11 @@ import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
+import android.content.res.Configuration;
+import android.graphics.Color;
+import android.os.Build;
 import android.os.Bundle;
+import android.view.View;
 import android.provider.Settings;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
@@ -52,6 +56,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         });
         web = new WebView(this);
         setContentView(web);
+        applyAppearanceChrome(initialAppearance());
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
@@ -155,11 +160,46 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         }
 
         @JavascriptInterface
+        public void setAppearance(final String mode) {
+            runOnUiThread(() -> applyAppearanceChrome(mode));
+        }
+
+        @JavascriptInterface
         public String loadSettings() {
             String v = getSharedPreferences("thuta", MODE_PRIVATE)
                     .getString("settings", "{}");
             return v == null ? "{}" : v;
         }
+    }
+
+    private String initialAppearance() {
+        String json = getSharedPreferences("thuta", MODE_PRIVATE)
+                .getString("settings", "{}");
+        if (json == null) json = "{}";
+        if (json.contains("\"mode\":\"light\"") || json.contains("\"light\":true")) return "light";
+        if (json.contains("\"mode\":\"system\"")) {
+            int night = getResources().getConfiguration().uiMode
+                    & Configuration.UI_MODE_NIGHT_MASK;
+            return night == Configuration.UI_MODE_NIGHT_YES ? "dark" : "light";
+        }
+        return "dark";
+    }
+
+    private void applyAppearanceChrome(String mode) {
+        boolean light = "light".equals(mode);
+        int bg = light ? Color.parseColor("#F7F2E7") : Color.parseColor("#090C0B");
+        if (web != null) web.setBackgroundColor(bg);
+        getWindow().setStatusBarColor(bg);
+        getWindow().setNavigationBarColor(bg);
+        int flags = getWindow().getDecorView().getSystemUiVisibility();
+        if (light) {
+            flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+            if (Build.VERSION.SDK_INT >= 26) flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+        } else {
+            flags &= ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+            if (Build.VERSION.SDK_INT >= 26) flags &= ~View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+        }
+        getWindow().getDecorView().setSystemUiVisibility(flags);
     }
 
     @Override

@@ -7,7 +7,24 @@
     
     <!-- PWA & App-like Meta -->
     <meta name="description" content="ဘဝရဲ့ Domain ၂၂ ခုအတွက် အကောင်းဆုံးစာအုပ် ၁၁၀ အုပ်ကို အဆင့်လိုက် စနစ်တကျ ဖတ်ရှုလေ့လာနိုင်မယ့် Curated Reading Roadmap။ ဖုန်း TTS ဖြင့် မြန်မာလို အနှစ်ချုပ် နားထောင်နိုင်သည်။">
-    <meta name="theme-color" content="#090c0b">
+    <meta name="theme-color" id="meta-theme-color" content="#090c0b">
+    <script>
+    /* Appearance: apply before first paint (no flash) */
+    (function(){var mode='dark';try{var st=JSON.parse(localStorage.getItem('thuta_app_settings_v2')||'{}');
+      mode=st.mode||(st.light?'light':'dark');}catch(e){}
+      if(['dark','light','system'].indexOf(mode)<0)mode='dark';
+      var resolved=mode==='system'?(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):mode;
+      var h=document.documentElement;h.dataset.appearance=mode;h.dataset.mode=resolved;
+      h.classList.toggle('dark',resolved==='dark');h.style.colorScheme=resolved;
+      var m=document.getElementById('meta-theme-color');if(m)m.content=resolved==='light'?'#f7f2e7':'#090c0b';
+      window.__appearance={mode:mode,resolved:resolved};})();
+    </script>
+    <style id="appearance-vars">
+    :root,html[data-mode="dark"]{color-scheme:dark;--bg-main:9 12 11;--bg-surface:15 20 18;--bg-card:20 27 24;--bg-card-hover:26 36 32;--border-subtle:34 46 41;--emerald-accent:16 185 129;--emerald-light:52 211 153;--gold-accent:245 158 11;--gold-light:251 191 36;--text-main:#f3f4f6;--text-soft:#d7e0da;--text-muted:#9ca3af;--bar-color:#12201a;--glass-bg:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02));--glass-border:rgba(255,255,255,.09);--row-bg:rgba(255,255,255,.04);--row-border:rgba(255,255,255,.07)}
+    html[data-mode="light"]{color-scheme:light;--bg-main:247 242 231;--bg-surface:255 250 240;--bg-card:255 255 255;--bg-card-hover:241 233 216;--border-subtle:227 217 198;--emerald-accent:5 150 105;--emerald-light:4 120 87;--gold-accent:217 119 6;--gold-light:180 83 9;--text-main:#1c2a23;--text-soft:#3d4f45;--text-muted:#5f6f66;--bar-color:#ffffff;--glass-bg:linear-gradient(145deg,rgba(255,255,255,.92),rgba(255,250,240,.75));--glass-border:rgba(120,100,60,.16);--row-bg:rgba(28,42,35,.045);--row-border:rgba(28,42,35,.09)}
+    html{background:rgb(var(--bg-main))}
+    body{background-color:rgb(var(--bg-main))!important;color:var(--text-main)!important;transition:background-color .35s ease,color .35s ease}
+    </style>
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Thuta Library">
@@ -27,15 +44,15 @@
             theme: {
                 extend: {
                     colors: {
-                        bgMain: '#090c0b',
-                        bgSurface: '#0f1412',
-                        bgCard: '#141b18',
-                        bgCardHover: '#1a2420',
-                        borderSubtle: '#222e29',
-                        emeraldAccent: '#10b981',
-                        emeraldLight: '#34d399',
-                        goldAccent: '#f59e0b',
-                        goldLight: '#fbbf24'
+                        bgMain: 'rgb(var(--bg-main) / <alpha-value>)',
+                        bgSurface: 'rgb(var(--bg-surface) / <alpha-value>)',
+                        bgCard: 'rgb(var(--bg-card) / <alpha-value>)',
+                        bgCardHover: 'rgb(var(--bg-card-hover) / <alpha-value>)',
+                        borderSubtle: 'rgb(var(--border-subtle) / <alpha-value>)',
+                        emeraldAccent: 'rgb(var(--emerald-accent) / <alpha-value>)',
+                        emeraldLight: 'rgb(var(--emerald-light) / <alpha-value>)',
+                        goldAccent: 'rgb(var(--gold-accent) / <alpha-value>)',
+                        goldLight: 'rgb(var(--gold-light) / <alpha-value>)'
                     },
                     fontFamily: {
                         sans: ['Inter', 'Noto Sans Myanmar', 'sans-serif'],
@@ -2637,9 +2654,9 @@ body{padding-bottom:110px!important}
 .app-page.on{display:block}
 @keyframes pageIn{from{opacity:0;transform:translateY(16px) scale(.995)}to{opacity:1;transform:none}}
 .page-head{max-width:64rem;margin:0 auto;padding:28px 20px 6px}
-.page-head h2{font-size:30px;font-weight:800;color:#fff}
-.page-head p{color:#9ca3af;font-size:13px;margin-top:4px}
-.glass{background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.09);border-radius:26px;backdrop-filter:blur(18px);box-shadow:0 18px 45px rgba(0,0,0,.35)}
+.page-head h2{font-size:30px;font-weight:800;color:var(--text-main)}
+.page-head p{color:var(--text-muted);font-size:13px;margin-top:4px}
+.glass{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:26px;backdrop-filter:blur(18px);box-shadow:0 18px 45px rgba(0,0,0,.35)}
 /* Gooey nav (style from user's navigation file, adapted to dark theme) */
 #bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;justify-content:center;padding:0 14px calc(12px + env(safe-area-inset-bottom));background:transparent;border:0;pointer-events:none}
 .goo-wrap{position:relative;width:min(480px,100%);pointer-events:auto}
@@ -2650,42 +2667,69 @@ body{padding-bottom:110px!important}
 @keyframes gooJump{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-30px) scale(.92,1.08)}65%{transform:translateY(2px) scale(1.08,.92)}100%{transform:translateY(0) scale(1)}}
 .nav-list{position:relative;display:flex;list-style:none;margin:0;padding:0;height:72px}
 .nav-item{flex:1}
-.nav-item a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:72px;text-decoration:none;color:#9ca3af;font-size:11px;font-weight:600}
+.nav-item a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:72px;text-decoration:none;color:var(--text-muted);font-size:11px;font-weight:600}
 .nav-item .ni{font-size:21px;line-height:1;transition:transform .55s cubic-bezier(.34,1.56,.64,1)}
-.nav-item.active{color:#fff}
+.nav-item.active{color:var(--text-main)}
 .nav-item.active .ni{transform:translateY(-17px) scale(1.15)}
 .nav-item.active .nl{color:var(--accent)}
 /* Settings */
 .set-wrap{max-width:42rem;margin:0 auto;padding:10px 16px 30px;display:flex;flex-direction:column;gap:16px}
 .set-card{padding:20px}
-.set-card h3{color:#fff;font-size:17px;font-weight:800;margin-bottom:6px}
-.set-card p,.set-card li{color:#c7d2cc;font-size:13.5px;line-height:1.75}
+.set-card h3{color:var(--text-main);font-size:17px;font-weight:800;margin-bottom:6px}
+.set-card p,.set-card li{color:var(--text-soft);font-size:13.5px;line-height:1.75}
 .step{display:flex;gap:12px;margin-top:12px}
 .step-n{flex:0 0 30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#059669);color:#04120c;font-weight:800;display:grid;place-items:center}
-.voice-row{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);margin-top:8px;color:#e5e7eb;font-size:14px}
-.voice-row small{color:#9ca3af}
+.voice-row{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:16px;background:var(--row-bg);border:1px solid var(--row-border);margin-top:8px;color:var(--text-main);font-size:14px}
+.voice-row small{color:var(--text-muted)}
 .btn-main{width:100%;padding:15px;border:0;border-radius:18px;background:linear-gradient(135deg,var(--accent),#059669);color:#04120c;font-weight:800;font-size:15px;margin-top:14px;cursor:pointer}
 .btn-amber{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1a1000}
 .slider-row{margin-top:16px}
-.slider-row label{display:flex;justify-content:space-between;color:#e5e7eb;font-size:14px;font-weight:600}
+.slider-row label{display:flex;justify-content:space-between;color:var(--text-main);font-size:14px;font-weight:600}
 .slider-row output{color:var(--accent)}
 input[type=range]{width:100%;accent-color:var(--accent);height:32px}
 .swatches{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}
 .swatch{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.7);cursor:pointer;padding:0}
-.swatch.sel{box-shadow:0 0 0 2px #090c0b,0 0 0 5px #fff;transform:scale(1.12)}
-.toggle-row{display:flex;justify-content:space-between;align-items:center;margin-top:16px;color:#e5e7eb;font-size:14px;font-weight:600}
+.swatch.sel{box-shadow:0 0 0 2px rgb(var(--bg-main)),0 0 0 5px var(--text-main);transform:scale(1.12)}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;margin-top:16px;color:var(--text-main);font-size:14px;font-weight:600}
 .switch{width:54px;height:30px;border-radius:999px;background:#374151;border:0;position:relative;cursor:pointer;transition:.3s}
 .switch::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.3s}
 .switch.on{background:var(--accent)} .switch.on::after{left:27px}
 .tts-chunk.karaoke-active{background:color-mix(in srgb,var(--karaoke) 22%,transparent);border-left-color:var(--karaoke);font-size:var(--karaoke-size)}
-body.light-mode{filter:invert(.92) hue-rotate(180deg)}
-body.light-mode img,body.light-mode video{filter:invert(1) hue-rotate(180deg)}
-.prog-bar{height:10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+/* Appearance segmented control */
+.seg{display:flex;gap:6px;margin-top:14px;padding:6px;border-radius:18px;background:var(--row-bg);border:1px solid var(--row-border)}
+.seg button{flex:1;padding:11px 4px;border:0;border-radius:13px;background:transparent;color:var(--text-muted);font-weight:700;font-size:13.5px;cursor:pointer;transition:.25s;font-family:inherit}
+.seg button.sel{background:linear-gradient(135deg,var(--accent),#059669);color:#04120c;box-shadow:0 6px 18px rgba(5,150,105,.35)}
+/* Light mode overrides for hardcoded dark utilities */
+html[data-mode="light"] .text-white{color:var(--text-main)!important}
+html[data-mode="light"] .bg-red-500.text-white,html[data-mode="light"] .bg-black\/60 .text-white,html[data-mode="light"] .bg-black\/75 .text-white,html[data-mode="light"] #book-modal.record-mode .text-white,html[data-mode="light"] #record-countdown-num{color:#fff!important}
+html[data-mode="light"] .text-gray-100,html[data-mode="light"] .text-gray-200{color:#24332b!important}
+html[data-mode="light"] .text-gray-300{color:#3d4f45!important}
+html[data-mode="light"] .text-gray-400{color:#5f6f66!important}
+html[data-mode="light"] .text-gray-500{color:#6b7a70!important}
+html[data-mode="light"] .hover\:text-white:hover{color:var(--text-main)!important}
+html[data-mode="light"] .text-bgMain{color:#04120c!important}
+html[data-mode="light"] .border-white\/5,html[data-mode="light"] .border-white\/10,html[data-mode="light"] .border-white\/15{border-color:rgba(28,42,35,.12)!important}
+html[data-mode="light"] .bg-white\/10{background-color:rgba(28,42,35,.07)!important}
+html[data-mode="light"] .placeholder-gray-500::placeholder{color:#8a978e!important}
+html[data-mode="light"] ::-webkit-scrollbar-track{background:#f7f2e7}
+html[data-mode="light"] ::-webkit-scrollbar-thumb{background:#d8cbb2}
+html[data-mode="light"] .hero-glow{background:radial-gradient(ellipse 80% 50% at 20% 20%,rgba(16,185,129,.14),transparent 50%),radial-gradient(ellipse 60% 40% at 80% 30%,rgba(245,158,11,.16),transparent 50%),radial-gradient(ellipse 40% 30% at 50% 80%,rgba(16,185,129,.08),transparent 50%)}
+html[data-mode="light"] .glass{box-shadow:0 18px 45px rgba(120,100,60,.14)}
+html[data-mode="light"] .goo-bar{border-color:rgba(28,42,35,.1);box-shadow:0 18px 45px rgba(120,100,60,.28)}
+html[data-mode="light"] .swatch{border-color:rgba(28,42,35,.25)}
+html[data-mode="light"] .reader-toolbar input[type="color"]{background:#fff;border-color:#e3d9c6}
+html[data-mode="light"] input,html[data-mode="light"] select,html[data-mode="light"] textarea{color:var(--text-main)}
+html[data-mode="light"] .tts-chunk:hover{background-color:rgba(28,42,35,.05)}
+html[data-mode="light"] .tts-chunk-active{color:#1c2a23!important;border-left-color:#059669!important}
+html[data-mode="light"] .glass-panel{background:rgba(255,255,255,.82)}
+html[data-mode="light"] .domain-card:hover{box-shadow:0 12px 28px -8px rgba(120,100,60,.3)}
+html[data-mode="light"] .bottom-nav{background:rgba(255,250,240,.92);border-top-color:rgba(28,42,35,.1)}
+.prog-bar{height:10px;border-radius:999px;background:var(--row-bg);overflow:hidden}
 .prog-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .8s cubic-bezier(.22,1,.36,1)}
 .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .stat-box{padding:18px;text-align:center}
-.stat-box b{font-size:28px;color:#fff;display:block}
-.stat-box span{color:#9ca3af;font-size:12px}
+.stat-box b{font-size:28px;color:var(--text-main);display:block}
+.stat-box span{color:var(--text-muted);font-size:12px}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur"/>
@@ -2720,15 +2764,33 @@ body.light-mode img,body.light-mode video{filter:invert(1) hue-rotate(180deg)}
  <div class="glass set-card">
   <h3>🎨 အရောင် / Theme</h3>
   <p>App အရောင်ကို ရွေးပါ</p><div class="swatches" id="theme-swatches"></div>
-  <div class="toggle-row"><span>အလင်းရောင် ပုံစံ (Light)</span><button class="switch" id="t-light" aria-label="light mode"></button></div>
+  <p style="margin-top:16px">အသွင်အပြင် (Appearance)</p>
+  <div class="seg" id="appearance-seg" role="group" aria-label="appearance">
+   <button type="button" data-mode="dark">🌙 အမှောင်</button>
+   <button type="button" data-mode="light">☀️ အလင်း</button>
+   <button type="button" data-mode="system">📱 ဖုန်းအတိုင်း</button>
+  </div>
  </div>
  <div id="settings-extra"></div>
 </div></div>
 <script id="app-v2">
 (function(){
-var DEF={rate:1,pitch:1,font:17,kara:1.05,karaColor:'#34d399',accent:'#34d399',autoScroll:true,light:false};
+var DEF={rate:1,pitch:1,font:17,kara:1.05,karaColor:'#34d399',accent:'#34d399',autoScroll:true,mode:'dark'};
 var S; try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem('thuta_app_settings_v2')||'{}'))}catch(e){S=Object.assign({},DEF)}
+if(!S.mode)S.mode=S.light?'light':'dark'; delete S.light;
 window.__appSettings=S;
+function resolvedMode(){return S.mode==='system'?((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'):S.mode;}
+function applyAppearance(){var r=resolvedMode(),h=document.documentElement;
+ h.dataset.appearance=S.mode;h.dataset.mode=r;h.classList.toggle('dark',r==='dark');h.style.colorScheme=r;
+ var m=document.getElementById('meta-theme-color');if(m)m.content=r==='light'?'#f7f2e7':'#090c0b';
+ document.querySelectorAll('#appearance-seg button').forEach(function(b){b.classList.toggle('sel',b.dataset.mode===S.mode);});
+ try{if(typeof summaryTextColor!=='undefined'&&summaryTextColor==='#e5e7eb')
+   h.style.setProperty('--summary-text-color',r==='light'?'#24332b':'#e5e7eb');}catch(e){}
+ try{if(typeof readColor!=='undefined'&&readColor==='#facc15')
+   h.style.setProperty('--read-color',r==='light'?'#b45309':'#facc15');}catch(e){}
+ if(window.AndroidTTS&&AndroidTTS.setAppearance)AndroidTTS.setAppearance(r);}
+if(window.matchMedia){var mq=matchMedia('(prefers-color-scheme: dark)');
+ if(mq.addEventListener)mq.addEventListener('change',function(){if(S.mode==='system')applyAppearance();});}
 function save(){localStorage.setItem('thuta_app_settings_v2',JSON.stringify(S));try{localStorage.setItem('thuta_library_tts_rate_v1',S.rate);localStorage.setItem('thuta_library_tts_pitch_v1',S.pitch)}catch(e){}
  if(window.AndroidTTS&&AndroidTTS.saveSettings)AndroidTTS.saveSettings(JSON.stringify(S));}
 function apply(){
@@ -2736,12 +2798,11 @@ function apply(){
  document.documentElement.style.setProperty('--karaoke',S.karaColor);
  document.documentElement.style.setProperty('--karaoke-size',S.kara+'em');
  document.body.style.fontSize=S.font+'px';
- document.body.classList.toggle('light-mode',!!S.light);
+ applyAppearance();
  if(typeof ttsState!=='undefined'){ttsState.rate=S.rate;ttsState.pitch=S.pitch;}
  var map=[['s-rate',S.rate,'o-rate',S.rate.toFixed(2)+'×'],['s-pitch',S.pitch,'o-pitch',S.pitch.toFixed(2)],['s-font',S.font,'o-font',S.font+'px'],['s-kara',S.kara,'o-kara',S.kara.toFixed(2)+'em']];
  map.forEach(function(m){var i=document.getElementById(m[0]),o=document.getElementById(m[2]);if(i)i.value=m[1];if(o)o.textContent=m[3];});
  document.getElementById('t-scroll').classList.toggle('on',!!S.autoScroll);
- document.getElementById('t-light').classList.toggle('on',!!S.light);
  document.querySelectorAll('#kara-swatches .swatch').forEach(function(b){b.classList.toggle('sel',b.dataset.c===S.karaColor)});
  document.querySelectorAll('#theme-swatches .swatch').forEach(function(b){b.classList.toggle('sel',b.dataset.c===S.accent)});
 }
@@ -2751,7 +2812,7 @@ swatches('theme-swatches',['#34d399','#f59e0b','#38bdf8','#a78bfa','#f472b6','#f
 [['s-rate','rate'],['s-pitch','pitch'],['s-font','font'],['s-kara','kara']].forEach(function(p){
  document.getElementById(p[0]).addEventListener('input',function(e){S[p[1]]=parseFloat(e.target.value);save();apply();});});
 document.getElementById('t-scroll').onclick=function(){S.autoScroll=!S.autoScroll;save();apply();};
-document.getElementById('t-light').onclick=function(){S.light=!S.light;save();apply();};
+document.querySelectorAll('#appearance-seg button').forEach(function(b){b.onclick=function(){S.mode=b.dataset.mode;save();apply();};});
 window.openPhoneTtsSettings=function(){
  if(window.AndroidTTS&&AndroidTTS.openTtsSettings){AndroidTTS.openTtsSettings();}
  else if(typeof showToast==='function')showToast('ဖုန်း Settings → Text-to-speech မှာ Nara TTS ကို ရွေးပါ');};
@@ -2774,13 +2835,13 @@ function renderProgress(){
  var total=0,read=0,rows='';
  try{DOMAINS_DATA.forEach(function(d){var r=d.books.filter(function(b){return readBooks.has(b.id)}).length;total+=d.books.length;read+=r;
   var pc=d.books.length?Math.round(r/d.books.length*100):0;
-  rows+='<div style="margin-top:14px"><div style="display:flex;justify-content:space-between;color:#e5e7eb;font-size:13px"><span>'+(d.icon||'📚')+' '+d.title+'</span><span style="color:var(--accent)">'+r+'/'+d.books.length+' · '+pc+'%</span></div><div class="prog-bar" style="margin-top:6px"><div class="prog-fill" style="width:'+pc+'%"></div></div></div>';});}catch(e){}
+  rows+='<div style="margin-top:14px"><div style="display:flex;justify-content:space-between;color:var(--text-main);font-size:13px"><span>'+(d.icon||'📚')+' '+d.title+'</span><span style="color:var(--accent)">'+r+'/'+d.books.length+' · '+pc+'%</span></div><div class="prog-bar" style="margin-top:6px"><div class="prog-fill" style="width:'+pc+'%"></div></div></div>';});}catch(e){}
  var pct=total?Math.round(read/total*100):0;
  var notes=0;try{notes=Object.keys(JSON.parse(localStorage.getItem('thuta_library_notes_v1')||'{}')).length}catch(e){}
  var favs=0;try{favs=favoriteBooks.size}catch(e){}
  var streak=0;try{streak=readingStreak}catch(e){}
  document.getElementById('progress-body').innerHTML=
- '<div class="glass set-card" style="text-align:center"><div style="font-size:52px;font-weight:800;color:#fff">'+pct+'%</div><p>Overall Mastery · စာအုပ် '+read+' / '+total+' အုပ် ဖတ်ပြီး</p><div class="prog-bar" style="margin-top:14px"><div class="prog-fill" style="width:'+pct+'%"></div></div></div>'
+ '<div class="glass set-card" style="text-align:center"><div style="font-size:52px;font-weight:800;color:var(--text-main)">'+pct+'%</div><p>Overall Mastery · စာအုပ် '+read+' / '+total+' အုပ် ဖတ်ပြီး</p><div class="prog-bar" style="margin-top:14px"><div class="prog-fill" style="width:'+pct+'%"></div></div></div>'
  +'<div class="stat-grid"><div class="glass stat-box"><b>🔥 '+streak+'</b><span>ရက် ဆက်တိုက် ဖတ်နေသည်</span></div><div class="glass stat-box"><b>'+read+'</b><span>ဖတ်ပြီးသော စာအုပ်</span></div><div class="glass stat-box"><b>★ '+favs+'</b><span>အကြိုက်ဆုံး စာအုပ်</span></div><div class="glass stat-box"><b>'+notes+'</b><span>မှတ်စု</span></div></div>'
  +'<div class="glass set-card"><h3>Domain အလိုက် တိုးတက်မှု</h3>'+rows+'</div>';
 }
