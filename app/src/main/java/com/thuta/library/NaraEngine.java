@@ -199,7 +199,7 @@ public class NaraEngine {
                 OnnxTensor durT=(OnnxTensor)res.get("durations").get();
                 OnnxTensor proT=(OnnxTensor)res.get("prosody").get();
                 OnnxTensor txtT=(OnnxTensor)res.get("text").get();
-                long[] durShape=durT.getInfo().shape; // [1,T]
+                long[] durShape=durT.getInfo().getShape(); // [1,T]
                 int T=(int)durShape[durShape.length-1];
                 long[] durations=new long[T];
                 LongBuffer db=durT.getLongBuffer();
@@ -208,8 +208,8 @@ public class NaraEngine {
                     if(speed>0&&speed!=1f)d=Math.max(1,Math.round(d/speed));
                     durations[i]=d; sum+=d; }
                 if(sum<1||sum>40000)throw new IllegalStateException("Invalid duration");
-                long[] proShape=proT.getInfo().shape;
-                long[] txtShape=txtT.getInfo().shape;
+                long[] proShape=proT.getInfo().getShape();
+                long[] txtShape=txtT.getInfo().getShape();
                 if(proShape.length!=3||txtShape.length!=3
                         ||proShape[2]!=T||txtShape[2]!=T)
                     throw new IllegalStateException("Encoder shape mismatch");
@@ -237,7 +237,7 @@ public class NaraEngine {
     }
     // tensor [1,C,T] -> [1,C,sum(durations)] repeating each time step
     private static float[] repeatTime(OnnxTensor t,long[] durations) throws OrtException {
-        long[] shape=t.getInfo().shape;
+        long[] shape=t.getInfo().getShape();
         int C=(int)shape[1], T=(int)shape[2];
         FloatBuffer fb=t.getFloatBuffer();
         fb.rewind();

@@ -6,8 +6,8 @@
     <item android:drawable="@drawable/ic_launcher_background" />
     <item
         android:drawable="@drawable/ic_launcher_foreground"
-        android:insetLeft="-14dp"
-        android:insetTop="-14dp"
-        android:insetRight="-14dp"
-        android:insetBottom="-14dp" />
+        android:left="-14dp"
+        android:top="-14dp"
+        android:right="-14dp"
+        android:bottom="-14dp" />
 </layer-list>
