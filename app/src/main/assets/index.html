@@ -2696,16 +2696,16 @@ body.light-mode img,body.light-mode video{filter:invert(1) hue-rotate(180deg)}
 <div id="page-settings" class="app-page"><div class="page-head"><h2>⚙️ ဆက်တင်</h2><p>အသံ၊ အရောင်နဲ့ ဖတ်ရှုမှု ပုံစံကို စိတ်ကြိုက် ချိန်ညှိပါ</p></div>
 <div class="set-wrap">
  <div class="glass set-card">
-  <h3>🎙️ Nara TTS — မြန်မာအသံ ချိန်ညှိနည်း</h3>
-  <p>မြန်မာစာကို offline အသံထွက် ဖတ်ပြနိုင်ဖို့ အောက်ပါအတိုင်း တစ်ခါပဲ လုပ်ပေးပါ။</p>
-  <div class="step"><div class="step-n">၁</div><p><b style="color:#fff">အသံကို download လုပ်ပါ</b> — Nara TTS app ထဲမှာ ကြိုက်တဲ့အသံကို ရွေးပြီး download လုပ်ပါ။ Internet တစ်ခါ လိုပါတယ် (အသံတစ်သံ 181 MB ခန့်)။</p></div>
-  <div class="step"><div class="step-n">၂</div><p><b style="color:#fff">ဖုန်း Settings မှာ engine ရွေးပါ</b> — ဖုန်း Settings → Text-to-speech (အသံထွက်စနစ်) မှာ <b style="color:#fff">"Nara TTS"</b> ကို engine အဖြစ် ရွေးပါ။</p></div>
-  <div class="step"><div class="step-n">၃</div><p><b style="color:#fff">Language: Burmese ရွေးပါ</b> — ပြီးရင် ဒီ app က မြန်မာစာကို offline အသံထွက် ဖတ်ပြပါမယ်။</p></div>
-  <div class="voice-row"><span>🎧 Shoon</span><small>Nara app ထဲမှာ download လုပ်ရန်</small></div>
-  <div class="voice-row"><span>🎧 Thazin</span><small>181 MB</small></div>
-  <div class="voice-row"><span>🎧 Ko Banyar</span><small>181 MB</small></div>
-  <div class="voice-row"><span>🎧 Htet Myat</span><small>181 MB</small></div>
-  <button class="btn-main" onclick="openPhoneTtsSettings()">📱 ဖုန်း TTS Settings ဖွင့်ရန်</button>
+  <h3>🎙️ Nara အသံ — App ထဲမှာပဲ ပါပါတယ်</h3>
+  <p>Shoon မြန်မာအသံကို ဒီ app ထဲကိုပဲ တစ်ခါ download လုပ်ထားရင် နောက်ပိုင်း internet မလိုဘဲ offline ဖတ်ပြပါမယ်။ Nara app သပ်သပ် မလိုတော့ပါ၊ ဖုန်း setting ချိန်စရာလည်း မလိုပါ။</p>
+  <div class="voice-row"><span>🎧 Shoon</span><small id="nara-status">စစ်နေသည်…</small></div>
+  <div class="prog-bar" style="margin:10px 0"><div class="prog-fill" id="nara-prog" style="width:0%"></div></div>
+  <button class="btn-main" id="nara-dl-btn" onclick="downloadNaraVoice()">⬇️ Shoon အသံ download လုပ်ရန် (181 MB)</button>
+  <button class="btn-main" id="nara-del-btn" onclick="deleteNaraVoice()" style="display:none">🗑️ အသံ ဖျက်ရန်</button>
+  <div class="voice-row"><span>🎧 Thazin</span><small>နောက်မှ ထည့်ပေးပါမယ်</small></div>
+  <div class="voice-row"><span>🎧 Ko Banyar</span><small>နောက်မှ ထည့်ပေးပါမယ်</small></div>
+  <div class="voice-row"><span>🎧 Htet Myat</span><small>နောက်မှ ထည့်ပေးပါမယ်</small></div>
+  <p style="font-size:12px;opacity:.75">အသံ မဒေါင်းရသေးရင် ဖုန်း TTS အသံနဲ့ ဖတ်ပြပါမယ်။ Model: Nara Mini v1 (Apache-2.0) — naraaudio.app</p>
   <button class="btn-main btn-amber" onclick="testSpeak()">🔊 အသံစမ်းရန်</button>
  </div>
  <div class="glass set-card">
@@ -2798,11 +2798,36 @@ window.navTo=function(section){
  homeEls.forEach(function(el){el.style.display=(section==='home')?'':'none';});
  Object.keys(pages).forEach(function(k){if(pages[k])pages[k].classList.toggle('on',k===section);});
  if(section==='progress')renderProgress();
- if(section==='settings'&&typeof updateSettingsStats==='function')updateSettingsStats();
+ if(section==='settings'){if(typeof updateSettingsStats==='function')updateSettingsStats();if(typeof naraRefresh==='function')naraRefresh();}
  window.scrollTo({top:0,behavior:'smooth'});
 };
 window.openSettingsModal=function(){navTo('settings');};
 window.closeSettingsModal=function(){navTo('home');};
+
+function naraRefresh(){
+ var st=document.getElementById('nara-status'),dl=document.getElementById('nara-dl-btn'),del=document.getElementById('nara-del-btn'),pr=document.getElementById('nara-prog');
+ if(!st)return;
+ var has=window.AndroidTTS&&AndroidTTS.naraDownloaded&&AndroidTTS.naraDownloaded();
+ st.textContent=has?'✅ ဒေါင်းပြီးပါပြီ — offline ရပါတယ်':'မဒေါင်းရသေးပါ (181 MB)';
+ if(dl)dl.style.display=has?'none':'';
+ if(del)del.style.display=has?'':'none';
+ if(pr)pr.style.width=has?'100%':'0%';
+}
+window.downloadNaraVoice=function(){
+ if(window.AndroidTTS&&AndroidTTS.downloadVoice){AndroidTTS.downloadVoice();
+  var st=document.getElementById('nara-status');if(st)st.textContent='Download လုပ်နေသည်… 0%';}
+ else if(typeof showToast==='function')showToast('App ထဲမှာပဲ download လုပ်လို့ရပါတယ်');
+};
+window.deleteNaraVoice=function(){if(window.AndroidTTS&&AndroidTTS.deleteVoice)AndroidTTS.deleteVoice();};
+window.__naraProgress=function(pct,state){
+ var st=document.getElementById('nara-status'),pr=document.getElementById('nara-prog');
+ if(state==='done'){naraRefresh();if(typeof showToast==='function')showToast('Shoon အသံ ဒေါင်းပြီးပါပြီ ✓');return;}
+ if(state==='deleted'){naraRefresh();return;}
+ if(pct<0){if(st)st.textContent='⚠️ Download မအောင်မြင်ပါ — internet စစ်ပြီး ပြန်နှိပ်ပါ';return;}
+ if(pr)pr.style.width=pct+'%';
+ if(st)st.textContent='Download လုပ်နေသည်… '+pct+'%';
+};
+naraRefresh();
 apply();
 })();
 </script>

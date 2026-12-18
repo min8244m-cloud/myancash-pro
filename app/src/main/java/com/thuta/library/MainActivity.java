@@ -24,6 +24,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
     private TextToSpeech tts;
     private boolean ttsReady = false;
     private ValueCallback<Uri[]> fileCallback;
+    private NaraEngine nara;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,6 +33,23 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
             requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, 1);
         }
         tts = new TextToSpeech(this, this);
+        nara = new NaraEngine(this);
+        nara.setListener(new NaraEngine.Listener() {
+            @Override public void onProgress(int pct, String state) {
+                runOnUiThread(() -> { if (web != null) web.evaluateJavascript(
+                    "window.__naraProgress&&window.__naraProgress(" + pct + ",'" + state + "')", null); });
+            }
+            @Override public void onDone() {
+                runOnUiThread(() -> { if (web != null) web.evaluateJavascript(
+                    "window.__androidTtsDone&&window.__androidTtsDone()", null); });
+            }
+            @Override public void onError(String msg) {
+                String m = msg == null ? "" : msg.replace("\\", " ").replace("'", " ")
+                        .replace("\n", " ").replace("\r", " ");
+                runOnUiThread(() -> { if (web != null) web.evaluateJavascript(
+                    "window.__naraProgress&&window.__naraProgress(-1,'error:" + m + "')", null); });
+            }
+        });
         web = new WebView(this);
         setContentView(web);
         WebSettings s = web.getSettings();
@@ -96,10 +114,20 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
 
     public class TtsBridge {
         @JavascriptInterface
-        public boolean isAvailable() { return ttsReady; }
+        public boolean isAvailable() { return ttsReady || nara.isDownloaded(); }
+
+        @JavascriptInterface
+        public boolean naraDownloaded() { return nara.isDownloaded(); }
+
+        @JavascriptInterface
+        public void downloadVoice() { nara.download(); }
+
+        @JavascriptInterface
+        public void deleteVoice() { nara.deleteVoice(); }
 
         @JavascriptInterface
         public void speak(String text, float rate, float pitch) {
+            if (nara.isDownloaded()) { nara.speak(text, rate, pitch); return; }
             if (tts == null) return;
             tts.setSpeechRate(rate);
             tts.setPitch(pitch);
@@ -107,15 +135,17 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         }
 
         @JavascriptInterface
-        public void stop() { if (tts != null) tts.stop(); }
+        public void stop() { nara.stop(); if (tts != null) tts.stop(); }
 
         @JavascriptInterface
         public void openTtsSettings() {
-            try {
-                startActivity(new Intent("com.android.settings.TTS_SETTINGS"));
-            } catch (Exception e) {
-                startActivity(new Intent(Settings.ACTION_SETTINGS));
-            }
+            runOnUiThread(() -> {
+                try {
+                    startActivity(new Intent("com.android.settings.TTS_SETTINGS"));
+                } catch (Exception e) {
+                    startActivity(new Intent(Settings.ACTION_SETTINGS));
+                }
+            });
         }
 
         @JavascriptInterface
@@ -140,6 +170,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
 
     @Override
     protected void onDestroy() {
+        if (nara != null) nara.shutdown();
         if (tts != null) { tts.stop(); tts.shutdown(); }
         super.onDestroy();
     }

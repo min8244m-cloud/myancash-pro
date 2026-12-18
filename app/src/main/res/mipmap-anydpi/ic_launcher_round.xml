@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Legacy round launcher icon for API 25 (roundIcon); API 26+ uses the
+     adaptive icon in mipmap-anydpi-v26. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/ic_launcher_background" />
+    <item
+        android:drawable="@drawable/ic_launcher_foreground"
+        android:insetLeft="-14dp"
+        android:insetTop="-14dp"
+        android:insetRight="-14dp"
+        android:insetBottom="-14dp" />
+</layer-list>

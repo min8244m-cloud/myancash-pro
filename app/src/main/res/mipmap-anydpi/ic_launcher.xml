@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Legacy launcher icon for API 24-25 (minSdk 24, adaptive icons need API 26+).
+     Negative inset zooms the 108dp foreground so it fills the icon like the
+     adaptive version instead of sitting small inside the safe zone. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/ic_launcher_background" />
+    <item
+        android:drawable="@drawable/ic_launcher_foreground"
+        android:insetLeft="-14dp"
+        android:insetTop="-14dp"
+        android:insetRight="-14dp"
+        android:insetBottom="-14dp" />
+</layer-list>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Thuta's Library launcher icon foreground (adaptive icon, 108x108 viewport).
+     User's chosen design (2026-12-18): layered open book - left pages
+     cream/peach, right pages teal shades, teal book base - on cream
+     background @color/ic_launcher_background. Artwork inside safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <path
+        android:pathData="M28,82 C38,86 70,86 80,82 C70,88 38,88 28,82 Z"
+        android:fillColor="#E0C29C"
+        android:fillAlpha="0.35" />
+    <path
+        android:pathData="M21,58 C21,73 28,79 41,78.5 C47,78.3 51,80 54,82 C57,80 61,78.3 67,78.5 C80,79 87,73 87,58 C87,53.5 83.5,52 81,55 C72,65 63,71 54,72 C45,71 36,65 27,55 C24.5,52 21,53.5 21,58 Z"
+        android:fillColor="#478488" />
+    <path
+        android:pathData="M54,80 C49,67 39,57 24.5,50 C23,57 29,66 39,71 C46,74 51,77 54,80 Z"
+        android:fillColor="#D9A26E" />
+    <path
+        android:pathData="M54,80 C50,64 41,51 28,42.5 C25.5,50 31,61 41,68 C47,72 51.5,76 54,80 Z"
+        android:fillColor="#E4B586" />
+    <path
+        android:pathData="M54,80 C51.5,61 44,46 32.5,35.5 C29.5,44 34.5,56 43.5,64.5 C48,69.5 52,75 54,80 Z"
+        android:fillColor="#EDC69C" />
+    <path
+        android:pathData="M54,80 C52.5,57 46,41 38.5,28.5 C33.5,38 36,52 44.5,62 C49,67.5 52.5,74 54,80 Z"
+        android:fillColor="#F4D8B4" />
+    <path
+        android:pathData="M54,80 C59,67 69,57 83.5,50 C85,57 79,66 69,71 C62,74 57,77 54,80 Z"
+        android:fillColor="#528B8A" />
+    <path
+        android:pathData="M54,80 C58,64 67,51 80,42.5 C82.5,50 77,61 67,68 C61,72 56.5,76 54,80 Z"
+        android:fillColor="#6FA39B" />
+    <path
+        android:pathData="M54,80 C56.5,61 64,46 75.5,35.5 C78.5,44 73.5,56 64.5,64.5 C60,69.5 56,75 54,80 Z"
+        android:fillColor="#93BFB4" />
+    <path
+        android:pathData="M54,80 C55.5,57 62,41 69.5,28.5 C74.5,38 72,52 63.5,62 C59,67.5 55.5,74 54,80 Z"
+        android:fillColor="#BFDCD2" />
+    <path
+        android:pathData="M54,80 C52.3,73 52.3,65 54,58 C55.7,65 55.7,73 54,80 Z"
+        android:fillColor="#FFF3D6"
+        android:fillAlpha="0.85" />
+</vector>
