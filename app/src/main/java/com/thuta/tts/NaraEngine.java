@@ -19,8 +19,12 @@ import java.util.concurrent.*;
 import java.util.regex.*;
 
 public class NaraEngine {
+    // Each voice is a FULL pack (~181 MB: encoder+decoder+voice.json) from
+    // the official Hugging Face repo, verified 2026-12-19:
+    // onnx/<voice>/encoder.onnx 78,268,090 B, decoder.onnx 111,686,677 B,
+    // voice.json ~41-46 KB, for shoon/thazin/htet-myat/ko-banyar alike.
     public static final String MODEL_BASE_URL =
-        "https://huggingface.co/YeeNyunn/nara-mini-v1/resolve/main/onnx/shoon/";
+        "https://huggingface.co/YeeNyunn/nara-mini-v1/resolve/main/onnx/";
     private static final String[] FILES = {"encoder.onnx", "decoder.onnx", "voice.json"};
     private static final long[] SIZES = {78268090L, 111686677L, 40669L}; // approx, for progress
 
@@ -43,46 +47,77 @@ public class NaraEngine {
         ctx.getSharedPreferences("thuta_tts", Context.MODE_PRIVATE)
            .edit().putString("voice",id).apply();
     }
-    private File voiceFile(String id){
-        return "shoon".equals(id) ? new File(dir,"voice.json")
-                                  : new File(dir,id+"-voice.json");
-    }
+    private File voiceDir(String id){ return new File(dir, id); }
+    private File voiceFile(String id){ return new File(voiceDir(id), "voice.json"); }
     public boolean isVoiceDownloaded(String id){
-        if(!isDownloaded()) return false;
-        File f=voiceFile(id); return f.exists() && f.length()>1000;
+        File d = voiceDir(id);
+        File enc = new File(d,"encoder.onnx"), dec = new File(d,"decoder.onnx"), v = voiceFile(id);
+        return enc.exists() && enc.length() > 70000000L
+            && dec.exists() && dec.length() > 100000000L
+            && v.exists() && v.length() > 1000;
     }
-    public void downloadLightVoice(String id){
+    public boolean anyVoiceDownloaded(){
+        for(String id : VOICE_IDS) if(isVoiceDownloaded(id)) return true;
+        return false;
+    }
+    private String firstDownloadedVoice(){
+        for(String id : VOICE_IDS) if(isVoiceDownloaded(id)) return id;
+        return null;
+    }
+    public void downloadVoice(final String id){
         exec.execute(() -> {
-            try{
-                dir.mkdirs();
-                String url="https://huggingface.co/YeeNyunn/nara-mini-v1/resolve/main/onnx/"+id+"/voice.json";
-                HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();
-                c.setInstanceFollowRedirects(true);
-                c.setConnectTimeout(30000); c.setReadTimeout(60000);
-                c.setRequestProperty("User-Agent","ThutaTTS/1.0");
-                File tmp=new File(dir,id+"-voice.json.part");
-                try{
-                    if(c.getResponseCode()/100!=2) throw new IOException("HTTP "+c.getResponseCode());
-                    long got=0;
-                    try(InputStream in=c.getInputStream(); FileOutputStream fos=new FileOutputStream(tmp)){
-                        byte[] buf=new byte[16384]; int r;
-                        while((r=in.read(buf))>0){ fos.write(buf,0,r); got+=r; }
-                    }
-                    if(got<1000) throw new IOException("Download too small");
-                }catch(Exception e){ tmp.delete(); throw e; }
-                finally{ c.disconnect(); }
-                File out=voiceFile(id); if(out.exists())out.delete();
-                if(!tmp.renameTo(out)) throw new IOException("Cannot save voice");
-                if(listener!=null)listener.onProgress(100,"light-done:"+id);
-            }catch(Exception e){
+            try {
+                File d = voiceDir(id); d.mkdirs();
+                long total=0; for(long x:SIZES)total+=x;
+                long done=0; int lastPct=-1;
+                for (int i=0;i<FILES.length;i++){
+                    File out = new File(d, FILES[i]);
+                    if (out.exists() && out.length() > SIZES[i]*0.9) { done += out.length(); continue; }
+                    File tmp = new File(d, FILES[i]+".part");
+                    HttpURLConnection c = (HttpURLConnection) new URL(
+                        MODEL_BASE_URL+id+"/"+FILES[i]).openConnection();
+                    c.setInstanceFollowRedirects(true);
+                    c.setConnectTimeout(30000); c.setReadTimeout(60000);
+                    c.setRequestProperty("User-Agent","ThutaTTS/1.0");
+                    try {
+                        if (c.getResponseCode()/100 != 2) throw new IOException("HTTP "+c.getResponseCode());
+                        long expected = c.getContentLengthLong();
+                        long got = 0;
+                        try (InputStream in=c.getInputStream(); FileOutputStream fos=new FileOutputStream(tmp)){
+                            byte[] buf=new byte[65536]; int r;
+                            while((r=in.read(buf))>0){
+                                fos.write(buf,0,r); done+=r; got+=r;
+                                int pct=(int)Math.min(99,done*100/total);
+                                if(listener!=null&&pct!=lastPct){lastPct=pct;listener.onProgress(pct,"downloading:"+id);}
+                            }
+                        }
+                        if (expected>0 && got!=expected) throw new IOException("Truncated download "+FILES[i]+" "+got+"/"+expected);
+                        if (got<1000) throw new IOException("Download too small "+FILES[i]);
+                    } catch (Exception e) { tmp.delete(); throw e; }
+                    finally { c.disconnect(); }
+                    if (out.exists()) out.delete();
+                    if (!tmp.renameTo(out)) throw new IOException("Cannot save "+FILES[i]);
+                }
+                if(id.equals(loadedVoice)){ closeSessions(); loadedVoice=null; }
+                if(listener!=null)listener.onProgress(100,"done:"+id);
+            } catch (Exception e){
                 if(listener!=null)listener.onError(String.valueOf(e.getMessage()));
             }
         });
     }
-    public void deleteLightVoice(String id){
-        exec.execute(() -> { File f=voiceFile(id); if(f.exists())f.delete();
-            if("shoon".equals(currentVoice())==false && id.equals(currentVoice())) setVoice("shoon");
-            if(listener!=null)listener.onProgress(0,"light-deleted:"+id); });
+    public void deleteVoice(final String id){
+        exec.execute(() -> {
+            stop();
+            if(id.equals(loadedVoice)){ closeSessions(); loadedVoice=null; }
+            File d = voiceDir(id);
+            File[] fs = d.listFiles(); if(fs!=null)for(File f:fs)f.delete();
+            d.delete();
+            if(id.equals(currentVoice())){
+                String next = firstDownloadedVoice();
+                setVoice(next!=null ? next : "shoon");
+            }
+            if(listener!=null)listener.onProgress(0,"deleted:"+id);
+        });
     }
     // Synthesize whole text to 16-bit PCM bytes (24kHz mono) for TTS service.
     public byte[] synthesizePcm(String text, float rate) throws Exception {
@@ -112,68 +147,16 @@ public class NaraEngine {
 
     public NaraEngine(Context ctx){
         this.ctx = ctx.getApplicationContext();
-        dir = new File(ctx.getFilesDir(), "nara/shoon");
+        dir = new File(ctx.getFilesDir(), "nara");
     }
-    public boolean isDownloaded(){
-        for (String f : FILES) { File x = new File(dir, f); if (!x.exists() || x.length() < 1000) return false; }
-        return true;
+    // True when at least one full voice pack is installed.
+    public boolean isDownloaded(){ return anyVoiceDownloaded(); }
+    public long downloadedBytes(String id){
+        long s=0; File d=voiceDir(id);
+        for (String f:FILES){ File x=new File(d,f); if(x.exists())s+=x.length(); }
+        return s;
     }
-    public long downloadedBytes(){
-        long s=0; for (String f:FILES){ File x=new File(dir,f); if(x.exists())s+=x.length(); } return s;
-    }
-
-    public void download(){
-        exec.execute(() -> {
-            try {
-                dir.mkdirs();
-                long total=0; for(long s:SIZES)total+=s;
-                long done=0;
-                int lastPct = -1;
-                for (int i=0;i<FILES.length;i++){
-                    File out = new File(dir, FILES[i]);
-                    if (out.exists() && out.length() > SIZES[i]*0.9) { done += out.length(); continue; }
-                    File tmp = new File(dir, FILES[i]+".part");
-                    HttpURLConnection c = (HttpURLConnection) new URL(MODEL_BASE_URL+FILES[i]).openConnection();
-                    c.setInstanceFollowRedirects(true); // HF resolve -> CDN redirect
-                    c.setConnectTimeout(30000); c.setReadTimeout(60000);
-                    c.setRequestProperty("User-Agent","ThutaTTS/1.0");
-                    try {
-                        if (c.getResponseCode()/100 != 2) throw new IOException("HTTP "+c.getResponseCode());
-                        long expected = c.getContentLengthLong();
-                        long got = 0;
-                        try (InputStream in=c.getInputStream(); FileOutputStream fos=new FileOutputStream(tmp)){
-                            byte[] buf=new byte[65536]; int r;
-                            while((r=in.read(buf))>0){
-                                fos.write(buf,0,r); done+=r; got+=r;
-                                int pct=(int)Math.min(99,done*100/total);
-                                if(listener!=null&&pct!=lastPct){lastPct=pct;listener.onProgress(pct,"downloading");}
-                            }
-                        }
-                        // Never promote a truncated download to a "complete" model file.
-                        if (expected>0 && got!=expected) throw new IOException("Truncated download "+FILES[i]+" "+got+"/"+expected);
-                        if (got<1000) throw new IOException("Download too small "+FILES[i]);
-                    } catch (Exception e) {
-                        tmp.delete();
-                        throw e;
-                    } finally {
-                        c.disconnect();
-                    }
-                    if (out.exists()) out.delete();
-                    if (!tmp.renameTo(out)) throw new IOException("Cannot save "+FILES[i]);
-                }
-                closeSessions();
-                if(listener!=null)listener.onProgress(100,"done");
-            } catch (Exception e){
-                if(listener!=null)listener.onError(String.valueOf(e.getMessage()));
-            }
-        });
-    }
-    public void deleteVoice(){
-        exec.execute(() -> { stop(); closeSessions();
-            File[] fs = dir.listFiles(); if(fs!=null)for(File f:fs)f.delete();
-            if(listener!=null)listener.onProgress(0,"deleted");
-        });
-    }
+    public void download(){ downloadVoice("shoon"); }
 
     private synchronized void ensureLoaded() throws Exception {
         if (frontend == null) {
@@ -182,49 +165,26 @@ public class NaraEngine {
                 ctx.getAssets().open("nara/mined_rules.tsv"));
         }
         String voice = currentVoice();
-        if (!isVoiceDownloaded(voice)) voice = "shoon";
-        boolean voiceChanged = !voice.equals(loadedVoice);
-        if (encoder != null && decoder != null && !voiceChanged) return;
-        if (encoder != null && decoder != null && voiceChanged) {
-            // Only style/vocab/centers change; encoder+decoder stay loaded.
-            loadVoiceMeta(voiceFile(voice));
-            loadedVoice = voice;
-            return;
-        }
-        // Files.readAllBytes needs API 26; minSdk is 24.
+        if (!isVoiceDownloaded(voice)) voice = firstDownloadedVoice();
+        if (voice == null) throw new IllegalStateException("No voice pack downloaded");
+        if (encoder != null && decoder != null && voice.equals(loadedVoice)) return;
+        // Voice changed (or first load): each voice uses its OWN
+        // encoder/decoder/voice.json full pack.
+        closeSessions();
         loadVoiceMeta(voiceFile(voice));
-        loadedVoice = voice;
-        if (false) { byte[] metaBytes;
-        try (InputStream in=new FileInputStream(new File(dir,"voice.json"));
-             ByteArrayOutputStream bos=new ByteArrayOutputStream()){
-            byte[] buf=new byte[8192]; int r;
-            while((r=in.read(buf))>0)bos.write(buf,0,r);
-            metaBytes=bos.toByteArray();
-        }
-        JSONObject meta = new JSONObject(new String(metaBytes, StandardCharsets.UTF_8));
-        vocab = new HashMap<>();
-        JSONObject v = meta.getJSONObject("vocab");
-        Iterator<String> keys = v.keys();
-        while (keys.hasNext()){ String k=keys.next(); vocab.put(k, v.getInt(k)); }
-        JSONArray cen = meta.getJSONArray("centers"); centers = new double[cen.length()];
-        for(int i=0;i<cen.length();i++)centers[i]=cen.getDouble(i);
-        JSONArray sty = meta.getJSONArray("styles"); styles = new float[sty.length()][];
-        for(int i=0;i<sty.length();i++){ JSONArray row=sty.getJSONArray(i); styles[i]=new float[row.length()];
-            for(int j=0;j<row.length();j++)styles[i][j]=(float)row.getDouble(j); } }
-        env = OrtEnvironment.getEnvironment();
-        // Load into locals first: if decoder fails, encoder must not stay set
-        // (that would make every later call skip loading with decoder==null).
+        if (env == null) env = OrtEnvironment.getEnvironment();
         OrtSession enc=null, dec=null;
         try (OrtSession.SessionOptions opt = new OrtSession.SessionOptions()) {
             opt.setIntraOpNumThreads(4); opt.setInterOpNumThreads(1);
-            enc = env.createSession(new File(dir,"encoder.onnx").getAbsolutePath(), opt);
-            dec = env.createSession(new File(dir,"decoder.onnx").getAbsolutePath(), opt);
+            enc = env.createSession(new File(voiceDir(voice),"encoder.onnx").getAbsolutePath(), opt);
+            dec = env.createSession(new File(voiceDir(voice),"decoder.onnx").getAbsolutePath(), opt);
         } catch (Exception e) {
             try{ if(enc!=null)enc.close(); }catch(Exception ignored){}
             try{ if(dec!=null)dec.close(); }catch(Exception ignored){}
+            loadedVoice = null;
             throw e;
         }
-        encoder = enc; decoder = dec;
+        encoder = enc; decoder = dec; loadedVoice = voice;
     }
     private void loadVoiceMeta(File vf) throws Exception {
         byte[] metaBytes;

@@ -120,10 +120,10 @@ public class MainActivity extends Activity {
         LinearLayout guide = card();
         guide.addView(text(t("စတင်သုံးနည်း","How to start"), 18, "#F5C451", true));
         guide.addView(text(t(
-            "၁။ Shoon အသံကို download လုပ်ပါ (181 MB၊ internet တစ်ခါပဲ လိုပါတယ်)\n" +
+            "၁။ ကြိုက်တဲ့အသံကို download လုပ်ပါ (အသံတစ်မျိုးကို 181 MB စီ၊ internet တစ်ခါပဲ လိုပါတယ်)\n" +
             "၂။ အောက်က ခလုတ်နဲ့ Android TTS settings ဖွင့်ပြီး engine အဖြစ် \"Thuta TTS\" ကို ရွေးပါ\n" +
             "၃။ ဘာသာစကား မြန်မာ (Burmese) ရွေးပါ — Select to Speak နဲ့ မြန်မာစာ ဖတ်ပြပါမယ်",
-            "1. Download the Shoon voice (181 MB, internet once)\n" +
+            "1. Download any voice you like (181 MB per voice, internet once)\n" +
             "2. Open Android TTS settings below and choose \"Thuta TTS\" as the engine\n" +
             "3. Language: Burmese — Select to Speak will read Burmese text offline"),
             15, "#FFFFFF", false));
@@ -134,11 +134,11 @@ public class MainActivity extends Activity {
         voices.addView(text(t("အသံများ","Voices"), 18, "#F5C451", true));
         String[][] defs = {
             {"shoon","Shoon · ရှွန်း", t("အမျိုးသမီးအသံ · Full pack 181 MB","Female · Full pack 181 MB")},
-            {"thazin","Thazin · သဇင်", t("အမျိုးသမီးအသံ · Light 46 KB","Female · Light 46 KB")},
-            {"htet-myat","Htet Myat · ထက်မြတ်", t("အမျိုးသားအသံ · Light 46 KB","Male · Light 46 KB")},
-            {"ko-banyar","Ko Banyar · ကိုပညာ", t("အမျိုးသားအသံ · Light 46 KB","Male · Light 46 KB")},
+            {"thazin","Thazin · သဇင်", t("အမျိုးသမီးအသံ · Full pack 181 MB","Female · Full pack 181 MB")},
+            {"htet-myat","Htet Myat · ထက်မြတ်", t("အမျိုးသားအသံ · Full pack 181 MB","Male · Full pack 181 MB")},
+            {"ko-banyar","Ko Banyar · ကိုပညာ", t("အမျိုးသားအသံ · Full pack 181 MB","Male · Full pack 181 MB")},
         };
-        boolean baseReady = engine.isDownloaded();
+        boolean baseReady = engine.anyVoiceDownloaded();
         String current = engine.currentVoice();
         for(String[] d : defs){
             String id = d[0];
@@ -161,16 +161,11 @@ public class MainActivity extends Activity {
             btns.setOrientation(LinearLayout.HORIZONTAL);
             btns.setPadding(0, dp(8), 0, 0);
             if(!installed){
-                boolean light = !"shoon".equals(id);
-                Button dl = button(
-                    light && !baseReady ? t("Shoon အရင် download လုပ်ပါ","Download Shoon first")
-                    : light ? t("Download (46 KB)","Download (46 KB)")
-                            : t("Download (181 MB)","Download (181 MB)"),
+                Button dl = button(t("Download (181 MB)","Download (181 MB)"),
                     "#F5C451", "#0B2E25");
-                dl.setEnabled(!light || baseReady);
                 dl.setOnClickListener(v -> {
                     if(status!=null) status.setText(t("Download စတင်နေပါတယ်…","Starting download…"));
-                    if(light) engine.downloadLightVoice(id); else engine.download();
+                    engine.downloadVoice(id);
                 });
                 btns.addView(dl);
             } else {
@@ -179,9 +174,9 @@ public class MainActivity extends Activity {
                     use.setOnClickListener(v -> { engine.setVoice(id); buildUi(); });
                     btns.addView(use);
                 }
-                if(!"shoon".equals(id)){
+                {
                     Button del = button(t("ဖျက်မယ်","Delete"), "#1E4A3C", "#FFD9D9");
-                    del.setOnClickListener(v -> engine.deleteLightVoice(id));
+                    del.setOnClickListener(v -> engine.deleteVoice(id));
                     LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(
                         LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
                     dlp.setMargins(dp(10),0,0,0); del.setLayoutParams(dlp);
@@ -195,8 +190,8 @@ public class MainActivity extends Activity {
         progress.setMax(100); progress.setVisibility(View.GONE);
         voices.addView(progress);
         status = text(baseReady
-            ? t("Shoon အသံ အဆင်သင့်ဖြစ်ပါပြီ ✅","Shoon voice is ready ✅")
-            : t("Shoon အသံ download မလုပ်ရသေးပါ","Shoon voice not downloaded yet"),
+            ? t("အသံ အဆင်သင့်ဖြစ်ပါပြီ ✅","Voice is ready ✅")
+            : t("အသံ download မလုပ်ရသေးပါ","No voice downloaded yet"),
             14, "#CFE8DC", false);
         voices.addView(status);
         root.addView(voices);
@@ -236,9 +231,9 @@ public class MainActivity extends Activity {
         testBtns.setOrientation(LinearLayout.HORIZONTAL);
         Button speak = button(t("▶ ဖတ်ပြပါ","▶ Speak"), "#F5C451", "#0B2E25");
         speak.setOnClickListener(v -> {
-            if(!engine.isDownloaded()){
-                Toast.makeText(this, t("Shoon အသံ အရင် download လုပ်ပါ",
-                                       "Download the Shoon voice first"), Toast.LENGTH_LONG).show();
+            if(!engine.anyVoiceDownloaded()){
+                Toast.makeText(this, t("အသံတစ်မျိုး အရင် download လုပ်ပါ",
+                                       "Download a voice first"), Toast.LENGTH_LONG).show();
                 return;
             }
             engine.speak(testBox.getText().toString(), rateValue(), pitchValue());
@@ -266,9 +261,9 @@ public class MainActivity extends Activity {
         addSpace(14);
         root.addView(text(t(
             "အကြောင်း: Thuta TTS သည် Nara Mini v1 အသံ model (Apache-2.0) ကို သုံးထားပါတယ်။ " +
-            "Light voice တွေက Shoon engine ပေါ်မှာ အလုပ်လုပ်လို့ အရည်အသွေး အနည်းငယ် လျော့နိုင်ပါတယ်။",
+            "အသံတိုင်းက ကိုယ်ပိုင် full pack 181 MB စီ ဖြစ်ပြီး ၄ မျိုးလုံး ဒေါင်းရင် 724 MB ခန့် နေရာယူပါမယ်။",
             "About: Thuta TTS uses the Nara Mini v1 voice model (Apache-2.0). " +
-            "Light voices run on the Shoon engine, so quality may be slightly lower."),
+            "Every voice is its own full 181 MB pack; all four together take about 724 MB."),
             13, "#9FC9B8", false));
     }
     private float rateValue(){ return 0.5f + rateBar.getProgress()/100f; }
