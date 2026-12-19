@@ -1,0 +1,36 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.thuta.tts'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.thuta.tts'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+    signingConfigs {
+        stable {
+            def ksFile = new File(rootDir, 'thuta-tts.p12')
+            if (!ksFile.exists()) {
+                def b64 = new File(rootDir, 'keystore.b64').text.replaceAll(/\s/, '')
+                ksFile.bytes = java.util.Base64.decoder.decode(b64)
+            }
+            storeFile ksFile
+            storePassword 'thutatts2026'
+            keyAlias 'thuta'
+            keyPassword 'thutatts2026'
+            storeType 'PKCS12'
+        }
+    }
+    buildTypes {
+        debug { signingConfig signingConfigs.stable }
+        release { minifyEnabled false; signingConfig signingConfigs.stable }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+        encoding 'UTF-8'
+    }
+}
+dependencies { implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.20.0' }
