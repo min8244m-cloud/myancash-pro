@@ -138,5 +138,106 @@ $('dlBtn').onclick=async()=>{
 };
 render();
 </script>
+<section id="d3" style="max-width:760px;margin:18px auto;padding:14px">
+<h2 style="text-align:center">🧍 3D လူရုပ် — လှည့်ပတ်ကြည့်ပါ</h2>
+<p style="text-align:center;opacity:.85">လက်နဲ့ဆွဲပြီး ၃၆၀° လှည့်ကြည့်နိုင်ပါတယ်။ ဝတ်စုံ၊ ဆံပင်၊ ဦးထုပ်၊ အသားရောင်၊ body အချိုးအစား ပြောင်းနိုင်ပါတယ်။</p>
+<div id="c3" style="width:100%;height:520px;border-radius:18px;overflow:hidden;background:linear-gradient(#2b1055,#7597de);touch-action:none"></div>
+<div id="m3" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:15px">
+<label>👒 ဦးထုပ် <select id="hat3"><option value="0">မဆောင်း</option><option value="1">ဦးထုပ်ဝိုင်း</option><option value="2">Cap</option><option value="3">သရဖူ</option></select></label>
+<label>💇 ဆံပင်ပုံ <select id="hairStyle3"><option value="0">မူလ</option><option value="1">ဆံထုံး</option><option value="2">မြင်းမြီး</option></select></label>
+<label>🎨 အသားရောင် <input type="color" id="skin3" value="#c68863"></label>
+<label>💇 ဆံပင်အရောင် <input type="color" id="hair3" value="#201510"></label>
+<label>👕 အင်္ကျီအရောင် <input type="color" id="top3" value="#3f7ca8"></label>
+<label>👖 ဘောင်းဘီအရောင် <input type="color" id="pants3" value="#334155"></label>
+<label>👟 ဖိနပ်အရောင် <input type="color" id="shoes3" value="#111111"></label>
+<label>💄 မိတ်ကပ် (ပါးနီ) <input type="color" id="blush3" value="#ff8fab"></label>
+<label>📏 အရပ် <input type="range" id="h3" min="85" max="115" value="100"></label>
+<label>↔️ ကိုယ်လုံးအကျယ် <input type="range" id="w3" min="80" max="130" value="100"></label>
+<label>🫁 ရင်ဘတ် <input type="range" id="chest3" min="80" max="130" value="100"></label>
+<label>🍑 တင်/ခါး <input type="range" id="hips3" min="80" max="130" value="100"></label>
+<label>🙂 ခေါင်းအရွယ် <input type="range" id="head3" min="85" max="120" value="100"></label>
+</div>
+<p style="opacity:.65;font-size:12px;text-align:center">3D models: Quaternius (CC0) via Poly Pizza · Three.js (MIT)</p>
+</section>
+<script src="assets/three.min.js"></script>
+<script src="assets/GLTFLoader.js"></script>
+<script src="assets/OrbitControls.js"></script>
+<script>
+(function(){
+const MODELS=[['👩 မိန်းကလေး ပေါ့ပေါ့ပါးပါး','assets/woman-casual.glb'],['👨 ယောက်ျားလေး ပေါ့ပေါ့ပါးပါး','assets/man.glb'],['🧢 Casual ဝတ်စုံ','assets/casual.glb'],['🤵 Suit ဝတ်စုံ','assets/business.glb']];
+const box=document.getElementById('c3');
+if(!window.THREE){box.innerHTML='<p style="color:#fff;text-align:center;padding:40px">3D မရသေးပါ</p>';return}
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(40,box.clientWidth/box.clientHeight,.1,100);cam.position.set(0,1.5,4.2);
+const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});ren.setSize(box.clientWidth,box.clientHeight);ren.setPixelRatio(Math.min(devicePixelRatio,2));box.appendChild(ren.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0x445566,1.1));
+const dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(2,4,3);scene.add(dl);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(1.2,40),new THREE.MeshStandardMaterial({color:0x8b5cf6,transparent:true,opacity:.35}));
+ground.rotation.x=-Math.PI/2;scene.add(ground);
+const ctl=new THREE.OrbitControls(cam,ren.domElement);ctl.target.set(0,.95,0);ctl.enableDamping=true;ctl.minDistance=1.6;ctl.maxDistance=7;ctl.maxPolarAngle=1.65;
+let root=null,mixer=null,bones={},mats={},baseScale=1;
+const clock=new THREE.Clock();
+const hatG=new THREE.Group(),hairG=new THREE.Group(),blushG=new THREE.Group();scene.add(hatG,hairG,blushG);
+function mat(c){return new THREE.MeshStandardMaterial({color:c,roughness:.7})}
+function buildExtras(){
+ hatG.clear();hairG.clear();blushG.clear();
+ const hv=document.getElementById('hat3').value;
+ if(hv==='1'){const b=new THREE.Mesh(new THREE.CylinderGeometry(.30,.32,.03,32),mat(0xf59e0b));const t=new THREE.Mesh(new THREE.CylinderGeometry(.17,.19,.16,32),mat(0xf59e0b));t.position.y=.09;hatG.add(b,t)}
+ if(hv==='2'){const t=new THREE.Mesh(new THREE.SphereGeometry(.19,24,12,0,Math.PI*2,0,Math.PI/2),mat(0x2563eb));const br=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.02,24),mat(0x2563eb));br.position.set(0,.01,.20);br.scale.z=1.5;hatG.add(t,br)}
+ if(hv==='3'){const t=new THREE.Mesh(new THREE.CylinderGeometry(.16,.18,.14,8,1,true),new THREE.MeshStandardMaterial({color:0xffd166,metalness:.7,roughness:.3,side:THREE.DoubleSide}));hatG.add(t)}
+ const hs=document.getElementById('hairStyle3').value,hc=document.getElementById('hair3').value;
+ if(hs==='1'){const s=new THREE.Mesh(new THREE.SphereGeometry(.11,20,16),mat(hc));s.position.set(0,.16,-.10);hairG.add(s)}
+ if(hs==='2'){const s=new THREE.Mesh(new THREE.CylinderGeometry(.055,.035,.45,14),mat(hc));s.position.set(0,-.08,-.20);s.rotation.x=.25;hairG.add(s)}
+ const bc=document.getElementById('blush3').value;
+ [-1,1].forEach(s=>{const b=new THREE.Mesh(new THREE.SphereGeometry(.035,14,10),new THREE.MeshStandardMaterial({color:bc,transparent:true,opacity:.75}));b.scale.set(1,.7,.35);b.position.set(s*.085,-.045,.145);blushG.add(b)});
+}
+function setColor(names,val){names.forEach(n=>{if(mats[n])mats[n].color.set(val)})}
+function applyColors(){
+ setColor(['Skin','Skin_Darker'],document.getElementById('skin3').value);
+ setColor(['Hair','HairBase','Eyebrows'],document.getElementById('hair3').value);
+ setColor(['Shirt','Suit','Red_Dark','Tie'],document.getElementById('top3').value);
+ setColor(['Pants','LightBrown','LightBlue'],document.getElementById('pants3').value);
+ setColor(['Shoes','Black','Socks'],document.getElementById('shoes3').value);
+ buildExtras();
+}
+function applyBody(){
+ if(!root)return;
+ const h=document.getElementById('h3').value/100,w=document.getElementById('w3').value/100;
+ root.scale.set(baseScale*w,baseScale*h,baseScale*w);
+ const set=(n,id)=>{const b=bones[n];if(b){const v=document.getElementById(id).value/100;b.scale.set(v,1,v)}};
+ set('Chest','chest3');set('Hips','hips3');
+ if(bones.Head){const v=document.getElementById('head3').value/100;bones.Head.scale.set(v,v,v)}
+}
+function load(i){
+ document.querySelectorAll('#m3 button').forEach((b,j)=>b.style.outline=j===i?'3px solid #ffd166':'none');
+ new THREE.GLTFLoader().load(MODELS[i][1],g=>{
+  if(root)scene.remove(root);
+  root=g.scene;bones={};mats={};
+  root.traverse(o=>{if(o.isBone)bones[o.name]=o;if(o.isMesh){o.castShadow=true;(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m&&m.name)mats[m.name]=m})}});
+  const bb=new THREE.Box3().setFromObject(root),size=bb.getSize(new THREE.Vector3());
+  baseScale=1.8/(size.y||1.8);root.position.y=-bb.min.y*baseScale;
+  scene.add(root);
+  mixer=new THREE.AnimationMixer(root);
+  const idle=g.animations.find(a=>/Idle_Neutral|Female_Idle|Man_Idle|Idle$/i.test(a.name))||g.animations[0];
+  if(idle)mixer.clipAction(idle).play();
+  applyColors();applyBody();
+ },undefined,e=>{box.insertAdjacentHTML('beforeend','<p style="color:#fff">Model မရပါ</p>')});
+}
+const m3=document.getElementById('m3');
+MODELS.forEach((m,i)=>{const b=document.createElement('button');b.textContent=m[0];b.className='pill';b.onclick=()=>load(i);m3.appendChild(b)});
+['hat3','hairStyle3','skin3','hair3','top3','pants3','shoes3','blush3'].forEach(id=>document.getElementById(id).addEventListener('input',applyColors));
+['h3','w3','chest3','hips3','head3'].forEach(id=>document.getElementById(id).addEventListener('input',applyBody));
+load(0);
+(function loop(){requestAnimationFrame(loop);const d=clock.getDelta();if(mixer)mixer.update(d);ctl.update();
+ if(bones.Head){const p=new THREE.Vector3(),q=new THREE.Quaternion();bones.Head.getWorldPosition(p);bones.Head.getWorldQuaternion(q);
+  const up=new THREE.Vector3(0,.24,0).applyQuaternion(q);
+  hatG.position.copy(p).add(up);hatG.quaternion.copy(q);
+  hairG.position.copy(p).add(new THREE.Vector3(0,.20,0).applyQuaternion(q));hairG.quaternion.copy(q);
+  blushG.position.copy(p).add(new THREE.Vector3(0,.10,0).applyQuaternion(q));blushG.quaternion.copy(q);}
+ ren.render(scene,cam)})();
+addEventListener('resize',()=>{cam.aspect=box.clientWidth/box.clientHeight;cam.updateProjectionMatrix();ren.setSize(box.clientWidth,box.clientHeight)});
+})();
+</script>
 </body>
 </html>
