@@ -12,3 +12,5 @@ by character/outfit. Burmese UI, random look, save favourites, download picture.
 - APK build: paste `WORKFLOW-PASTE.yml` into `.github/workflows/build-apk.yml`
   on the `dressup-game` branch (Muse cannot write workflow files), then push or
   run the workflow manually. Release tag: `style-star-v1.0.<run_number>`.
+
+Build retry: launcher icon fixed for pre-API26.
