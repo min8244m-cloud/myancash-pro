@@ -1,0 +1,55 @@
+name: Build Style Star APK
+on:
+  push:
+    branches: [dressup-game]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dressup-game
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+      - name: Install SDK packages
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.7'
+      - name: Prepare web assets
+        run: |
+          mkdir -p app/src/main/assets/assets
+          cp index.html app/src/main/assets/index.html
+          for f in assets-b64/*.b64; do
+            out="app/src/main/assets/assets/$(basename "$f" .b64)"
+            base64 -d "$f" > "$out"
+          done
+          ls -la app/src/main/assets/assets | head -30
+      - name: Build debug APK
+        run: gradle assembleDebug --stacktrace 2>&1 | tee build.log; test ${PIPESTATUS[0]} -eq 0
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: StyleStar-build-log
+          path: build.log
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: StyleStar-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
+      - name: Publish Release
+        if: github.ref == 'refs/heads/dressup-game'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: style-star-v1.0.${{ github.run_number }}
+          name: Style Star v1.0.${{ github.run_number }}
+          files: app/build/outputs/apk/debug/app-debug.apk
