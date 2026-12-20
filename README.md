@@ -1,12 +1,14 @@
-# စာအုပ်စင် — Myanmar Digital Library
+# Style Star — ဝတ်စုံလဲ ဂိမ်း (Dress-up Game)
 
-မြန်မာစာအုပ်များ ဖတ်ရှုရန် original ဒစ်ဂျစ်တယ်စာကြည့်တိုက် web app။
+Realistic full-body standing characters (2 female + 2 male), each with 4 outfits
+including shoes and hats. Hair style, makeup, skin tone and body proportions vary
+by character/outfit. Burmese UI, random look, save favourites, download picture.
 
-- စာအုပ် catalogue, အမျိုးအစားအလိုက် ရှာဖွေခြင်း
-- အွန်လိုင်း ဖတ်ရန် (reader, theme, font size, အသံဖတ်)
-- EPUB / TXT download (browser မှ တိုက်ရိုက် ထုတ်ပေးသည်)
-- ကိုယ့်စာအုပ် ထည့်ရန် (စာသားရေး / TXT / EPUB တင်)
-- အကြိုက်ဆုံး၊ မှတ်ချက်၊ ဖတ်လက်စနေရာ သိမ်းဆည်းခြင်း
-- ကိုယ်ပိုင် Firebase project ဖြင့် optional sync
-
-GitHub Pages: Settings → Pages → Branch: main / (root) → Save
+- Web app: `index.html` + `assets/` (images stored as `assets-b64/*.b64` in git,
+  decoded by the workflow into the APK; decode locally to run the web version)
+- Android: WebView wrapper, applicationId `com.dressup.style`, stable signing key
+  (`keystore.b64` — note: anyone who can read this repo could sign as the app;
+  move to GitHub Secrets for a public release)
+- APK build: paste `WORKFLOW-PASTE.yml` into `.github/workflows/build-apk.yml`
+  on the `dressup-game` branch (Muse cannot write workflow files), then push or
+  run the workflow manually. Release tag: `style-star-v1.0.<run_number>`.

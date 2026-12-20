@@ -3,392 +3,140 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>စာအုပ်စင် — Myanmar Digital Library</title>
-<meta name="description" content="မြန်မာစာအုပ်များ ဖတ်ရှုရန် ဒစ်ဂျစ်တယ်စာကြည့်တိုက်">
-<meta name="theme-color" content="#7a3b1e">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;800&family=Noto+Serif+Myanmar:wght@500;700;900&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<title>Style Star — ဝတ်စုံလဲ ဂိမ်း</title>
 <style>
-:root{--paper:#faf3e7;--paper2:#f3e7d3;--ink:#2b2118;--muted:#7d6a58;--accent:#7a3b1e;--accent2:#b96a2c;--gold:#d9a441;--card:#fffaf0;--line:#e5d5bd;--green:#2e6b4f;--shadow:0 8px 28px rgba(90,55,20,.14)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:"Noto Sans Myanmar",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.75}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background:radial-gradient(600px 300px at 10% -5%,rgba(217,164,65,.25),transparent 60%),radial-gradient(700px 350px at 95% 0,rgba(185,106,44,.18),transparent 60%)}
-header{position:sticky;top:0;z-index:20;background:rgba(250,243,231,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:10px;padding:10px 16px}
-.logo{display:flex;align-items:center;gap:10px;cursor:pointer;border:0;background:none;color:inherit;text-align:left}
-.logo-mark{width:42px;height:42px;border-radius:11px;background:linear-gradient(145deg,var(--accent),var(--accent2));color:#ffe9c4;display:grid;place-items:center;font-family:"Noto Serif Myanmar",serif;font-weight:900;font-size:22px;box-shadow:var(--shadow)}
-.logo b{font-family:"Noto Serif Myanmar",serif;font-size:20px;display:block;line-height:1.25}
-.logo span{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
-.bar nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 15px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:.15s}
-.btn:hover{transform:translateY(-1px);border-color:var(--accent2)}
-.btn.primary{background:linear-gradient(145deg,var(--accent),var(--accent2));color:#fff7ea;border-color:transparent}
-.btn.green{background:var(--green);color:#fff;border-color:transparent}
-.btn.danger{color:#a11;border-color:#e3b3b3}
-.btn.small{padding:5px 11px;font-size:13px}
-main{max-width:1100px;margin:auto;padding:0 16px 70px;position:relative}
-.hero{text-align:center;padding:44px 12px 26px}
-.hero h1{font-family:"Noto Serif Myanmar",serif;font-size:clamp(30px,6vw,52px);line-height:1.35;margin:0 0 8px}
-.hero h1 em{color:var(--accent);font-style:normal}
-.hero p{color:var(--muted);max-width:620px;margin:0 auto 22px}
-.search{display:flex;gap:8px;max-width:640px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:var(--shadow)}
-.search input{flex:1;border:0;outline:0;background:transparent;font:inherit;padding:6px 14px;min-width:0}
-.stats{display:flex;gap:18px;justify-content:center;margin-top:18px;color:var(--muted);font-size:14px;flex-wrap:wrap}
-.stats b{color:var(--accent);font-size:19px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:18px 2px 6px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
-.chip.on{background:var(--accent);color:#fff7ea;border-color:transparent}
-.toolbar{display:flex;align-items:center;gap:10px;margin:14px 0;flex-wrap:wrap}
-.toolbar h2{font-family:"Noto Serif Myanmar",serif;margin:0;font-size:23px}
-.toolbar select{margin-left:auto;font:inherit;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:18px}
-@media(max-width:520px){.grid{grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:13px}}
-.book{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:.18s;box-shadow:0 3px 12px rgba(90,55,20,.07)}
-.book:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.cover{aspect-ratio:2/3;display:flex;flex-direction:column;justify-content:space-between;padding:16px 14px;color:#fff;position:relative;overflow:hidden}
-.cover::after{content:"";position:absolute;inset:8px;border:1px solid rgba(255,255,255,.45);border-radius:8px;pointer-events:none}
-.cover .cat{font-size:11px;letter-spacing:.1em;opacity:.9}
-.cover .ct{font-family:"Noto Serif Myanmar",serif;font-weight:900;font-size:21px;line-height:1.5;text-shadow:0 2px 8px rgba(0,0,0,.35)}
-.cover .ca{font-size:13px;opacity:.95}
-.book .meta{padding:11px 13px 13px}
-.book .meta b{display:block;line-height:1.5;font-size:15px}
-.book .meta span{color:var(--muted);font-size:13px}
-.book .nums{display:flex;gap:12px;color:var(--muted);font-size:12.5px;margin-top:5px}
-.empty{text-align:center;color:var(--muted);padding:56px 16px;background:var(--card);border:1px dashed var(--line);border-radius:18px}
-.view{display:none}.view.on{display:block;animation:fade .25s}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
-.detail{display:grid;grid-template-columns:240px 1fr;gap:28px;padding-top:28px}
-@media(max-width:640px){.detail{grid-template-columns:150px 1fr;gap:18px}}
-.detail .cover{border-radius:14px;box-shadow:var(--shadow)}
-.detail h1{font-family:"Noto Serif Myanmar",serif;line-height:1.45;margin:4px 0 6px;font-size:clamp(24px,4.5vw,38px)}
-.tag{display:inline-block;background:var(--paper2);color:var(--accent);border-radius:999px;padding:2px 12px;font-size:13px;font-weight:700}
-.kv{color:var(--muted);font-size:14.5px;margin:10px 0}
-.kv b{color:var(--ink)}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:22px}
-.panel h3{font-family:"Noto Serif Myanmar",serif;margin:0 0 10px}
-.chapter-list{list-style:none;margin:0;padding:0}
-.chapter-list li{display:flex;justify-content:space-between;gap:10px;padding:11px 6px;border-bottom:1px solid var(--line);cursor:pointer}
-.chapter-list li:hover{color:var(--accent)}
-.review{border-bottom:1px solid var(--line);padding:12px 2px}
-.stars{color:var(--gold);letter-spacing:2px}
-form label{display:block;font-weight:700;font-size:14px;margin:14px 0 5px}
-form input,form select,form textarea{width:100%;font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
-form textarea{min-height:150px;resize:vertical}
-.star-pick{display:flex;gap:4px}
-.star-pick button{background:none;border:0;font-size:28px;color:#d8c6a8;cursor:pointer;padding:0}
-.star-pick button.on{color:var(--gold)}
-.note{font-size:13.5px;color:var(--muted)}
-.reader-wrap{max-width:760px;margin:auto;padding-top:18px}
-.reader-tools{display:flex;gap:7px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
-.progress{height:8px;background:var(--paper2);border-radius:99px;overflow:hidden;margin:14px 0 4px}
-.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--accent2),var(--gold));width:0;transition:.3s}
-.page{background:#fffdf7;border:1px solid var(--line);border-radius:18px;padding:clamp(20px,5vw,46px);box-shadow:var(--shadow);min-height:55vh}
-.page.sepia{background:#f6ead2}.page.dark{background:#211a14;color:#f0e4d0;border-color:#3a2e22}
-.page h2{font-family:"Noto Serif Myanmar",serif;line-height:1.5;text-align:center;margin:0 0 22px}
-.page p{font-family:"Noto Serif Myanmar",serif;text-indent:2em;margin:0 0 1em;text-align:justify}
-.reader-nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
-#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#2b2118;color:#fff7ea;padding:12px 20px;border-radius:999px;z-index:50;transition:.3s;max-width:92vw;text-align:center;box-shadow:var(--shadow);font-size:14.5px}
-#toast.show{transform:translate(-50%,0)}
-footer{text-align:center;color:var(--muted);font-size:13.5px;padding:26px 16px 40px;border-top:1px solid var(--line)}
-details{margin-top:14px}summary{cursor:pointer;font-weight:700;color:var(--accent)}
-code{background:var(--paper2);padding:1px 7px;border-radius:6px;font-size:13px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,"Noto Sans Myanmar",sans-serif;background:linear-gradient(160deg,#1a1033,#3b1854 55%,#6d1b4e);color:#fff;min-height:100vh}
+header{padding:16px 16px 6px;text-align:center}
+h1{margin:0;font-size:28px;letter-spacing:.5px}
+h1 .gold{color:#ffd166}
+.sub{opacity:.85;font-size:14px;margin-top:4px}
+main{max-width:560px;margin:0 auto;padding:10px 14px 110px}
+.stage{position:relative;border-radius:24px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.5);aspect-ratio:3/4;background:#222}
+.stage img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:opacity .25s}
+.stage .frame{position:absolute;inset:0;pointer-events:none;border:3px solid rgba(255,209,102,.55);border-radius:24px}
+.lookname{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);padding:8px 14px;border-radius:999px;font-size:15px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 2px 2px}
+.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:5px 11px;border-radius:999px;font-size:13px}
+h2{font-size:17px;margin:20px 2px 10px}
+.row{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.card{flex:0 0 auto;width:84px;text-align:center;cursor:pointer}
+.card img{width:84px;height:112px;object-fit:cover;object-position:top;border-radius:16px;border:3px solid transparent;display:block}
+.card.sel img{border-color:#ffd166}
+.card span{font-size:13px;display:block;margin-top:5px;line-height:1.35}
+.pill{flex:0 0 auto;background:rgba(255,255,255,.14);border:2px solid transparent;color:#fff;padding:9px 16px;border-radius:999px;font-size:15px;cursor:pointer;font-family:inherit}
+.pill.sel{border-color:#ffd166;background:rgba(255,209,102,.22)}
+.note{font-size:13px;opacity:.75;line-height:1.6;margin:14px 2px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(20,10,40,.92);backdrop-filter:blur(10px);padding:12px 14px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center}
+.bar button{flex:1;max-width:170px;border:0;border-radius:999px;padding:14px 8px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}
+#randomBtn{background:linear-gradient(90deg,#ff5e8a,#ff9a5e);color:#fff}
+#saveBtn{background:#ffd166;color:#3b1854}
+#dlBtn{background:rgba(255,255,255,.16);color:#fff}
+.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%) translateY(-80px);background:#ffd166;color:#3b1854;font-weight:700;padding:11px 22px;border-radius:999px;transition:transform .3s;z-index:9;font-size:15px}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.fav{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
+.fav img{width:64px;height:86px;object-fit:cover;object-position:top;border-radius:12px;cursor:pointer}
+.empty{opacity:.6;font-size:14px}
 </style>
 </head>
 <body>
-<header><div class="bar">
-<button class="logo" onclick="go('home')"><span class="logo-mark">စ</span><span><b>စာအုပ်စင်</b><span>Myanmar Digital Library</span></span></button>
-<nav>
-<button class="btn small" onclick="go('home')">ပင်မစာမျက်နှာ</button>
-<button class="btn small" onclick="showFavs()">♥ အကြိုက်ဆုံး</button>
-<button class="btn small primary" onclick="go('add')">+ စာအုပ်ထည့်ရန်</button>
-<button class="btn small" id="installBtn" style="display:none">App သွင်းရန်</button>
-</nav></div></header>
+<header>
+  <h1>⭐ Style <span class="gold">Star</span></h1>
+  <div class="sub">ဝတ်စုံ၊ ဆံပင်၊ မိတ်ကပ် စိတ်ကြိုက် လဲဝတ်ကြည့်ပါ 👗</div>
+</header>
 <main>
-<!-- HOME -->
-<section class="view on" id="view-home">
-<div class="hero">
-<h1>မြန်မာစာပေကို<br><em>လက်တစ်ကမ်းမှာ</em> ဖတ်ပါ</h1>
-<p>ဝတ္ထု၊ တရား၊ ကလေးပုံပြင်၊ ကဗျာနှင့် အသိပညာစာအုပ်များကို အခမဲ့ ဖတ်ရှုနိုင်ပြီး ကိုယ့်စာအုပ်ကိုလည်း ထည့်သွင်းမျှဝေနိုင်ပါတယ်။</p>
-<div class="search"><input id="q" placeholder="စာအုပ်အမည်၊ စာရေးသူ ရှာရန်…" oninput="render()"><button class="btn primary" onclick="render()">ရှာရန်</button></div>
-<div class="stats" id="heroStats"></div>
-</div>
-<div class="chips" id="chips"></div>
-<div class="toolbar"><h2 id="gridTitle">စာအုပ်အားလုံး</h2>
-<select id="sort" onchange="render()">
-<option value="new">အသစ်ဆုံး အရင်</option><option value="views">အဖတ်အများဆုံး</option><option value="downloads">Download အများဆုံး</option><option value="title">အမည်အလိုက်</option>
-</select></div>
-<div class="grid" id="grid"></div>
-<div class="panel"><h3>☁️ Firebase Sync (ကိုယ်ပိုင် project ဖြင့်)</h3>
-<p class="note">အကြိုက်ဆုံး၊ မှတ်ချက်နှင့် ဖတ်လက်စနေရာကို ဖုန်းအချင်းချင်း sync လုပ်ချင်ရင် <b>ကိုယ်ပိုင်</b> Firebase project ၏ config ကို ထည့်ပါ။ Config ကို ဒီစက်ထဲမှာပဲ သိမ်းပြီး တခြားသူ့ project ကို မသုံးပါ။ မထည့်လည်း app က အပြည့်အဝ အလုပ်လုပ်ပါတယ်။</p>
-<details><summary>ပြုလုပ်နည်း အဆင့်ဆင့်</summary>
-<ol class="note">
-<li><code>console.firebase.google.com</code> မှာ project အသစ် ဖန်တီးပြီး Web app ထည့်ပါ။</li>
-<li>Authentication → Google ကို ဖွင့်ပါ။ Firestore Database ကို ဖန်တီးပါ။</li>
-<li>အောက်က config ၄ ခုကို ကူးထည့်ပြီး သိမ်းပါ၊ ထို့နောက် Google ဖြင့် ဝင်ပါ။</li>
-<li>Firestore Rules မှာ <code>users/{uid}</code> ကို ကိုယ်တိုင်သာ ဖတ်/ရေးခွင့်ပေးပါ။</li></ol></details>
-<form id="fbForm">
-<label>apiKey</label><input id="fbKey" autocomplete="off">
-<label>authDomain</label><input id="fbDomain" placeholder="your-project.firebaseapp.com">
-<label>projectId</label><input id="fbProject">
-<label>appId</label><input id="fbApp">
-<div class="actions"><button class="btn" type="submit">Config သိမ်းရန်</button><button class="btn green" type="button" onclick="firebaseSync()">Google ဖြင့် ဝင်ပြီး Sync လုပ်ရန်</button></div>
-<p class="note" id="fbStatus"></p></form></div>
-</section>
-<!-- DETAIL -->
-<section class="view" id="view-detail"><div id="detailBox"></div></section>
-<!-- READER -->
-<section class="view" id="view-reader"><div class="reader-wrap" id="readerBox"></div></section>
-<!-- ADD -->
-<section class="view" id="view-add">
-<div class="panel" style="max-width:760px;margin:28px auto">
-<h3>📚 ကိုယ့်စာအုပ် ထည့်ရန်</h3>
-<p class="note">ကိုယ်တိုင်ရေးထားသော စာအုပ်/စာသားကို ထည့်နိုင်ပါတယ်။ TXT သို့မဟုတ် EPUB file ကိုလည်း တင်နိုင်ပြီး စာအုပ်က ဒီစက်ထဲမှာ သိမ်းထားကာ catalogue ထဲ ပေါ်လာပါမယ်။</p>
-<form id="addForm">
-<label>စာအုပ်အမည် *</label><input id="aTitle" required>
-<label>စာရေးသူ *</label><input id="aAuthor" required>
-<label>အမျိုးအစား</label><select id="aCat"></select>
-<label>အညွှန်း</label><textarea id="aAbout" style="min-height:80px" placeholder="စာအုပ်အကြောင်း အကျဉ်းချုပ်…"></textarea>
-<label>File တင်ရန် (TXT / EPUB)</label><input type="file" id="aFile" accept=".txt,.epub,text/plain,application/epub+zip">
-<label>သို့မဟုတ် စာသား တိုက်ရိုက်ရေးရန်</label>
-<p class="note">အခန်းခွဲချင်ရင် စာကြောင်းအသစ်မှာ <code>## အခန်းခေါင်းစဉ်</code> လို့ ရေးပါ။</p>
-<textarea id="aText" placeholder="## အခန်း ၁&#10;စာသားများ…"></textarea>
-<div class="actions"><button class="btn primary" type="submit">စာအုပ်စင်ပေါ် တင်ရန်</button></div>
-</form></div>
-</section>
+  <div class="stage" id="stage">
+    <img id="mainImg" alt="ဇာတ်ကောင်">
+    <div class="frame"></div>
+    <div class="lookname" id="lookName"></div>
+  </div>
+  <div class="chips" id="chips"></div>
+
+  <h2>👤 ဇာတ်ကောင် ရွေးပါ</h2>
+  <div class="row" id="chars"></div>
+
+  <h2>👗 ဝတ်စုံ ရွေးပါ <span style="font-size:13px;opacity:.7">(ဖိနပ် + ဦးထုပ် ပါပြီးသား)</span></h2>
+  <div class="row" id="outfits"></div>
+
+  <h2>🎨 နောက်ခံ အရောင်</h2>
+  <div class="row" id="bgs"></div>
+
+  <h2>💖 သိမ်းထားတဲ့ ပုံစံများ</h2>
+  <div class="fav" id="favs"><span class="empty">မရှိသေးပါ — ကြိုက်တဲ့ပုံစံကို 💖 နှိပ်ပြီး သိမ်းပါ</span></div>
+
+  <p class="note">မှတ်ချက် — ဝတ်စုံတစ်စုံချင်းစီမှာ ဆံပင်ပုံစံ၊ မိတ်ကပ်၊ ဖိနပ်၊ ဦးထုပ်တို့ ပါပြီးသားဖြစ်ပါတယ်။ ဇာတ်ကောင်ပြောင်းရင် အသားရောင်၊ မျက်နှာ၊ body အချိုးအစားလည်း ပြောင်းသွားပါမယ်။</p>
 </main>
-<footer>စာအုပ်စင် — Myanmar Digital Library<br>မြန်မာစာပေ ချစ်သူများအတွက် အခမဲ့ ဒစ်ဂျစ်တယ်စာကြည့်တိုက်</footer>
-<div id="toast"></div>
+<div class="bar">
+  <button id="randomBtn">🎲 ကျပန်း</button>
+  <button id="saveBtn">💖 သိမ်းမယ်</button>
+  <button id="dlBtn">📷 ပုံသိမ်း</button>
+</div>
+<div class="toast" id="toast"></div>
 <script>
-"use strict";
-const CATS=["အားလုံး","ဝတ္ထု","ဘာသာပြန်","တရား","ကလေးပုံပြင်","ပညာရေး","သမိုင်း","ကဗျာ","ကျန်းမာရေး"];
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),3200)}
-const store={get(k,d){try{const v=localStorage.getItem("sarpay-"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("sarpay-"+k,JSON.stringify(v))}catch(e){toast("သိမ်းဆည်းရန် နေရာ ပြည့်နေပါတယ်")}}}
-const SEED=[
-{id:"seed-milo-star",title:"ဆင်ကလေး မိုင်လို နှင့် ပျောက်နေသော ကြယ်",author:"စာအုပ်စင် အယ်ဒီတာ",cat:"ကလေးပုံပြင်",lang:"မြန်မာ",hue:265,added:8,about:"အိပ်ရာဝင်ချိန် ပုံပြင်။ ဆင်ကလေး မိုင်လိုက လမ်းပျောက်နေသော ကြယ်ကလေးကို အိမ်ပြန်ပို့ပေးသည့် နွေးထွေးသော ဇာတ်လမ်း။ သူငယ်ချင်းကို ကူညီခြင်း၏ အဓိပ္ပာယ်ကို ကလေးများ သင်ယူနိုင်ပါတယ်။",chapters:[
-{t:"အခန်း ၁ — ကောင်းကင်က အသံ",p:["ညတစ်ည၊ တောအုပ်ကလေး တိတ်ဆိတ်နေချိန်မှာ ဆင်ကလေး မိုင်လို အိပ်ရာဝင်ရန် ပြင်နေပါတယ်။ မေမေက နွေးထွေးသော စောင်ကလေး ခြုံပေးပြီး နဖူးကို နမ်းလိုက်ပါတယ်။","အဲဒီအချိန်မှာ ပြတင်းပေါက်အပြင်ဘက်က သေးငယ်သော အသံတစ်သံ ကြားရပါတယ်။ “ကူညီပါဦး… ကျွန်တော် လမ်းပျောက်နေလို့ပါ” တဲ့။ မိုင်လို မျက်လုံးဖွင့်ကြည့်တော့ မြက်ခင်းပေါ်မှာ တုန်ရီနေသော ကြယ်ကလေးတစ်လုံး ထိုင်နေပါတယ်။","“မကြောက်ပါနဲ့” လို့ မိုင်လိုက နူးညံ့စွာ ပြောပါတယ်။ “မင်းရဲ့ အိမ်က ဘယ်မှာလဲ။ ငါ ကူညီပေးမယ်။” ကြယ်ကလေးက ကောင်းကင်ကို လက်ညှိုးထိုးပြီး “အဲဒီမှာ… ဒါပေမယ့် ကျွန်တော် အရမ်းသေးတော့ မပျံနိုင်ဘူး” လို့ ပြောပါတယ်။"]},
-{t:"အခန်း ၂ — လမင်းကြီးဆီသို့",p:["မိုင်လိုက ကြယ်ကလေးကို နှာမောင်းပေါ် တင်ပြီး တောင်ကုန်းထိပ်သို့ လျှောက်သွားပါတယ်။ လမ်းမှာ ဇီးကွက်ကြီးက “လမင်းကြီးကို မေးကြည့်ပါ၊ သူက ကောင်းကင်လမ်းအားလုံး သိတယ်” လို့ အကြံပေးပါတယ်။","တောင်ကုန်းထိပ်ရောက်တော့ လမင်းကြီးက ပြုံးပြီး “ကြယ်ကလေး၊ မင်းရဲ့ အလင်းကို ယုံကြည်ပါ။ သူငယ်ချင်းက အားပေးရင် မင်း ပျံနိုင်ပါတယ်” လို့ ပြောပါတယ်။","မိုင်လိုက “မင်း လုပ်နိုင်တယ်၊ ငါ ဒီမှာ ရှိတယ်” လို့ တိုးတိုးလေး ပြောလိုက်တာနဲ့ ကြယ်ကလေး တဖြည်းဖြည်း လင်းလာပြီး ကောင်းကင်သို့ ပျံတက်သွားပါတယ်။"]},
-{t:"အခန်း ၃ — အိမ်ပြန်ရောက်ပြီ",p:["ကြယ်ကလေးက သူ့နေရာလေးမှာ ပြန်ထိုင်ပြီး မိုင်လိုကို ကြည့်ကာ မျက်တောင်ခတ်ပြပါတယ်။ “ကျေးဇူးတင်ပါတယ် သူငယ်ချင်း” တဲ့။","မိုင်လို အိမ်ပြန်ရောက်တော့ မေမေက စောင့်နေပါတယ်။ “သူတစ်ပါးကို ကူညီလိုက်တဲ့ နှလုံးသားက ကြယ်တစ်လုံးလိုပဲ လင်းတယ်” လို့ မေမေက ပြောပါတယ်။","မိုင်လို မျက်လုံးမှိတ်လိုက်ချိန်မှာ ကောင်းကင်က ကြယ်ကလေးက သူ့အတွက် အထူး တောက်ပနေပါတယ်။ ကောင်းသောညပါ မိုင်လို။ ကောင်းသောညပါ ကြယ်ကလေး။"]}]},
-{id:"seed-dhamma-morning",title:"နံနက်ခင်း စိတ်အေးချမ်းမှု",author:"အေးမြသူ",cat:"တရား",lang:"မြန်မာ",hue:32,added:7,about:"နေ့တစ်နေ့ကို အေးချမ်းစွာ စတင်နိုင်ရန် တိုတောင်းသော တရားအတွေး ၃ ပုဒ်။ မေတ္တာ၊ သတိနှင့် ကျေးဇူးတင်ခြင်းတို့ကို နေ့စဉ်ဘဝထဲ လက်တွေ့ကျင့်သုံးနည်း။",chapters:[
-{t:"အခန်း ၁ — အသက်ရှူခြင်းနှင့် သတိ",p:["နံနက်ခင်း မျက်လုံးဖွင့်ချိန်မှာ ဖုန်းကို အရင်မကိုင်ပါနဲ့။ အသက်ကို ဖြည်းဖြည်းရှူသွင်း၊ ဖြည်းဖြည်းရှူထုတ်ပြီး ကိုယ့်စိတ်ကို သတိထားကြည့်ပါ။ စိတ်က အတွေးများစွာဆီ ပြေးနေရင်လည်း အပြစ်မတင်ပါနဲ့၊ အသက်ရှူခြင်းဆီ နူးညံ့စွာ ပြန်ခေါ်လာပါ။","သတိဆိုတာ ခက်ခဲသော အလုပ်မဟုတ်ပါ။ လက်ရှိအခိုက်အတန့်ကို သိရှိနေခြင်းသာ ဖြစ်ပါတယ်။ ရေချိုးချိန် ရေရဲ့ အေးမြမှုကို သိခြင်း၊ လက်ဖက်ရည် သောက်ချိန် အရသာကို သိခြင်းတို့သည် သတိပင် ဖြစ်ပါတယ်။","တစ်နေ့ကို ငါးမိနစ် သတိနှင့် စတင်ခြင်းက စိတ်ကို တည်ငြိမ်စေပြီး ဆုံးဖြတ်ချက်များကို ပိုမို ရှင်းလင်းစေပါတယ်။"]},
-{t:"အခန်း ၂ — မေတ္တာဖြင့် နေထိုင်ခြင်း",p:["မေတ္တာဆိုတာ ကိုယ်ချစ်တဲ့သူတွေကိုသာ ပေးရတာ မဟုတ်ပါ။ ကိုယ်နဲ့ မသိတဲ့သူတွေ၊ ကိုယ့်ကို စိတ်အနှောင့်အယှက် ပေးတဲ့သူတွေအပေါ်မှာပါ ကောင်းမွန်သော စိတ်ထားနိုင်ခြင်းက မေတ္တာရဲ့ အစွမ်းဖြစ်ပါတယ်။","လူတိုင်းမှာ ကိုယ်မမြင်ရတဲ့ အခက်အခဲတွေ ရှိပါတယ်။ တစ်ယောက်ယောက်က ကိုယ့်အပေါ် ကြမ်းတမ်းရင် သူလည်း နာကျင်နေလို့ ဖြစ်နိုင်ပါတယ်။ ဒီလို နားလည်ပေးလိုက်ရင် ကိုယ့်စိတ်လည်း ပေါ့ပါးသွားပါတယ်။","ညအိပ်ရာဝင်ခါနီး “သတ္တဝါအားလုံး ကျန်းမာ ချမ်းသာကြပါစေ” လို့ စိတ်ထဲက ရွတ်ဆိုကြည့်ပါ။ မေတ္တာက ပေးလေ တိုးလေ ဖြစ်ပါတယ်။"]},
-{t:"အခန်း ၃ — ကျေးဇူးတင်တတ်ခြင်း",p:["မရှိတာကို ကြည့်နေရင် စိတ်က အမြဲ မပြည့်စုံသလို ခံစားရပါတယ်။ ရှိတာကို ကြည့်တတ်ရင်တော့ နေ့တိုင်းမှာ ကျေးဇူးတင်စရာတွေ အများကြီး တွေ့ရပါတယ်။ ကျန်းမာနေခြင်း၊ စားစရာရှိခြင်း၊ မိသားစုရှိခြင်းတို့သည် အဖိုးတန်သော လက်ဆောင်များ ဖြစ်ပါတယ်။","ယနေ့ ကျေးဇူးတင်စရာ သုံးခုကို စာအုပ်ထဲ ရေးကြည့်ပါ။ သေးငယ်သော အရာလေးတွေကစပြီး ရေးပါ။ တစ်ပတ်ကြာရင် ကိုယ့်စိတ်ထား ပြောင်းလဲလာတာကို သတိထားမိပါလိမ့်မယ်။","ကျေးဇူးတင်တတ်သော စိတ်က လောဘကို လျော့နည်းစေပြီး ရောင့်ရဲမှုကို တိုးပွားစေပါတယ်။ ရောင့်ရဲမှုရှိသူသည် အချမ်းသာဆုံးသူ ဖြစ်ပါတယ်။"]}]},
-{id:"seed-korea-guide",title:"ကိုရီးယားမှာ အလုပ်လုပ်သူများအတွက် လမ်းညွှန်",author:"မိုးမိုး",cat:"ပညာရေး",lang:"မြန်မာ",hue:210,added:6,about:"ကိုရီးယားနိုင်ငံမှာ အလုပ်လုပ်နေသော မြန်မာများအတွက် လက်တွေ့လမ်းညွှန်။ ဆေးရုံ၊ ဘဏ်၊ အဆောင်ဘဝနှင့် နေ့စဉ်သုံးစကားများကို စုစည်းထားပါတယ်။",chapters:[
-{t:"အခန်း ၁ — ရောက်ခါစ ရက်များ",p:["ကိုရီးယားကို အသစ်ရောက်လာသူအတွက် အရေးအကြီးဆုံးက စာရွက်စာတမ်းများကို စနစ်တကျ သိမ်းထားခြင်း ဖြစ်ပါတယ်။ ပတ်စ်ပို့၊ နိုင်ငံခြားသားမှတ်ပုံတင်ကတ်နှင့် အလုပ်စာချုပ်တို့ကို မိတ္တူကူးပြီး ဖုန်းထဲမှာပါ သိမ်းထားပါ။","အဆောင်မှာ နေရင် အခန်းဖော်တွေနဲ့ အပြန်အလှန် လေးစားပါ။ ညဘက် တိတ်ဆိတ်စွာ နေခြင်း၊ ရေချိုးခန်းကို သန့်ရှင်းစွာ ထားခြင်းတို့သည် လူမှုရေးကောင်းမွန်မှု ဖြစ်ပါတယ်။","မသိတာရှိရင် မရှက်ပါနဲ့။ မေးမြန်းခြင်းက အမှားကို ကာကွယ်ပေးပါတယ်။ ကိုရီးယားစကား အခြေခံလေးတွေ တတ်ထားရင် နေ့စဉ်ဘဝ အများကြီး လွယ်ကူသွားပါတယ်။"]},
-{t:"အခန်း ၂ — ဆေးရုံနှင့် ဘဏ်",p:["နေမကောင်းရင် ဆေးရုံသွားရန် မနှောင့်နှေးပါနဲ့။ “အာဖာယို” ဆိုတာ နာတယ်လို့ အဓိပ္ပာယ်ရပြီး ဘယ်နေရာ နာတယ်ဆိုတာကို လက်ညှိုးထိုးပြနိုင်ပါတယ်။ အရေးပေါ်ဆိုရင် ၁၁၉ ကို ခေါ်ပါ။","ဘဏ်မှာ ငွေလွှဲရင် လက်ခံသူအမည်၊ ဘဏ်အကောင့်နံပါတ်ကို သေချာစစ်ပါ။ နံပါတ်တစ်လုံး မှားရင် ငွေ ဆုံးရှုံးနိုင်ပါတယ်။","လစာဝင်တိုင်း အနည်းငယ် စုဆောင်းပါ။ မိသားစုဆီ ပို့တာအပြင် ကိုယ့်အနာဂတ်အတွက်ပါ စုထားခြင်းက ပညာရှိသော အလေ့အကျင့် ဖြစ်ပါတယ်။"]},
-{t:"အခန်း ၃ — စိတ်ဓာတ်နှင့် အနာဂတ်",p:["အိမ်နဲ့ ဝေးနေရတာ မလွယ်ပါ။ အိမ်လွမ်းစိတ် ဖြစ်လာရင် မိသားစုနဲ့ ဖုန်းပြောပါ၊ သူငယ်ချင်းတွေနဲ့ အချိန်ဖြုန်းပါ။ တစ်ယောက်တည်း ကြိတ်မှိတ်မခံပါနဲ့။","အလုပ်မှာ ပညာသင်ယူပါ။ စက်ပစ္စည်း ကိုင်တွယ်နည်း၊ အရည်အသွေး စစ်ဆေးနည်းတို့သည် မြန်မာပြည် ပြန်ရောက်ရင် အသုံးဝင်မယ့် အတတ်ပညာများ ဖြစ်ပါတယ်။","ရည်မှန်းချက် တစ်ခုထားပါ။ အိမ်ဆောက်မလား၊ ဆိုင်ဖွင့်မလား။ ရည်မှန်းချက်ရှိရင် ပင်ပန်းတဲ့နေ့တွေမှာတောင် ရှေ့ဆက်ဖို့ အားရှိပါတယ်။"]}]},
-{id:"seed-health",title:"ကျန်းမာသော ဘဝနေထိုင်နည်း",author:"ဒေါက်တာ အောင်မြင့်",cat:"ကျန်းမာရေး",lang:"မြန်မာ",hue:150,added:5,about:"နေ့စဉ်အလေ့အကျင့်ကောင်းများဖြင့် ကျန်းမာရေးကို ထိန်းသိမ်းနည်း။ အိပ်စက်ခြင်း၊ အစားအစာ၊ လေ့ကျင့်ခန်းနှင့် စိတ်ကျန်းမာရေး အကြောင်း လွယ်ကူစွာ ရှင်းပြထားပါတယ်။",chapters:[
-{t:"အခန်း ၁ — အိပ်စက်ခြင်း",p:["လူကြီးတစ်ယောက်အတွက် တစ်ညကို ၇ နာရီမှ ၈ နာရီအထိ အိပ်စက်ရန် လိုအပ်ပါတယ်။ အိပ်ရေးပျက်ရင် မှတ်ဉာဏ်ကျဆင်းပြီး စိတ်တိုလွယ်လာပါတယ်။","အိပ်ရာမဝင်ခင် တစ်နာရီအလိုမှာ ဖုန်းကြည့်ခြင်းကို ရပ်ပါ။ ဖုန်းမျက်နှာပြင်က အလင်းက အိပ်စက်ခြင်းဟော်မုန်းကို လျော့နည်းစေပါတယ်။","နေ့တိုင်း အချိန်တူ အိပ်၊ အချိန်တူ ထတဲ့ အလေ့အကျင့်က ခန္ဓာကိုယ်နာရီကို မှန်ကန်စေပါတယ်။"]},
-{t:"အခန်း ၂ — အစားအစာနှင့် ရေ",p:["ထမင်းပန်းကန်ရဲ့ တစ်ဝက်ကို ဟင်းသီးဟင်းရွက် ထည့်ပါ။ အမျှင်ဓာတ်က အစာချေစနစ်ကို ကောင်းမွန်စေပါတယ်။","တစ်နေ့ကို ရေ ၆ ခွက်မှ ၈ ခွက်အထိ သောက်ပါ။ ရေငတ်မှ သောက်တာထက် ပုံမှန် သောက်ပေးတာ ပိုကောင်းပါတယ်။","အချိုရည်နှင့် အကြော်အလှော်များကို လျှော့စားပါ။ လုံးဝ မစားရဘူးလို့ မဆိုလိုပါ၊ ပမာဏကို ထိန်းညှိဖို့ ဖြစ်ပါတယ်။"]},
-{t:"အခန်း ၃ — လှုပ်ရှားမှုနှင့် စိတ်",p:["တစ်နေ့ကို မိနစ် ၃၀ လမ်းလျှောက်ခြင်းက နှလုံးကျန်းမာရေးကို ကောင်းမွန်စေပြီး စိတ်ဖိစီးမှုကို လျော့ကျစေပါတယ်။","စိတ်ဖိစီးမှုများလာရင် အသက်ပြင်းပြင်း ရှူပါ၊ သူငယ်ချင်းနဲ့ စကားပြောပါ။ စိတ်ကျန်းမာရေးသည်လည်း ခန္ဓာကိုယ်ကျန်းမာရေးကဲ့သို့ အရေးကြီးပါတယ်။","ကျန်းမာရေးဆိုတာ တစ်ရက်တည်းနဲ့ ရတာ မဟုတ်ပါ။ နေ့စဉ် သေးငယ်သော အလေ့အကျင့်ကောင်းတွေ စုပေါင်းလာခြင်းသာ ဖြစ်ပါတယ်။"]}]},
-{id:"seed-poems",title:"လရောင်အောက်က ကဗျာများ",author:"နှင်းဆီ",cat:"ကဗျာ",lang:"မြန်မာ",hue:285,added:4,about:"အချစ်၊ သဘာဝနှင့် ဘဝအကြောင်း ရေးဖွဲ့ထားသော ကဗျာတိုများ စုစည်းမှု။ ညဘက် အေးအေးဆေးဆေး ဖတ်ရန် သင့်တော်ပါတယ်။",chapters:[
-{t:"အခန်း ၁ — လရောင်",p:["လရောင်ဖြာတဲ့ ညတစ်ည၊\nပြတင်းပေါက်နား ထိုင်မိတယ်။\nဝေးနေသူကို သတိရလို့၊\nလေပြေညင်းက စကားပါးတယ်။","ကြယ်တွေက မျက်တောင်ခတ်၊\nစိတ်က အိမ်ဆီ ပျံသွားတယ်။\nတစ်နေ့နေ့တော့ ပြန်ဆုံမယ်၊\nမျှော်လင့်ချက်က လင်းနေတယ်။"]},
-{t:"အခန်း ၂ — မိုးရွာသောနေ့",p:["မိုးစက်တွေ ကျလာပြီ၊\nမြေသင်းနံ့က မွှေးတယ်။\nကလေးဘဝ ပြန်သတိရ၊\nမိုးရေထဲ ပြေးခဲ့တယ်။","ယခုတော့ အဝေးမှာ၊\nမိုးရွာတိုင်း လွမ်းမိတယ်။\nအမေ့လက်ရာ ဟင်းတစ်ခွက်၊\nစိတ်ကူးထဲမှာ စားမိတယ်။"]},
-{t:"အခန်း ၃ — မနက်ဖြန်",p:["ဒီနေ့ ပင်ပန်းပေမယ့်၊\nမနက်ဖြန် နေထွက်မယ်။\nခြေလှမ်းတိုင်း အဓိပ္ပာယ်ရှိ၊\nအိပ်မက်ဆီ နီးလာမယ်။","မလျှော့ပါနဲ့ စိတ်ဓာတ်၊\nလမ်းက ရှည်ပေမယ့်။\nရောက်တဲ့တစ်နေ့ ပြုံးပြီး၊\nကျော်ဖြတ်ခဲ့တာ ဂုဏ်ယူမယ်။"]}]},
-{id:"seed-village",title:"မြစ်ကမ်းဘေးက ရွာကလေး",author:"ခင်မောင်ဝင်း",cat:"ဝတ္ထု",lang:"မြန်မာ",hue:18,added:3,about:"ဧရာဝတီမြစ်ကမ်းဘေးက ရွာကလေးတစ်ရွာ၏ ဘဝ၊ လူငယ်တစ်ယောက်၏ အိပ်မက်နှင့် ပြန်လည်ဆုံစည်းခြင်း အကြောင်း ဝတ္ထုတို။",chapters:[
-{t:"အခန်း ၁ — မြစ်ကမ်းနံနက်",p:["နံနက်ခင်း မြူဆိုင်းနေချိန်မှာ မြစ်ရေက ငွေရောင်လို တောက်ပနေပါတယ်။ ရွာကလေးရဲ့ လူတွေက လှေဆိပ်မှာ စုဝေးပြီး နေ့စဉ်အလုပ်တွေ စတင်နေကြပါပြီ။","အောင်ခန့်က မြစ်ကမ်းမှာ ရပ်ပြီး ဟိုဘက်ကမ်းကို ကြည့်နေပါတယ်။ မြို့ပြမှာ အလုပ်သွားလုပ်ဖို့ ဆုံးဖြတ်ချက်က သူ့စိတ်ထဲ လေးလံနေပါတယ်။ အမေက “သွားပါ သားရယ်၊ ဒါပေမယ့် အိမ်ကို မမေ့နဲ့” လို့ ပြောခဲ့ပါတယ်။","လှေထွက်ခါနီးမှာ သူငယ်ချင်း မြတ်သူက ပြေးလာပြီး “ပြန်လာရင် ငါတို့ရွာအတွက် စာကြည့်တိုက် ဆောက်ပေးနော်” လို့ ပြောပါတယ်။ အောင်ခန့် ပြုံးပြီး ခေါင်းညိတ်လိုက်ပါတယ်။"]},
-{t:"အခန်း ၂ — မြို့ပြရက်များ",p:["မြို့ပြဘဝက မလွယ်ပါ။ အလုပ်က ပင်ပန်းပြီး အခန်းကျဉ်းလေးမှာ တစ်ယောက်တည်း နေရပါတယ်။ ဒါပေမယ့် အောင်ခန့်က ညတိုင်း စာဖတ်ပြီး ကိုယ့်ကိုယ်ကို တိုးတက်အောင် လုပ်ပါတယ်။","လစာရတိုင်း အမေ့ဆီ ငွေပို့ပြီး ကျန်တာကို စုပါတယ်။ စာကြည့်တိုက်အတွက် စာအုပ်တွေ တဖြည်းဖြည်း ဝယ်စုလာပါတယ်။","သုံးနှစ်ကြာတော့ အောင်ခန့် ရွာပြန်လာပါတယ်။ လှေပေါ်မှာ စာအုပ်သေတ္တာ ငါးလုံး ပါလာပါတယ်။"]},
-{t:"အခန်း ၃ — စာကြည့်တိုက်",p:["ရွာလယ်က သစ်ပင်ကြီးအောက်မှာ စာကြည့်တိုက်ကလေး ဖွင့်ပွဲ လုပ်တဲ့နေ့က ရွာသူရွာသားတွေ အားလုံး ပျော်ရွှင်နေကြပါတယ်။ ကလေးတွေက စာအုပ်တွေ ကိုင်ပြီး မျက်လုံးတောက်ပနေကြပါတယ်။","အမေက “သားက ကတိတည်တယ်” လို့ မျက်ရည်ဝဲပြီး ပြောပါတယ်။ မြတ်သူကလည်း “ငါပြောခဲ့တဲ့အတိုင်းပဲ” လို့ ရယ်မောပါတယ်။","ညနေခင်း မြစ်ကမ်းမှာ ထိုင်ရင်း အောင်ခန့် စဉ်းစားမိပါတယ်။ အိပ်မက်ဆိုတာ ကိုယ့်အတွက်သာ မဟုတ်၊ ကိုယ့်ရွာအတွက်ပါ ဖြစ်နိုင်ပါတယ်။"]}]},
-{id:"seed-history",title:"ပုဂံခေတ် အကြောင်း မှတ်စု",author:"သမိုင်းချစ်သူ",cat:"သမိုင်း",lang:"မြန်မာ",hue:45,added:2,about:"ပုဂံခေတ်၏ ထွန်းကားမှု၊ ဗိသုကာလက်ရာနှင့် ယဉ်ကျေးမှုအကြောင်း လူတိုင်းဖတ်နိုင်အောင် ရေးသားထားသော မှတ်စု။",chapters:[
-{t:"အခန်း ၁ — ပုဂံမြို့ ထူထောင်ခြင်း",p:["ပုဂံသည် ဧရာဝတီမြစ်ကမ်းဘေးမှာ တည်ရှိပြီး မြန်မာသမိုင်းတွင် အထင်ရှားဆုံး မြို့တော်တစ်ခု ဖြစ်ပါတယ်။ အနော်ရထာမင်းလက်ထက်တွင် ပုဂံသည် အင်အားကြီးမားသော နိုင်ငံတော် ဖြစ်လာခဲ့ပါတယ်။","ထေရဝါဒဗုဒ္ဓဘာသာ ပြန့်ပွားလာခြင်းနှင့်အတူ စေတီပုထိုးများ အများအပြား တည်ဆောက်ခဲ့ကြပါတယ်။","ယနေ့တိုင် ပုဂံလွင်ပြင်မှာ စေတီပုထိုး ထောင်ပေါင်းများစွာ ကျန်ရှိနေပြီး ကမ္ဘာ့အမွေအနှစ်အဖြစ် အသိအမှတ်ပြုခံရပါတယ်။"]},
-{t:"အခန်း ၂ — ဗိသုကာလက်ရာများ",p:["အာနန္ဒာဘုရား၊ သဗ္ဗညုဘုရားနှင့် ဓမ္မရံကြီးဘုရားတို့သည် ပုဂံခေတ် ဗိသုကာပညာ၏ အထွတ်အထိပ်များ ဖြစ်ပါတယ်။ အုတ်စီလက်ရာနှင့် နံရံပန်းချီများက ထိုခေတ် ပညာရှင်တို့၏ ကျွမ်းကျင်မှုကို ပြသနေပါတယ်။","နံရံပန်းချီများတွင် ဇာတ်တော်များနှင့် ထိုခေတ်လူနေမှုဘဝကို ရေးဆွဲထားပါတယ်။","ပုဂံကို သွားရောက်လည်ပတ်ရင် နံနက်ခင်း နေထွက်ချိန်နှင့် ညနေခင်း နေဝင်ချိန်တို့သည် အလှဆုံးအချိန်များ ဖြစ်ပါတယ်။"]}]},
-{id:"seed-classic",title:"ပညာရှိနှင့် လောဘကြီးသူ",author:"စာအုပ်စင် ပြန်လည်ရေးသား",cat:"ဘာသာပြန်",lang:"မြန်မာ",hue:190,added:1,about:"ကမ္ဘာကျော် ပုံပြင်တစ်ပုဒ်ကို ကိုယ်ပိုင်စကားလုံးများဖြင့် ပြန်လည်ရေးသားထားခြင်း။ လောဘ၏ အကျိုးဆက်နှင့် ရောင့်ရဲမှု၏ တန်ဖိုးကို ဖော်ပြထားပါတယ်။",chapters:[
-{t:"အခန်း ၁ — ဆုတောင်းမှားခြင်း",p:["ရှေးအခါက ရွာတစ်ရွာမှာ လောဘကြီးသော ကုန်သည်တစ်ယောက် ရှိပါတယ်။ သူက ဘာပဲရရ မရောင့်ရဲနိုင်ဘဲ ပိုပိုပြီး လိုချင်နေပါတယ်။","တစ်နေ့မှာ ပညာရှိအဘိုးအိုတစ်ယောက်နဲ့ တွေ့ပြီး “ငါ လိုချင်တာ အားလုံး ရနိုင်တဲ့ ဆု ပေးပါ” လို့ တောင်းပါတယ်။ အဘိုးအိုက “သတိထားပါ၊ လိုချင်တိုင်း ကောင်းတာ မဟုတ်ဘူး” လို့ သတိပေးပေမယ့် ကုန်သည်က နားမထောင်ပါ။","အဘိုးအိုက ဆုပေးလိုက်ပြီး “နေဝင်ချိန်မတိုင်ခင် ပြန်လာပါ” လို့ ပြောပါတယ်။"]},
-{t:"အခန်း ၂ — အဆုံးမရှိသော လောဘ",p:["ကုန်သည်က ရွှေတွေ၊ မြေတွေ၊ အိမ်တွေ တစ်ခုပြီးတစ်ခု တောင်းပါတယ်။ ရလေ လိုချင်လေ ဖြစ်လာပြီး နေဝင်ချိန် နီးလာတာကိုတောင် သတိမထားမိပါ။","နောက်ဆုံးမှာ သူ အဝေးကြီးကို ရောက်သွားပြီး ပြန်လာချိန် မမီတော့ပါ။ ရထားသမျှ အားလုံး ပျောက်ကွယ်သွားပါတယ်။","သူ နားလည်သွားပါတယ်။ ရောင့်ရဲမှုမရှိရင် ဘယ်လောက်ရရ မပြည့်စုံနိုင်ပါ။ ထိုနေ့ကစပြီး သူ ရိုးသားစွာ အလုပ်လုပ်ပြီး ရှိတာနဲ့ ရောင့်ရဲတတ်လာပါတယ်။"]}]}
+const CHARS=[
+ {id:'f1',name:'မေသဇင်',desc:'အသားဖြူ · ဆံပင်ရှည်',looks:[
+   {img:'assets/f1-1.webp',name:'မြန်မာဝတ်စုံ ပန်းရောင်',tags:['👗 မြန်မာဝတ်စုံ','💄 မိတ်ကပ် သဘာဝ','💇‍♀️ ဆံပင် ချထားတယ်','👠 ဒေါက်ဖိနပ်']},
+   {img:'assets/f1-2.webp',name:'ပွဲတက်ဂါဝန် အနီ',tags:['👗 ပွဲတက်ဂါဝန်','💄 မိတ်ကပ် အပြည့်','💇‍♀️ ဆံထုံး','👠 ဒေါက်ဖိနပ်']},
+   {img:'assets/f1-3.webp',name:'ဆောင်းရာသီ ကုတ်',tags:['🧥 ဆောင်းဝတ်စုံ','🧢 ဦးထုပ်','🧣 မာဖလာ','🥾 ဘွတ်ဖိနပ်']},
+   {img:'assets/f1-4.webp',name:'ပေါ့ပေါ့ပါးပါး',tags:['👖 ဂျင်းဘောင်းဘီ','🧢 ဦးထုပ်','💇‍♀️ မြင်းမြီးဆံပင်','👟 စီးနင်းဖိနပ်']}]},
+ {id:'f2',name:'သွန်းရတီ',desc:'အသားညို · ဆံပင်ကောက်',looks:[
+   {img:'assets/f2-1.webp',name:'မြန်မာဝတ်စုံ စိမ်းပြာ',tags:['👗 မြန်မာဝတ်စုံ','💄 မိတ်ကပ် သဘာဝ','💇‍♀️ ဆံပင်ကောက်','👠 ဒေါက်ဖိနပ်']},
+   {img:'assets/f2-2.webp',name:'ပွဲတက်ဂါဝန် စိမ်း',tags:['👗 ပွဲတက်ဂါဝန်','💄 မိတ်ကပ် အပြည့်','💇‍♀️ ဆံထုံး','👠 ဒေါက်ဖိနပ်']},
+   {img:'assets/f2-3.webp',name:'ဆောင်းရာသီ ကုတ်',tags:['🧥 ဆောင်းဝတ်စုံ','🧢 ဦးထုပ်','🧣 မာဖလာ','🥾 ဘွတ်ဖိနပ်']},
+   {img:'assets/f2-4.webp',name:'နွေရာသီ ဂါဝန်',tags:['👗 ပန်းဂါဝန်','👒 ဦးထုပ်ကြီး','💇‍♀️ ဆံပင်ကောက်','🩴 ဖိနပ်ပါး']}]},
+ {id:'m1',name:'ကောင်းခန့်',desc:'အသားဖြူ · သွယ်လျ',looks:[
+   {img:'assets/m1-1.webp',name:'ရှပ် + ပုဆိုး',tags:['👕 ရှပ်အင်္ကျီ','🩳 ပုဆိုး','🩴 ဖိနပ်ပါး']},
+   {img:'assets/m1-2.webp',name:'ဝတ်စုံပြည့် Suit',tags:['🤵 Suit','👔 နက်ကတိုင်','👞 သားရေဖိနပ်']},
+   {img:'assets/m1-3.webp',name:'ဆောင်းရာသီ ကုတ်',tags:['🧥 ကုတ်ရှည်','🧢 ဦးထုပ်','🧣 မာဖလာ','🥾 ဘွတ်ဖိနပ်']},
+   {img:'assets/m1-4.webp',name:'ပေါ့ပေါ့ပါးပါး',tags:['🧥 Hoodie','🧢 ဦးထုပ်','👖 ဂျင်းဘောင်းဘီ','👟 စီးနင်းဖိနပ်']}]},
+ {id:'m2',name:'ရဲမင်း',desc:'အသားညို · ကြွက်သား',looks:[
+   {img:'assets/m2-1.webp',name:'ရှပ် + ပုဆိုး',tags:['👕 ရှပ်အင်္ကျီ','🩳 ပုဆိုး','🩴 ဖိနပ်ပါး']},
+   {img:'assets/m2-2.webp',name:'ဝတ်စုံပြည့် Suit',tags:['🤵 Suit','👞 သားရေဖိနပ်']},
+   {img:'assets/m2-3.webp',name:'ဆောင်းရာသီ ဂျာကင်',tags:['🧥 Parka ဂျာကင်','🧢 ဦးထုပ်','🧤 လက်အိတ်','🥾 ဘွတ်ဖိနပ်']},
+   {img:'assets/m2-4.webp',name:'အားကစားဝတ်စုံ',tags:['👕 အားကစားအင်္ကျီ','🧢 ဦးထုပ်','👟 ပြေးဖိနပ်']}]}
 ];
-let userBooks=[],cat="အားလုံး",favOnly=false,cur=null,curCh=0,rating=5;
-let stats=store.get("stats",{}),favs=store.get("favs",[]),reviews=store.get("reviews",{}),progress=store.get("progress",{});
-let readerCfg=store.get("reader",{size:19,theme:"light"});
-const allBooks=()=>[...userBooks,...SEED];
-const findBook=id=>allBooks().find(b=>b.id===id);
-const st=id=>stats[id]||{v:0,d:0};
-function bump(id,k){stats[id]=st(id);stats[id][k]++;store.set("stats",stats)}
-/* IndexedDB for user books */
-function idb(){return new Promise((res,rej)=>{const r=indexedDB.open("sarpay-library",1);r.onupgradeneeded=()=>r.result.createObjectStore("books",{keyPath:"id"});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
-async function idbAll(){try{const db=await idb();return await new Promise((res,rej)=>{const q=db.transaction("books").objectStore("books").getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>rej(q.error)})}catch(e){return store.get("userBooks",[])}}
-async function idbPut(b){try{const db=await idb();await new Promise((res,rej)=>{const q=db.transaction("books","readwrite").objectStore("books").put(b);q.onsuccess=res;q.onerror=()=>rej(q.error)})}catch(e){const a=store.get("userBooks",[]);a.unshift(b);store.set("userBooks",a)}}
-async function idbDel(id){try{const db=await idb();await new Promise((res,rej)=>{const q=db.transaction("books","readwrite").objectStore("books").delete(id);q.onsuccess=res;q.onerror=()=>rej(q.error)})}catch(e){store.set("userBooks",store.get("userBooks",[]).filter(b=>b.id!==id))}}
-function coverHTML(b){const h=b.hue??210;return `<div class="cover" style="background:linear-gradient(160deg,hsl(${h},55%,32%),hsl(${(h+40)%360},60%,18%))"><div class="cat">${esc(b.cat)}</div><div class="ct">${esc(b.title)}</div><div class="ca">${esc(b.author)}</div></div>`}
-function go(v){document.querySelectorAll(".view").forEach(x=>x.classList.remove("on"));$("view-"+v).classList.add("on");window.scrollTo({top:0});if(v!=="reader")stopSpeech()}
-function renderChips(){$("chips").innerHTML=CATS.map(c=>`<button class="chip ${c===cat&&!favOnly?"on":""}" onclick="setCat('${c}')">${c}</button>`).join("")}
-function setCat(c){cat=c;favOnly=false;render()}
-function showFavs(){favOnly=true;go("home");render()}
+const BGS=[['မူရင်း',''],['ပန်းရောင်','linear-gradient(160deg,#ff9a9e,#fecfef)'],['ရွှေရောင်','linear-gradient(160deg,#f6d365,#fda085)'],['အပြာ','linear-gradient(160deg,#667eea,#764ba2)'],['အစိမ်း','linear-gradient(160deg,#43e97b,#38f9d7)'],['ညဘက်','linear-gradient(160deg,#0f2027,#2c5364)']];
+let ci=0,li=0,bi=0;
+const $=id=>document.getElementById(id);
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1800)}
 function render(){
- renderChips();
- const q=($("q").value||"").trim().toLowerCase(),sort=$("sort").value;
- let list=allBooks().filter(b=>(favOnly?favs.includes(b.id):(cat==="အားလုံး"||b.cat===cat))&&(!q||b.title.toLowerCase().includes(q)||b.author.toLowerCase().includes(q)));
- list.sort((a,b)=>sort==="views"?st(b.id).v-st(a.id).v:sort==="downloads"?st(b.id).d-st(a.id).d:sort==="title"?a.title.localeCompare(b.title,"my"):(b.added||0)-(a.added||0));
- $("gridTitle").textContent=favOnly?"♥ အကြိုက်ဆုံးစာအုပ်များ":cat==="အားလုံး"?"စာအုပ်အားလုံး":cat;
- const tv=allBooks().reduce((s,b)=>s+st(b.id).v,0),td=allBooks().reduce((s,b)=>s+st(b.id).d,0);
- $("heroStats").innerHTML=`<span><b>${allBooks().length}</b> စာအုပ်</span><span><b>${CATS.length-1}</b> အမျိုးအစား</span><span><b>${tv}</b> အကြိမ် ဖတ်ပြီး</span><span><b>${td}</b> download</span>`;
- $("grid").innerHTML=list.length?list.map(b=>`<article class="book" onclick="openBook('${b.id}')">${coverHTML(b)}<div class="meta"><b>${esc(b.title)}</b><span>${esc(b.author)}</span><div class="nums"><span>👁 ${st(b.id).v}</span><span>⬇ ${st(b.id).d}</span><span>${favs.includes(b.id)?"♥":""}</span></div></div></article>`).join(""):`<div class="empty" style="grid-column:1/-1">စာအုပ် မတွေ့ပါ။<br><span class="note">ရှာဖွေမှုကို ပြောင်းကြည့်ပါ၊ သို့မဟုတ် ကိုယ့်စာအုပ် ထည့်ပါ။</span></div>`;
+  const c=CHARS[ci],look=c.looks[li];
+  $('mainImg').src=look.img;
+  $('lookName').textContent=c.name+' · '+look.name;
+  $('chips').innerHTML=[c.desc,...look.tags].map(t=>'<span class="chip">'+t+'</span>').join('');
+  $('stage').style.background=BGS[bi][1]||'#222';
+  $('chars').innerHTML=CHARS.map((x,i)=>'<div class="card'+(i===ci?' sel':'')+'" onclick="pickChar('+i+')"><img src="'+x.looks[0].img+'"><span>'+x.name+'<br><small style="opacity:.7">'+x.desc+'</small></span></div>').join('');
+  $('outfits').innerHTML=c.looks.map((x,i)=>'<div class="card'+(i===li?' sel':'')+'" onclick="pickLook('+i+')"><img src="'+x.img+'"><span>'+x.name+'</span></div>').join('');
+  $('bgs').innerHTML=BGS.map((x,i)=>'<button class="pill'+(i===bi?' sel':'')+'" onclick="pickBg('+i+')">'+x[0]+'</button>').join('');
+  renderFavs();
 }
-function openBook(id){const b=findBook(id);if(!b)return;cur=b;bump(id,"v");rating=5;
- const rv=reviews[id]||[],avg=rv.length?(rv.reduce((s,r)=>s+r.stars,0)/rv.length).toFixed(1):"—";
- const isUser=userBooks.some(x=>x.id===id);
- $("detailBox").innerHTML=`
- <button class="btn small" onclick="go('home');render()">← နောက်သို့</button>
- <div class="detail"><div>${coverHTML(b)}</div><div>
- <span class="tag">${esc(b.cat)}</span>
- <h1>${esc(b.title)}</h1>
- <div class="kv">စာရေးသူ — <b>${esc(b.author)}</b><br>ဘာသာစကား — <b>${esc(b.lang||"မြန်မာ")}</b> · အခန်း — <b>${b.chapters.length} ခန်း</b><br>
- 👁 ${st(id).v} ကြိမ် ဖတ်ပြီး · ⬇ ${st(id).d} download · ★ ${avg} (${rv.length} မှတ်ချက်)</div>
- <div class="actions">
- <button class="btn primary" onclick="readBook('${id}')">📖 အွန်လိုင်း ဖတ်ရန်</button>
- <button class="btn green" onclick="downloadEpub('${id}')">⬇ EPUB Download</button>
- <button class="btn" onclick="downloadTxt('${id}')">⬇ TXT</button>
- <button class="btn" onclick="toggleFav('${id}')">${favs.includes(id)?"♥ အကြိုက်ဆုံးမှ ဖယ်ရန်":"♡ အကြိုက်ဆုံး"}</button>
- ${isUser?`<button class="btn danger" onclick="deleteBook('${id}')">ဖျက်ရန်</button>`:""}
- </div>
- <p class="note">EPUB file ကို ဒီ app က စာသားမှ တိုက်ရိုက် ထုတ်ပေးပါတယ်။ KFX (Kindle) format ကိုတော့ browser မှ မထုတ်နိုင်ပါ — EPUB ကို Kindle app မှာ ဖွင့်ဖတ်နိုင်ပါတယ်။</p>
- </div></div>
- <div class="panel"><h3>စာအုပ်အကြောင်း</h3><p>${esc(b.about||"အညွှန်း မရှိပါ။")}</p></div>
- <div class="panel"><h3>အခန်းများ</h3><ul class="chapter-list">${b.chapters.map((c,i)=>`<li onclick="readBook('${id}',${i})"><span>${esc(c.t)}</span><span>›</span></li>`).join("")}</ul></div>
- <div class="panel"><h3>ဖတ်သူများ၏ မှတ်ချက်</h3>
- <div id="rvList">${rv.length?rv.map(r=>`<div class="review"><span class="stars">${"★".repeat(r.stars)}${"☆".repeat(5-r.stars)}</span> <b>${esc(r.name)}</b><div>${esc(r.text)}</div><span class="note">${esc(r.date)}</span></div>`).join(""):'<p class="note">မှတ်ချက် မရှိသေးပါ။ ပထမဆုံး မှတ်ချက် ရေးပေးပါ။</p>'}</div>
- <form onsubmit="return addReview(event,'${id}')">
- <label>အမည်</label><input id="rvName" required maxlength="40">
- <label>အဆင့်သတ်မှတ်ချက်</label><div class="star-pick" id="starPick">${[1,2,3,4,5].map(n=>`<button type="button" class="${n<=5?"on":""}" onclick="setRating(${n})">★</button>`).join("")}</div>
- <label>မှတ်ချက်</label><textarea id="rvText" required maxlength="500" style="min-height:80px"></textarea>
- <div class="actions"><button class="btn primary" type="submit">မှတ်ချက် တင်ရန်</button></div>
- <p class="note">မှတ်ချက်များကို ဒီစက်ထဲမှာ သိမ်းထားပါတယ်။</p></form></div>`;
- go("detail");
+function pickChar(i){ci=i;li=0;render()}
+function pickLook(i){li=i;render()}
+function pickBg(i){bi=i;render()}
+function favs(){try{return JSON.parse(localStorage.getItem('stylestar-favs')||'[]')}catch(e){return[]}}
+function renderFavs(){
+  const f=favs();
+  $('favs').innerHTML=f.length?f.map((x,i)=>'<img src="'+CHARS[x[0]].looks[x[1]].img+'" onclick="ci='+x[0]+';li='+x[1]+';render()">').join(''):'<span class="empty">မရှိသေးပါ — ကြိုက်တဲ့ပုံစံကို 💖 နှိပ်ပြီး သိမ်းပါ</span>';
 }
-function setRating(n){rating=n;[...$("starPick").children].forEach((b,i)=>b.classList.toggle("on",i<n))}
-function addReview(e,id){e.preventDefault();reviews[id]=reviews[id]||[];reviews[id].unshift({name:$("rvName").value.trim(),stars:rating,text:$("rvText").value.trim(),date:new Date().toLocaleDateString("my-MM")});store.set("reviews",reviews);toast("မှတ်ချက် တင်ပြီးပါပြီ ကျေးဇူးတင်ပါတယ်");openBook(id);return false}
-function toggleFav(id){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];store.set("favs",favs);openBook(id)}
-async function deleteBook(id){if(!confirm("ဒီစာအုပ်ကို ဖျက်မှာ သေချာပါလား?"))return;await idbDel(id);userBooks=userBooks.filter(b=>b.id!==id);go("home");render();toast("ဖျက်ပြီးပါပြီ")}
-/* Reader */
-function readBook(id,ch){const b=findBook(id);if(!b)return;cur=b;curCh=(ch!==undefined?ch:(progress[id]?.ch||0));curCh=Math.min(curCh,b.chapters.length-1);drawReader();go("reader")}
-function drawReader(){const b=cur,c=b.chapters[curCh],pct=Math.round((curCh+1)/b.chapters.length*100);
- progress[b.id]={ch:curCh};store.set("progress",progress);
- $("readerBox").innerHTML=`
- <div class="reader-tools">
- <button class="btn small" onclick="openBook('${b.id}')">← စာအုပ်</button>
- <select onchange="curCh=+this.value;drawReader()" style="font:inherit;padding:7px;border-radius:10px;border:1px solid var(--line)">${b.chapters.map((x,i)=>`<option value="${i}" ${i===curCh?"selected":""}>${esc(x.t)}</option>`).join("")}</select>
- <button class="btn small" onclick="fontSize(-1)">A−</button><button class="btn small" onclick="fontSize(1)">A+</button>
- <button class="btn small" onclick="cycleTheme()">🎨 ${readerCfg.theme==="light"?"အလင်း":readerCfg.theme==="sepia"?"စက္ကူရောင်":"အမှောင်"}</button>
- <button class="btn small" id="ttsBtn" onclick="toggleTTS()">🔊 အသံဖတ်ရန်</button>
- <button class="btn small" onclick="bookmark()">🔖 မှတ်ရန်</button>
- </div>
- <div class="progress"><i style="width:${pct}%"></i></div>
- <p class="note" style="text-align:right;margin:2px 0 10px">${esc(b.title)} · ${pct}% ဖတ်ပြီး</p>
- <article class="page ${readerCfg.theme}" style="font-size:${readerCfg.size}px;line-height:2"><h2>${esc(c.t)}</h2>${c.p.map(p=>`<p>${esc(p).replace(/\n/g,"<br>")}</p>`).join("")}</article>
- <div class="reader-nav">
- <button class="btn" ${curCh===0?"disabled style=opacity:.4":""} onclick="curCh--;drawReader();window.scrollTo(0,0)">← ယခင်အခန်း</button>
- <button class="btn primary" ${curCh>=b.chapters.length-1?"disabled style=opacity:.4":""} onclick="curCh++;drawReader();window.scrollTo(0,0)">နောက်အခန်း →</button>
- </div>
- <p class="note" style="margin-top:12px">အသံဖတ်ခြင်းသည် ဖုန်း/browser ၏ voice ပေါ် မူတည်ပါတယ် — မြန်မာအသံ မရှိရင် အသံထွက် မမှန်နိုင်ပါ။</p>`;
-}
-function fontSize(d){readerCfg.size=Math.max(15,Math.min(28,readerCfg.size+d));store.set("reader",readerCfg);drawReader()}
-function cycleTheme(){readerCfg.theme=readerCfg.theme==="light"?"sepia":readerCfg.theme==="sepia"?"dark":"light";store.set("reader",readerCfg);drawReader()}
-function bookmark(){progress[cur.id]={ch:curCh};store.set("progress",progress);toast("ဖတ်လက်စနေရာကို မှတ်ထားပြီးပါပြီ 🔖")}
-/* TTS */
-let speaking=false;
-function stopSpeech(){speaking=false;if("speechSynthesis" in window)speechSynthesis.cancel()}
-function toggleTTS(){if(speaking){stopSpeech();drawReader();return}
- if(!("speechSynthesis" in window)){toast("ဒီ browser မှာ အသံထွက် မရပါ");return}
- const text=cur.chapters[curCh].t+"။ "+cur.chapters[curCh].p.join(" ");
- const parts=text.match(/[^။.!?\n]+[။.!?]?/g)||[text];let i=0;speaking=true;
- const btn=$("ttsBtn");if(btn)btn.textContent="⏹ ရပ်ရန်";
- const voices=speechSynthesis.getVoices(),v=voices.find(x=>x.lang&&x.lang.toLowerCase().startsWith("my"));
- const next=()=>{if(!speaking||i>=parts.length){speaking=false;const b2=$("ttsBtn");if(b2)b2.textContent="🔊 အသံဖတ်ရန်";return}
-  const u=new SpeechSynthesisUtterance(parts[i++].trim());u.lang=v?v.lang:"my-MM";if(v)u.voice=v;u.rate=.92;u.onend=next;u.onerror=next;speechSynthesis.speak(u)};
- next();
-}
-/* Downloads */
-function saveBlob(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-const safeName=s=>s.replace(/[\\/:*?"<>|]/g,"").trim()||"book";
-function downloadTxt(id){const b=findBook(id);const txt=b.title+"\n"+b.author+"\n\n"+b.chapters.map(c=>c.t+"\n\n"+c.p.join("\n\n")).join("\n\n---\n\n");saveBlob(new Blob([txt],{type:"text/plain;charset=utf-8"}),safeName(b.title)+".txt");bump(id,"d");toast("TXT download စတင်ပါပြီ")}
-async function downloadEpub(id){const b=findBook(id);
- if(typeof JSZip==="undefined"){toast("EPUB library မတက်ပါ — TXT အဖြစ် download လုပ်ပေးပါမယ်");downloadTxt(id);return}
- try{
- const zip=new JSZip();zip.file("mimetype","application/epub+zip",{compression:"STORE"});
- zip.file("META-INF/container.xml",'<?xml version="1.0"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>');
- const items=b.chapters.map((c,i)=>`<item id="ch${i}" href="ch${i}.xhtml" media-type="application/xhtml+xml"/>`).join("");
- const spine=b.chapters.map((c,i)=>`<itemref idref="ch${i}"/>`).join("");
- zip.file("OEBPS/content.opf",`<?xml version="1.0" encoding="UTF-8"?><package xmlns="http://www.idpf.org/2007/opf" unique-identifier="uid" version="3.0"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="uid">urn:uuid:${id}-${Date.now()}</dc:identifier><dc:title>${esc(b.title)}</dc:title><dc:creator>${esc(b.author)}</dc:creator><dc:language>my</dc:language></metadata><manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>${items}</manifest><spine>${spine}</spine></package>`);
- zip.file("OEBPS/nav.xhtml",`<?xml version="1.0" encoding="UTF-8"?><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>မာတိကာ</title></head><body><nav epub:type="toc"><ol>${b.chapters.map((c,i)=>`<li><a href="ch${i}.xhtml">${esc(c.t)}</a></li>`).join("")}</ol></nav></body></html>`);
- b.chapters.forEach((c,i)=>zip.file(`OEBPS/ch${i}.xhtml`,`<?xml version="1.0" encoding="UTF-8"?><html xmlns="http://www.w3.org/1999/xhtml"><head><title>${esc(c.t)}</title></head><body><h2>${esc(c.t)}</h2>${c.p.map(p=>`<p>${esc(p).replace(/\n/g,"<br/>")}</p>`).join("")}</body></html>`));
- const blob=await zip.generateAsync({type:"blob",mimeType:"application/epub+zip"});
- saveBlob(blob,safeName(b.title)+".epub");bump(id,"d");toast("EPUB download စတင်ပါပြီ 📚");
- }catch(e){toast("EPUB ထုတ်မရပါ — TXT အဖြစ် download လုပ်ပေးပါမယ်");downloadTxt(id)}
-}
-/* Add book */
-function parseChapters(text){const lines=text.split(/\r?\n/);let chapters=[],curT="အခန်း ၁",buf=[];
- const flush=()=>{const ps=buf.join("\n").split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean);if(ps.length)chapters.push({t:curT,p:ps});buf=[]};
- for(const ln of lines){const m=ln.match(/^##\s+(.+)/);if(m){flush();curT=m[1].trim()}else buf.push(ln)}
- flush();return chapters.length?chapters:[{t:"အခန်း ၁",p:[text.trim()]}];
-}
-async function parseEpub(file){
- if(typeof JSZip==="undefined")throw new Error("JSZip library မတက်ပါ — internet ချိတ်ပြီး ပြန်စမ်းပါ");
- const zip=await JSZip.loadAsync(file);
- const cont=await zip.file("META-INF/container.xml").async("string");
- const opfPath=new DOMParser().parseFromString(cont,"application/xml").querySelector("rootfile").getAttribute("full-path");
- const opf=await zip.file(opfPath).async("string");
- const doc=new DOMParser().parseFromString(opf,"application/xml");
- const base=opfPath.includes("/")?opfPath.slice(0,opfPath.lastIndexOf("/")+1):"";
- const manifest={};doc.querySelectorAll("manifest item").forEach(it=>manifest[it.getAttribute("id")]=it.getAttribute("href"));
- const title=doc.querySelector("metadata title")?.textContent||"",author=doc.querySelector("metadata creator")?.textContent||"";
- const chapters=[];
- for(const ref of doc.querySelectorAll("spine itemref")){
-  const href=manifest[ref.getAttribute("idref")];if(!href)continue;
-  const f=zip.file(base+decodeURIComponent(href))||zip.file(decodeURIComponent(href));if(!f)continue;
-  const html=await f.async("string");const d=new DOMParser().parseFromString(html,"text/html");
-  const ps=[...d.querySelectorAll("p")].map(p=>p.textContent.trim()).filter(Boolean);
-  const h=d.querySelector("h1,h2,h3")?.textContent.trim();
-  if(ps.length)chapters.push({t:h||("အခန်း "+(chapters.length+1)),p:ps});
- }
- if(!chapters.length)throw new Error("EPUB ထဲမှာ စာသား မတွေ့ပါ");
- return{title,author,chapters};
-}
-$("aCat").innerHTML=CATS.slice(1).map(c=>`<option>${c}</option>`).join("");
-$("addForm").addEventListener("submit",async e=>{e.preventDefault();
- try{
-  let chapters,title=$("aTitle").value.trim(),author=$("aAuthor").value.trim();
-  const file=$("aFile").files[0];
-  if(file&&/\.epub$/i.test(file.name)){const r=await parseEpub(file);chapters=r.chapters;if(!title)title=r.title;if(!author)author=r.author}
-  else if(file){chapters=parseChapters(await file.text())}
-  else{const t=$("aText").value.trim();if(!t){toast("File တင်ပါ သို့မဟုတ် စာသား ရေးပါ");return}chapters=parseChapters(t)}
-  if(!title||!author){toast("စာအုပ်အမည်နှင့် စာရေးသူ ဖြည့်ပါ");return}
-  const b={id:"user-"+Date.now(),title,author,cat:$("aCat").value,lang:"မြန်မာ",hue:Math.floor(Math.random()*360),added:Date.now(),about:$("aAbout").value.trim()||"ကိုယ်တိုင်ထည့်ထားသော စာအုပ်။",chapters};
-  await idbPut(b);userBooks.unshift(b);e.target.reset();go("home");cat="အားလုံး";favOnly=false;render();toast("စာအုပ်စင်ပေါ် တင်ပြီးပါပြီ 📚");
- }catch(err){toast(err.message||"မအောင်မြင်ပါ")}
-});
-/* Firebase (own project only, optional) */
-const fbCfg=store.get("firebase",null);
-if(fbCfg){$("fbKey").value=fbCfg.apiKey||"";$("fbDomain").value=fbCfg.authDomain||"";$("fbProject").value=fbCfg.projectId||"";$("fbApp").value=fbCfg.appId||"";$("fbStatus").textContent="Config သိမ်းထားပြီး — Sync လုပ်ရန် Google ဖြင့် ဝင်ပါ။"}
-$("fbForm").addEventListener("submit",e=>{e.preventDefault();store.set("firebase",{apiKey:$("fbKey").value.trim(),authDomain:$("fbDomain").value.trim(),projectId:$("fbProject").value.trim(),appId:$("fbApp").value.trim()});$("fbStatus").textContent="Config သိမ်းပြီးပါပြီ။";toast("Firebase config သိမ်းပြီးပါပြီ")});
-async function firebaseSync(){
- const cfg=store.get("firebase",null);
- if(!cfg||!cfg.apiKey||!cfg.projectId){toast("အရင် Firebase config ထည့်ပြီး သိမ်းပါ");return}
- try{
-  $("fbStatus").textContent="Firebase ချိတ်နေပါတယ်…";
-  const appMod=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
-  const authMod=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
-  const fsMod=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
-  const app=appMod.initializeApp(cfg);const auth=authMod.getAuth(app);
-  const cred=await authMod.signInWithPopup(auth,new authMod.GoogleAuthProvider());
-  const db=fsMod.getFirestore(app);const ref=fsMod.doc(db,"users",cred.user.uid);
-  const snap=await fsMod.getDoc(ref);
-  if(snap.exists()){const d=snap.data();if(d.favs)favs=[...new Set([...favs,...d.favs])];if(d.progress)progress={...d.progress,...progress};store.set("favs",favs);store.set("progress",progress)}
-  await fsMod.setDoc(ref,{favs,progress,reviews,updatedAt:Date.now()},{merge:true});
-  $("fbStatus").textContent="Sync ပြီးပါပြီ ✅ ("+cred.user.email+")";render();toast("Firebase Sync ပြီးပါပြီ");
- }catch(err){$("fbStatus").textContent="Sync မရပါ — config နှင့် Firestore rules ကို စစ်ပါ။ ("+(err.code||err.message)+")"}
-}
-/* PWA */
-let deferredInstall=null;
-window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("installBtn").style.display=""});
-$("installBtn").onclick=async()=>{if(deferredInstall){deferredInstall.prompt();deferredInstall=null;$("installBtn").style.display="none"}};
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-if("speechSynthesis" in window)speechSynthesis.getVoices();
-(async()=>{userBooks=await idbAll();userBooks.sort((a,b)=>(b.added||0)-(a.added||0));render()})();
+$('randomBtn').onclick=()=>{ci=Math.floor(Math.random()*CHARS.length);li=Math.floor(Math.random()*4);render();toast('🎲 '+CHARS[ci].name+' · '+CHARS[ci].looks[li].name)};
+$('saveBtn').onclick=()=>{const f=favs();if(!f.some(x=>x[0]===ci&&x[1]===li)){f.unshift([ci,li]);localStorage.setItem('stylestar-favs',JSON.stringify(f.slice(0,24)))}renderFavs();toast('💖 သိမ်းပြီးပါပြီ')};
+$('dlBtn').onclick=async()=>{
+  const img=new Image();img.src=CHARS[ci].looks[li].img;
+  await img.decode().catch(()=>{});
+  const cv=document.createElement('canvas');cv.width=900;cv.height=1200;
+  const x=cv.getContext('2d');
+  const g=x.createLinearGradient(0,0,0,1200);g.addColorStop(0,'#3b1854');g.addColorStop(1,'#6d1b4e');
+  x.fillStyle=g;x.fillRect(0,0,900,1200);
+  const s=Math.max(900/img.naturalWidth,1200/img.naturalHeight);
+  x.drawImage(img,(900-img.naturalWidth*s)/2,0,img.naturalWidth*s,img.naturalHeight*s);
+  x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,1110,900,90);
+  x.fillStyle='#ffd166';x.font='bold 40px sans-serif';x.textAlign='center';
+  x.fillText('⭐ Style Star',450,1168);
+  const a=document.createElement('a');a.download='style-star-'+CHARS[ci].id+'-'+(li+1)+'.png';a.href=cv.toDataURL('image/png');a.click();
+  toast('📷 ပုံ သိမ်းပြီးပါပြီ');
+};
+render();
 </script>
 </body>
 </html>
