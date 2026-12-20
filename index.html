@@ -144,6 +144,7 @@ render();
 <div id="c3" style="width:100%;height:520px;border-radius:18px;overflow:hidden;background:linear-gradient(#2b1055,#7597de);touch-action:none"></div>
 <div id="m3" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0"></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:15px">
+<label>👗 ဝတ်စုံ <select id="outfit3"><option value="0">အင်္ကျီ+ဘောင်းဘီ</option><option value="1">ဂါဝန်/စကတ်</option><option value="2">Suit ပုံစံ</option><option value="3">အားကစား</option></select></label>
 <label>👒 ဦးထုပ် <select id="hat3"><option value="0">မဆောင်း</option><option value="1">ဦးထုပ်ဝိုင်း</option><option value="2">Cap</option><option value="3">သရဖူ</option></select></label>
 <label>💇 ဆံပင်ပုံ <select id="hairStyle3"><option value="0">မူလ</option><option value="1">ဆံထုံး</option><option value="2">မြင်းမြီး</option></select></label>
 <label>🎨 အသားရောင် <input type="color" id="skin3" value="#c68863"></label>
@@ -165,7 +166,7 @@ render();
 <script src="assets/OrbitControls.js"></script>
 <script>
 (function(){
-const MODELS=[['👩 မိန်းကလေး ပေါ့ပေါ့ပါးပါး','assets/woman-casual.glb'],['👨 ယောက်ျားလေး ပေါ့ပေါ့ပါးပါး','assets/man.glb'],['🧢 Casual ဝတ်စုံ','assets/casual.glb'],['🤵 Suit ဝတ်စုံ','assets/business.glb']];
+const MODELS=[['👩 မိန်းကလေး Base','female-base',1,2],['👨 ယောက်ျားလေး Muscle','male-muscle',1,3],['💪 ယောက်ျားလေး Anatomy','male-anatomy',1,7],['👩 မိန်းကလေး Casual','woman-casual',0,1],['👨 ယောက်ျားလေး Casual','man',0,1],['🧢 Casual ဝတ်စုံ','casual',0,3],['🤵 Suit ဝတ်စုံ','business',0,3]];
 const box=document.getElementById('c3');
 if(!window.THREE){box.innerHTML='<p style="color:#fff;text-align:center;padding:40px">3D မရသေးပါ</p>';return}
 const scene=new THREE.Scene();
@@ -178,7 +179,7 @@ ground.rotation.x=-Math.PI/2;scene.add(ground);
 const ctl=new THREE.OrbitControls(cam,ren.domElement);ctl.target.set(0,.95,0);ctl.enableDamping=true;ctl.minDistance=1.6;ctl.maxDistance=7;ctl.maxPolarAngle=1.65;
 let root=null,mixer=null,bones={},mats={},baseScale=1;
 const clock=new THREE.Clock();
-const hatG=new THREE.Group(),hairG=new THREE.Group(),blushG=new THREE.Group();scene.add(hatG,hairG,blushG);
+const hatG=new THREE.Group(),hairG=new THREE.Group(),blushG=new THREE.Group(),clothG=new THREE.Group();scene.add(hatG,hairG,blushG,clothG);let isBase=false,headY=1.62;
 function mat(c){return new THREE.MeshStandardMaterial({color:c,roughness:.7})}
 function buildExtras(){
  hatG.clear();hairG.clear();blushG.clear();
@@ -192,41 +193,68 @@ function buildExtras(){
  const bc=document.getElementById('blush3').value;
  [-1,1].forEach(s=>{const b=new THREE.Mesh(new THREE.SphereGeometry(.035,14,10),new THREE.MeshStandardMaterial({color:bc,transparent:true,opacity:.75}));b.scale.set(1,.7,.35);b.position.set(s*.085,-.045,.145);blushG.add(b)});
 }
+
+function buildClothing(){
+ clothG.clear(); if(!isBase||!root)return;
+ const top=document.getElementById('top3').value,pants=document.getElementById('pants3').value,shoes=document.getElementById('shoes3').value,style=document.getElementById('outfit3').value;
+ const add=(geo,c,x,y,z,sx,sz)=>{const m=new THREE.Mesh(geo,mat(c));m.position.set(x,y,z);if(sx)m.scale.x=sx;if(sz)m.scale.z=sz;clothG.add(m);return m};
+ // torso shirt / dress top (covers chest to waist)
+ add(new THREE.CylinderGeometry(.205,.175,.56,28),style==='2'?'#1f2937':top,0,1.22,0,1,.72);
+ add(new THREE.SphereGeometry(.205,28,16),style==='2'?'#1f2937':top,0,1.47,0,1,.72);
+ if(style==='1'){ // skirt cone + legs skin below, hips covered
+   add(new THREE.CylinderGeometry(.19,.34,.52,28,1,true),pants,0,.82,0,1,.78);
+   add(new THREE.CylinderGeometry(.185,.19,.22,28),pants,0,1.0,0,1,.75);
+ }else{ // pants: hips + both legs full length
+   add(new THREE.CylinderGeometry(.19,.185,.30,28),style==='2'?'#111827':pants,0,.93,0,1,.75);
+   [-1,1].forEach(s=>add(new THREE.CylinderGeometry(.088,.072,.86,20),style==='2'?'#111827':pants,s*.093,.46,0,1,.9));
+ }
+ [-1,1].forEach(s=>add(new THREE.BoxGeometry(.11,.055,.24),shoes,s*.093,.028,.045));
+ clothG.scale.set(document.getElementById('w3').value/100,document.getElementById('h3').value/100,document.getElementById('w3').value/100);
+}
 function setColor(names,val){names.forEach(n=>{if(mats[n])mats[n].color.set(val)})}
 function applyColors(){
- setColor(['Skin','Skin_Darker'],document.getElementById('skin3').value);
+ setColor(['Skin','Skin_Darker','material_0','Merged_eye_form1_Flat','Body_Low_SP_blinn1SG1','material'],document.getElementById('skin3').value);
  setColor(['Hair','HairBase','Eyebrows'],document.getElementById('hair3').value);
  setColor(['Shirt','Suit','Red_Dark','Tie'],document.getElementById('top3').value);
  setColor(['Pants','LightBrown','LightBlue'],document.getElementById('pants3').value);
  setColor(['Shoes','Black','Socks'],document.getElementById('shoes3').value);
- buildExtras();
+ buildExtras();buildClothing();
 }
 function applyBody(){
  if(!root)return;
  const h=document.getElementById('h3').value/100,w=document.getElementById('w3').value/100;
- root.scale.set(baseScale*w,baseScale*h,baseScale*w);
+ root.scale.set(baseScale*w,baseScale*h,baseScale*w);clothG.scale.set(w,h,w);
  const set=(n,id)=>{const b=bones[n];if(b){const v=document.getElementById(id).value/100;b.scale.set(v,1,v)}};
  set('Chest','chest3');set('Hips','hips3');
  if(bones.Head){const v=document.getElementById('head3').value/100;bones.Head.scale.set(v,v,v)}
 }
+function b64buf(b64){const bin=atob(b64),buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);return buf.buffer}
 function load(i){
  document.querySelectorAll('#m3 button').forEach((b,j)=>b.style.outline=j===i?'3px solid #ffd166':'none');
- new THREE.GLTFLoader().load(MODELS[i][1],g=>{
-  if(root)scene.remove(root);
-  root=g.scene;bones={};mats={};
-  root.traverse(o=>{if(o.isBone)bones[o.name]=o;if(o.isMesh){o.castShadow=true;(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m&&m.name)mats[m.name]=m})}});
-  const bb=new THREE.Box3().setFromObject(root),size=bb.getSize(new THREE.Vector3());
-  baseScale=1.8/(size.y||1.8);root.position.y=-bb.min.y*baseScale;
-  scene.add(root);
-  mixer=new THREE.AnimationMixer(root);
-  const idle=g.animations.find(a=>/Idle_Neutral|Female_Idle|Man_Idle|Idle$/i.test(a.name))||g.animations[0];
-  if(idle)mixer.clipAction(idle).play();
-  applyColors();applyBody();
- },undefined,e=>{box.insertAdjacentHTML('beforeend','<p style="color:#fff">Model မရပါ</p>')});
+ const name=MODELS[i][1];isBase=!!MODELS[i][2];
+ const done=()=>{
+  if(!(window.GLB_DATA&&window.GLB_DATA[name])){box.insertAdjacentHTML('beforeend','<p style="color:#fff">Model မရပါ</p>');return}
+  new THREE.GLTFLoader().parse(b64buf(window.GLB_DATA[name]),'',g=>{
+   if(root)scene.remove(root);
+   root=g.scene;bones={};mats={};
+   root.traverse(o=>{if(o.isBone)bones[o.name]=o;if(o.isMesh){o.castShadow=true;(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m){m.metalness=0;if(m.name)mats[m.name]=m}})}});
+   const bb=new THREE.Box3().setFromObject(root),size=bb.getSize(new THREE.Vector3()),ctr=bb.getCenter(new THREE.Vector3());
+   baseScale=1.8/(size.y||1.8);
+   root.position.set(-ctr.x*baseScale,-bb.min.y*baseScale,-ctr.z*baseScale);
+   scene.add(root);
+   mixer=new THREE.AnimationMixer(root);
+   const idle=g.animations.find(a=>/Idle_Neutral|Female_Idle|Man_Idle|Idle$/i.test(a.name))||g.animations[0];
+   if(idle)mixer.clipAction(idle).play();
+   applyColors();applyBody();
+  },e=>{box.insertAdjacentHTML('beforeend','<p style="color:#fff">Model မရပါ</p>')});
+ };
+ const parts=MODELS[i][3]||1;let pi=0;
+ const next=()=>{if(pi>=parts){done();return}const sc=document.createElement('script');sc.src='assets/'+name+'.part'+pi+'.js';pi++;sc.onload=next;sc.onerror=next;document.head.appendChild(sc)};
+ if(window.GLB_DATA&&window.GLB_DATA[name]&&window.GLB_DATA[name].length>1000&&pi===0&&window['loaded_'+name])done();else{window['loaded_'+name]=1;next()}
 }
 const m3=document.getElementById('m3');
 MODELS.forEach((m,i)=>{const b=document.createElement('button');b.textContent=m[0];b.className='pill';b.onclick=()=>load(i);m3.appendChild(b)});
-['hat3','hairStyle3','skin3','hair3','top3','pants3','shoes3','blush3'].forEach(id=>document.getElementById(id).addEventListener('input',applyColors));
+['outfit3','hat3','hairStyle3','skin3','hair3','top3','pants3','shoes3','blush3'].forEach(id=>document.getElementById(id).addEventListener('input',applyColors));
 ['h3','w3','chest3','hips3','head3'].forEach(id=>document.getElementById(id).addEventListener('input',applyBody));
 load(0);
 (function loop(){requestAnimationFrame(loop);const d=clock.getDelta();if(mixer)mixer.update(d);ctl.update();
@@ -235,7 +263,8 @@ load(0);
   hatG.position.copy(p).add(up);hatG.quaternion.copy(q);
   hairG.position.copy(p).add(new THREE.Vector3(0,.20,0).applyQuaternion(q));hairG.quaternion.copy(q);
   blushG.position.copy(p).add(new THREE.Vector3(0,.10,0).applyQuaternion(q));blushG.quaternion.copy(q);}
- ren.render(scene,cam)})();
+ else{const hy=1.66*rootScaleY();hatG.position.set(0,hy,0);hairG.position.set(0,hy-.03,0);blushG.position.set(0,hy-.09,.13)} ren.render(scene,cam)})();
+function rootScaleY(){return root?root.scale.y/baseScale:1}
 addEventListener('resize',()=>{cam.aspect=box.clientWidth/box.clientHeight;cam.updateProjectionMatrix();ren.setSize(box.clientWidth,box.clientHeight)});
 })();
 </script>
