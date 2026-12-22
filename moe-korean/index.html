@@ -119,7 +119,7 @@ h2{font-size:21px;margin:24px 0 12px}
   </div>
   <h2>📚 အခန်းများ</h2>
   <div class="grid" id="chapter-grid"></div>
-  <div class="note" style="margin-top:18px">🔊 <b>အသံအကြောင်း:</b> ကိုရီးယားအသံကို ဖုန်း/browser ရဲ့ ကိုရီးယား TTS (ko-KR) နဲ့ ဖတ်ပေးပါတယ်။ မြန်မာရှင်းပြချက်အတွက် Shoon အသံကို သင်ခန်းစာတွေမှာ ကြိုသွင်းထားပြီး၊ တခြားနေရာမှာ ဖုန်းထဲ မြန်မာ TTS ရှိရင် အဲဒါနဲ့ ဖတ်ပေးပါတယ်။</div>
+  <div class="note" style="margin-top:18px">🔊 <b>အသံအကြောင်း:</b> ကိုရီးယားအသံကို ကြိုသွင်းထားတဲ့ အသံဖိုင်နဲ့ ဖတ်ပေးပါတယ် — ဖုန်းမှာ ကိုရီးယား TTS မရှိလည်း ကြားရပါတယ်။ မြန်မာရှင်းပြချက်အတွက် Shoon အသံကို သင်ခန်းစာတွေမှာ ကြိုသွင်းထားပြီး၊ တခြားနေရာမှာ ဖုန်းထဲ မြန်မာ TTS ရှိရင် အဲဒါနဲ့ ဖတ်ပေးပါတယ်။</div>
 </section>
 
 <!-- CHAPTER -->
@@ -204,6 +204,7 @@ h2{font-size:21px;margin:24px 0 12px}
 <div class="toast" id="toast"></div>
 
 <script src="audio-data.js"></script>
+<script src="ko-audio.js"></script>
 <script>
 const CHAPTERS=[
 {id:1,emo:"👋",my:"မိတ်ဆက်ခြင်းနှင့် နှုတ်ဆက်စကား",ko:"인사와 소개",desc:"ပထမဆုံးတွေ့တဲ့အခါ ပြောရမယ့် စကားများ",
@@ -252,7 +253,10 @@ function touchStreak(){const today=new Date().toDateString(),last=store.get('las
 function refreshStats(){$('st-streak').textContent=store.get('streak',0);$('st-xp').textContent=xp;$('st-done').textContent=done.size+'/6'}
 function addXP(n){xp+=n;store.set('xp',xp);touchStreak();refreshStats()}
 /* ---- audio ---- */
-function speakKo(text){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';u.rate=.85;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('ko'));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){toast('အသံဖတ်လို့ မရပါ')}}
+let koPlayer=null;
+function speakKo(text,cb){const src=(window.KO_AUDIO||{})[text];if(src){try{if(koPlayer)koPlayer.pause();koPlayer=new Audio(src);koPlayer.onended=()=>{if(cb)cb()};koPlayer.onerror=()=>{if(cb)cb()};koPlayer.play().catch(()=>speakKoFallback(text,cb));return}catch(e){}}
+speakKoFallback(text,cb)}
+function speakKoFallback(text,cb){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';u.rate=.85;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('ko'));if(v)u.voice=v;if(cb)u.onend=cb;speechSynthesis.speak(u)}catch(e){toast('အသံဖတ်လို့ မရပါ');if(cb)cb()}}
 function speakShoon(key,fallbackText){const a=(window.SHOON_AUDIO||{})[key];if(a){new Audio(a).play();return}speakMy(fallbackText)}
 function speakMy(text){try{const vs=speechSynthesis.getVoices();const v=vs.find(v=>v.lang&&(v.lang.startsWith('my')||/myanmar|burmese/i.test(v.name)));
  if(v){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='my-MM';u.voice=v;u.rate=.92;speechSynthesis.speak(u)}
@@ -299,8 +303,7 @@ function renderChapter(){const c=curChapter,b=$('chapter-body');
   <button class="btn" style="width:100%" onclick="playDialogue()">▶️ စကားပြော တစ်ပုဒ်လုံး နားထောင်</button></div>`;
  else b.innerHTML=miniQuiz(curTab)}
 function playDialogue(){let i=0;const lines=curChapter.dialogue;
- (function next(){if(i>=lines.length)return;const u=new SpeechSynthesisUtterance(lines[i][1]);u.lang='ko-KR';u.rate=.85;
-  const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('ko'));if(v)u.voice=v;u.onend=()=>{i++;setTimeout(next,350)};speechSynthesis.speak(u)})()}
+ (function next(){if(i>=lines.length)return;speakKo(lines[i][1],()=>{i++;setTimeout(next,350)})})()}
 function completeChapter(){if(!done.has(curChapter.id)){done.add(curChapter.id);store.set('done',[...done]);addXP(20);toast('🎉 အခန်း ပြီးပါပြီ! +20 XP')}else toast('ဒီအခန်း ပြီးပြီးသားပါ');renderHome()}
 /* ---- flashcards ---- */
 let flashList=[],flashIdx=0,flashChapter=0;
