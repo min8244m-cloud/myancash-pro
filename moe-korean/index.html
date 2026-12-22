@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moe Korean — ကိုရီးယားစကား မြန်မာလို သင်ယူပါ</title>
+<meta name="description" content="မြန်မာလူမျိုးများအတွက် ကိုရီးယားစကားပြော သင်ခန်းစာ၊ စကားလုံး၊ Quiz၊ အသံထွက်">
+<meta name="theme-color" content="#6d28d9">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#f6f4ff;--card:#fff;--ink:#1e1b2e;--muted:#6b6880;--violet:#6d28d9;--violet2:#9333ea;--pink:#ec4899;--amber:#f59e0b;--green:#16a34a;--red:#dc2626;--line:#e7e2f5;--radius:20px}
+body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Myanmar","Pyidaungsu",sans-serif;background:var(--bg);color:var(--ink);padding-bottom:92px}
+button{font-family:inherit;cursor:pointer;border:none}
+input{font-family:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+.hero{background:linear-gradient(135deg,#4c1d95,#9333ea 55%,#ec4899);color:#fff;border-radius:28px;padding:26px 22px;position:relative;overflow:hidden;box-shadow:0 16px 40px rgba(109,40,217,.35)}
+.hero:after{content:"한";position:absolute;right:-8px;bottom:-46px;font-size:190px;font-weight:900;opacity:.14;line-height:1}
+.hero h1{margin:0;font-size:34px;letter-spacing:-.5px}
+.hero p{margin:8px 0 0;opacity:.92;line-height:1.7;max-width:520px;position:relative;z-index:1}
+.hero .cta{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.btn{background:var(--violet);color:#fff;padding:13px 20px;border-radius:999px;font-size:16px;font-weight:700;box-shadow:0 8px 20px rgba(109,40,217,.3)}
+.btn:active{transform:scale(.97)}
+.btn.white{background:#fff;color:var(--violet)}
+.btn.ghost{background:#ede9fe;color:var(--violet);box-shadow:none}
+.btn.small{padding:9px 15px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.stat{background:var(--card);border-radius:var(--radius);padding:16px;text-align:center;border:1px solid var(--line)}
+.stat b{font-size:26px;display:block}
+.stat span{color:var(--muted);font-size:13px}
+h2{font-size:21px;margin:24px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.chapter{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-align:left;width:100%;transition:.15s}
+.chapter:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(30,27,46,.1)}
+.chapter .emo{font-size:38px}
+.chapter h3{margin:8px 0 2px;font-size:18px}
+.chapter .ko{color:var(--violet);font-weight:700}
+.chapter p{color:var(--muted);margin:6px 0 0;font-size:14px;line-height:1.6}
+.badge{display:inline-block;background:#dcfce7;color:#166534;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.tab{flex:0 0 auto;background:#ede9fe;color:var(--violet);padding:10px 16px;border-radius:999px;font-weight:700;font-size:15px}
+.tab.on{background:var(--violet);color:#fff}
+.vocab{display:flex;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line)}
+.vocab:last-child{border-bottom:none}
+.vocab .main{flex:1;min-width:0}
+.vocab .k{font-size:21px;font-weight:800}
+.vocab .r{color:var(--violet);font-size:13px;font-weight:600}
+.vocab .m{color:var(--muted);margin-top:2px}
+.iconbtn{width:46px;height:46px;border-radius:50%;background:#ede9fe;font-size:20px;flex:0 0 auto;display:grid;place-items:center}
+.iconbtn.saved{background:#fef3c7}
+.pattern{font-size:24px;font-weight:900;color:var(--violet);text-align:center;padding:8px}
+.explain{line-height:1.9;color:#37334d}
+.example{background:#f6f4ff;border-radius:16px;padding:16px;margin-top:12px}
+.example .k{font-size:20px;font-weight:800}
+.line{display:flex;gap:10px;margin-bottom:14px}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;display:grid;place-items:center;font-weight:900;flex:0 0 auto}
+.bubble{background:#f6f4ff;border-radius:4px 18px 18px 18px;padding:12px 15px;flex:1}
+.bubble .k{font-size:18px;font-weight:700}
+.bubble .m{color:var(--muted);font-size:14px;margin-top:3px;line-height:1.6}
+.searchbar{width:100%;padding:16px 18px;border:2px solid var(--line);border-radius:999px;font-size:16px;outline:none;background:#fff}
+.searchbar:focus{border-color:var(--violet)}
+.flash{perspective:1000px;height:300px;margin:8px 0 16px}
+.flash-inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flash.flipped .flash-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center}
+.face.front{background:linear-gradient(135deg,#4c1d95,#9333ea);color:#fff}
+.face.back{background:#fff;border:2px solid var(--line);transform:rotateY(180deg)}
+.face .big{font-size:44px;font-weight:900}
+.face .sub{opacity:.85}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.progress{height:12px;background:#e7e2f5;border-radius:999px;overflow:hidden;margin:12px 0}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--pink));border-radius:999px;transition:width .3s}
+.q{font-size:24px;font-weight:900;line-height:1.5;text-align:center;padding:10px 0}
+.q .sub{display:block;font-size:15px;color:var(--muted);font-weight:600;margin-top:6px}
+.opt{display:block;width:100%;text-align:left;background:#f6f4ff;border:2px solid var(--line);padding:16px;border-radius:16px;font-size:17px;margin-bottom:10px;font-weight:600}
+.opt.right{background:#dcfce7;border-color:var(--green)}
+.opt.wrong{background:#fee2e2;border-color:var(--red)}
+.feedback{border-radius:16px;padding:16px;line-height:1.8;margin:12px 0;display:none}
+.feedback.show{display:block}
+.feedback.ok{background:#f0fdf4;border:1px solid #bbf7d0}
+.feedback.no{background:#fef2f2;border:1px solid #fecaca}
+.nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:50}
+.nav button{background:none;font-size:12px;color:var(--muted);font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 12px;border-radius:14px}
+.nav button span{font-size:22px}
+.nav button.on{color:var(--violet);background:#ede9fe}
+.view{display:none}.view.on{display:block}
+.back{background:none;color:var(--violet);font-weight:800;font-size:16px;padding:6px 0}
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:16px;padding:14px 16px;line-height:1.8;font-size:14px}
+.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(20px);background:#1e1b2e;color:#fff;padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.daily{background:linear-gradient(135deg,#fff7ed,#fef3c7);border:1px solid #fde68a}
+@media(max-width:560px){.hero h1{font-size:28px}.face .big{font-size:36px}.q{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HOME -->
+<section id="view-home" class="view on">
+  <div class="hero">
+    <h1>🇰🇷 Moe Korean</h1>
+    <p>ကိုရီးယားစကားကို မြန်မာလို ရှင်းပြချက်နဲ့ သင်ယူပါ။ အသံထွက် နားထောင်၊ မေးခွန်းဖြေ၊ နေ့တိုင်း streak တည်ဆောက်ပါ။</p>
+    <div class="cta">
+      <button class="btn white" onclick="startQuiz('mixed')">▶️ Quiz စဖြေမယ်</button>
+      <button class="btn white" onclick="speakShoon('welcome','မိုး ကိုရီးယန်း မှ ကြိုဆိုပါတယ်။ နေ့တိုင်း ငါးမိနစ် လေ့ကျင့်ရင် ကိုရီးယားစကား တဖြည်းဖြည်း တတ်လာပါလိမ့်မယ်။')">🔊 Shoon အသံ နားထောင်</button>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="st-streak">0</b><span>🔥 ရက် streak</span></div>
+    <div class="stat"><b id="st-xp">0</b><span>⭐ XP အမှတ်</span></div>
+    <div class="stat"><b id="st-done">0/6</b><span>✅ ပြီးသောအခန်း</span></div>
+  </div>
+  <div class="card daily">
+    <h3 style="margin:0 0 6px">📅 ဒီနေ့ သင်ခန်းစာ</h3>
+    <p id="daily-text" style="margin:0 0 12px;line-height:1.7"></p>
+    <button class="btn small" id="daily-btn">သင်ခန်းစာ ဖွင့်မယ်</button>
+  </div>
+  <h2>📚 အခန်းများ</h2>
+  <div class="grid" id="chapter-grid"></div>
+  <div class="note" style="margin-top:18px">🔊 <b>အသံအကြောင်း:</b> ကိုရီးယားအသံကို ဖုန်း/browser ရဲ့ ကိုရီးယား TTS (ko-KR) နဲ့ ဖတ်ပေးပါတယ်။ မြန်မာရှင်းပြချက်အတွက် Shoon အသံကို သင်ခန်းစာတွေမှာ ကြိုသွင်းထားပြီး၊ တခြားနေရာမှာ ဖုန်းထဲ မြန်မာ TTS ရှိရင် အဲဒါနဲ့ ဖတ်ပေးပါတယ်။</div>
+</section>
+
+<!-- CHAPTER -->
+<section id="view-chapter" class="view">
+  <button class="back" onclick="show('home')">← ပြန်သွားမယ်</button>
+  <div id="chapter-head"></div>
+  <div class="tabs" id="chapter-tabs">
+    <button class="tab on" data-t="vocab" onclick="setTab('vocab')">စကားလုံး</button>
+    <button class="tab" data-t="grammar" onclick="setTab('grammar')">သဒ္ဒါ</button>
+    <button class="tab" data-t="dialogue" onclick="setTab('dialogue')">စကားပြော</button>
+    <button class="tab" data-t="reading" onclick="setTab('reading')">읽기 ဖတ်ခြင်း</button>
+    <button class="tab" data-t="listening" onclick="setTab('listening')">듣기 နားထောင်</button>
+  </div>
+  <div id="chapter-body"></div>
+  <button class="btn" style="width:100%" onclick="completeChapter()">✅ ဒီအခန်း ပြီးပြီ (+20 XP)</button>
+</section>
+
+<!-- FLASHCARD -->
+<section id="view-flash" class="view">
+  <h2>🃏 Flashcard</h2>
+  <div class="tabs" id="flash-chapters"></div>
+  <div class="flash" id="flash" onclick="this.classList.toggle('flipped')">
+    <div class="flash-inner">
+      <div class="face front"><div class="big" id="f-ko"></div><div class="sub" id="f-roman"></div><div class="sub">👆 နှိပ်ရင် အဓိပ္ပာယ် ပေါ်မယ်</div></div>
+      <div class="face back"><div class="big" id="f-my" style="font-size:32px"></div><div class="sub" id="f-ko2" style="color:var(--violet);font-weight:800"></div></div>
+    </div>
+  </div>
+  <div class="row">
+    <button class="btn ghost" onclick="flashMove(-1)">← အရင်</button>
+    <button class="btn" onclick="speakKo(curFlash().ko)">🔊 အသံထွက်</button>
+    <button class="btn ghost" onclick="flashMove(1)">နောက် →</button>
+    <button class="btn ghost" onclick="shuffleFlash()">🔀 မွှေ</button>
+  </div>
+  <p style="text-align:center;color:var(--muted)" id="f-count"></p>
+</section>
+
+<!-- QUIZ -->
+<section id="view-quiz" class="view">
+  <h2>🎯 Quiz</h2>
+  <div id="quiz-menu">
+    <div class="grid">
+      <button class="chapter" onclick="startQuiz('vocab')"><div class="emo">📖</div><h3>စကားလုံး Quiz</h3><p>ကိုရီးယားစကားလုံး အဓိပ္ပာယ် ရွေးပါ။ မေးခွန်းကို အသံနဲ့ ဖတ်ပေးမယ်။</p></button>
+      <button class="chapter" onclick="startQuiz('reading')"><div class="emo">👀</div><h3>읽기 Reading</h3><p>ကိုရီးယားစာပိုဒ်ဖတ်ပြီး မေးခွန်းဖြေပါ။</p></button>
+      <button class="chapter" onclick="startQuiz('listening')"><div class="emo">🎧</div><h3>듣기 Listening</h3><p>ကိုရီးယားအသံ နားထောင်ပြီး မေးခွန်းဖြေပါ။</p></button>
+      <button class="chapter" onclick="startQuiz('mixed')"><div class="emo">🔥</div><h3>အစုံအလင် ၁၀ မေး</h3><p>စကားလုံး + Reading + Listening ရောပြီး ဖြေပါ။</p></button>
+    </div>
+  </div>
+  <div id="quiz-play" style="display:none">
+    <div style="display:flex;justify-content:space-between;color:var(--muted);font-weight:700"><span id="q-num"></span><span id="q-score"></span></div>
+    <div class="progress"><i id="q-bar"></i></div>
+    <div class="card">
+      <div class="q" id="q-text"></div>
+      <div class="row" style="margin-bottom:14px">
+        <button class="btn small" onclick="speakKo(curQ.speak)">🔊 မေးခွန်း ဖတ်ပြ</button>
+        <button class="btn small ghost" onclick="speakMy(curQ.hintMy||'မှန်တဲ့ အဖြေကို ရွေးပါ။')">🇲🇲 မြန်မာလို ရှင်းပြ</button>
+      </div>
+      <div id="q-opts"></div>
+      <div class="feedback" id="q-feedback"></div>
+      <button class="btn" id="q-next" style="width:100%;display:none" onclick="nextQ()">နောက်မေးခွန်း →</button>
+    </div>
+  </div>
+  <div id="quiz-done" style="display:none" class="card" ></div>
+</section>
+
+<!-- SEARCH / SAVED -->
+<section id="view-search" class="view">
+  <h2>🔍 စကားလုံးရှာ</h2>
+  <input class="searchbar" id="search-input" placeholder="ကိုရီးယား သို့ မြန်မာ ရိုက်ရှာပါ… ဥပမာ 병원 / ဆေးရုံ" oninput="doSearch(this.value)">
+  <div class="card" style="margin-top:14px" id="search-results"><p style="color:var(--muted);margin:0">စာရိုက်လိုက်ရင် ရလဒ် ဒီမှာ ပေါ်ပါမယ်။</p></div>
+  <h2>🔖 သိမ်းထားသော စကားလုံးများ</h2>
+  <div class="card" id="saved-list"></div>
+</section>
+
+</div>
+
+<nav class="nav">
+  <button data-v="home" class="on" onclick="show('home')"><span>🏠</span>ပင်မ</button>
+  <button data-v="flash" onclick="show('flash')"><span>🃏</span>Flashcard</button>
+  <button data-v="quiz" onclick="show('quiz')"><span>🎯</span>Quiz</button>
+  <button data-v="search" onclick="show('search')"><span>🔍</span>ရှာ/သိမ်း</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script src="audio-data.js"></script>
+<script>
+const CHAPTERS=[
+{id:1,emo:"👋",my:"မိတ်ဆက်ခြင်းနှင့် နှုတ်ဆက်စကား",ko:"인사와 소개",desc:"ပထမဆုံးတွေ့တဲ့အခါ ပြောရမယ့် စကားများ",
+ vocab:[["안녕하세요","annyeonghaseyo","မင်္ဂလာပါ"],["감사합니다","gamsahamnida","ကျေးဇူးတင်ပါတယ်"],["죄송합니다","joesonghamnida","တောင်းပန်ပါတယ်"],["이름","ireum","နာမည်"],["나라","nara","နိုင်ငံ"],["미얀마","miyanma","မြန်မာ"],["친구","chingu","သူငယ်ချင်း"],["만나서 반갑습니다","mannaseo bangapseumnida","တွေ့ရတာ ဝမ်းသာပါတယ်"]],
+ grammar:{pattern:"저는 ~입니다",explain:"ကိုယ့်အကြောင်း မိတ်ဆက်တဲ့အခါ သုံးပါတယ်။ 저는 ဆိုတာ ကျွန်တော်/ကျွန်မ၊ နောက်မှာ နာမည် ဒါမှမဟုတ် နိုင်ငံ ထည့်ပြီး 입니다 နဲ့ ဆုံးပါတယ်။",exKo:"저는 미얀마 사람입니다.",exMy:"ကျွန်တော် မြန်မာလူမျိုးပါ။"},
+ dialogue:[["A","안녕하세요. 저는 모입니다.","မင်္ဂလာပါ။ ကျွန်တော် မိုးပါ။"],["B","안녕하세요. 만나서 반갑습니다.","မင်္ဂလာပါ။ တွေ့ရတာ ဝမ်းသာပါတယ်။"],["A","어느 나라 사람이에요?","ဘယ်နိုင်ငံကလဲ?"],["B","저는 미얀마 사람입니다.","ကျွန်တော် မြန်မာလူမျိုးပါ။"]],
+ reading:{text:"모는 미얀마 사람입니다. 지금 한국에서 일합니다. 한국어를 매일 공부합니다.",q:"모는 어디에서 일합니까?",opts:["미얀마","한국","학교","병원"],ans:1,explain:"စာပိုဒ်မှာ 지금 한국에서 일합니다 လို့ ပါပါတယ်။ အခု ကိုရီးယားမှာ အလုပ်လုပ်နေတာပါ။"},
+ listening:{text:"안녕하세요. 저는 수진입니다. 만나서 반갑습니다.",q:"여자의 이름은 무엇입니까?",opts:["모","수진","미얀마","친구"],ans:1,explain:"저는 수진입니다 လို့ ပြောထားပါတယ်။ နာမည်က ဆူဂျင်ပါ။"}},
+{id:2,emo:"🏭",my:"အလုပ်ခွင် စကားပြော",ko:"직장 한국어",desc:"စက်ရုံ၊ အလုပ်ခွင်မှာ နေ့တိုင်း သုံးရမယ့် စကားများ",
+ vocab:[["일","il","အလုပ်"],["사장님","sajangnim","သူဌေး"],["쉬는 시간","swineun sigan","နားချိန်"],["조심하세요","josimhaseyo","သတိထားပါ"],["도와주세요","dowajuseyo","ကူညီပေးပါ"],["끝났어요","kkeutnasseoyo","ပြီးပါပြီ"],["내일","naeil","မနက်ဖြန်"],["월급","wolgeup","လစာ"]],
+ grammar:{pattern:"~아/어 주세요",explain:"တစ်ယောက်ယောက်ကို လုပ်ပေးဖို့ တောင်းဆိုတဲ့အခါ သုံးပါတယ်။ 도와주세요 ဆိုတာ ကူညီပေးပါ၊ 가르쳐 주세요 ဆိုတာ သင်ပေးပါ လို့ အဓိပ္ပာယ်ရပါတယ်။",exKo:"천천히 말해 주세요.",exMy:"ဖြည်းဖြည်း ပြောပေးပါ။"},
+ dialogue:[["A","사장님, 다 끝났어요.","သူဌေး၊ အကုန်ပြီးပါပြီ။"],["B","수고했어요. 조심하세요.","ပင်ပန်းသွားပြီ။ သတိထားပါ။"],["A","내일 몇 시에 와요?","မနက်ဖြန် ဘယ်အချိန် လာရမလဲ?"],["B","아홉 시에 오세요.","ကိုးနာရီ လာပါ။"]],
+ reading:{text:"오늘은 일이 많습니다. 그래서 쉬는 시간이 짧습니다. 하지만 내일은 쉽니다.",q:"내일은 무엇을 합니까?",opts:["일합니다","쉽니다","공부합니다","병원에 갑니다"],ans:1,explain:"내일은 쉽니다 ဆိုတာ မနက်ဖြန် နားရမယ်လို့ ဆိုလိုပါတယ်။"},
+ listening:{text:"조심하세요. 기계가 위험합니다.",q:"무엇이 위험합니까?",opts:["기계","음식","날씨","길"],ans:0,explain:"기계가 위험합니다 — စက်က အန္တရာယ်ရှိပါတယ်။"}},
+{id:3,emo:"🏥",my:"ဆေးရုံနှင့် ကျန်းမာရေး",ko:"병원과 건강",desc:"နေမကောင်းတဲ့အခါ ဆရာဝန်ကို ပြောရမယ့် စကားများ",
+ vocab:[["병원","byeongwon","ဆေးရုံ"],["의사","uisa","ဆရာဝန်"],["약","yak","ဆေး"],["아파요","apayo","နာပါတယ်"],["머리","meori","ခေါင်း"],["배","bae","ဗိုက်"],["열","yeol","အဖျား"],["괜찮아요","gwaenchanayo","အဆင်ပြေပါတယ်"]],
+ grammar:{pattern:"~이/가 아파요",explain:"ခန္ဓာကိုယ် ဘယ်နေရာ နာတယ်ဆိုတာ ပြောတဲ့ပုံစံပါ။ 머리 (ခေါင်း) နောက်မှာ 가၊ 배 (ဗိုက်) နောက်မှာ 가 ထည့်ပြီး 아파요 နဲ့ ဆုံးပါတယ်။",exKo:"머리가 아파요.",exMy:"ခေါင်းကိုက်ပါတယ်။"},
+ dialogue:[["A","어디가 아파요?","ဘယ်နေရာ နာလဲ?"],["B","배가 아파요. 열도 있어요.","ဗိုက်နာပါတယ်။ အဖျားလည်း ရှိပါတယ်။"],["A","약을 드세요. 푹 쉬세요.","ဆေးသောက်ပါ။ ကောင်းကောင်း အနားယူပါ။"],["B","감사합니다, 의사 선생님.","ကျေးဇူးတင်ပါတယ် ဆရာ။"]],
+ reading:{text:"민은 머리가 아픕니다. 그래서 병원에 갑니다. 의사는 약을 줍니다.",q:"민은 왜 병원에 갑니까?",opts:["배가 아파서","머리가 아파서","일이 많아서","친구를 만나서"],ans:1,explain:"머리가 아픕니다 — ခေါင်းကိုက်လို့ ဆေးရုံသွားတာပါ။"},
+ listening:{text:"열이 있어요. 약을 먹고 쉬세요.",q:"무엇을 먹어야 합니까?",opts:["밥","약","물","과일"],ans:1,explain:"약을 먹고 쉬세요 — ဆေးသောက်ပြီး အနားယူပါလို့ ပြောထားပါတယ်။"}},
+{id:4,emo:"🛒",my:"ဈေးဝယ်ခြင်းနှင့် အစားအသောက်",ko:"쇼핑과 음식",desc:"ဈေး၊ ဆိုင်မှာ ဝယ်တဲ့အခါ သုံးရမယ့် စကားများ",
+ vocab:[["얼마예요","eolmayeyo","ဘယ်လောက်လဲ"],["주세요","juseyo","ပေးပါ"],["비싸요","bissayo","ဈေးကြီးတယ်"],["싸요","ssayo","ဈေးပေါတယ်"],["물","mul","ရေ"],["밥","bap","ထမင်း"],["맛있어요","masisseoyo","အရသာရှိတယ်"],["카드","kadeu","ကတ်"]],
+ grammar:{pattern:"~ 주세요 / 얼마예요?",explain:"ဆိုင်မှာ ပစ္စည်းတောင်းတဲ့အခါ နာမည်နောက်မှာ 주세요 ထည့်ပါ။ ဈေးမေးချင်ရင် 얼마예요 လို့ မေးပါ။",exKo:"물 한 병 주세요. 얼마예요?",exMy:"ရေတစ်ဗူး ပေးပါ။ ဘယ်လောက်လဲ?"},
+ dialogue:[["A","어서 오세요. 뭐 드릴까요?","ကြွပါ။ ဘာပေးရမလဲ?"],["B","밥 주세요. 얼마예요?","ထမင်းပေးပါ။ ဘယ်လောက်လဲ?"],["A","팔천 원입니다.","ဝမ် ရှစ်ထောင်ပါ။"],["B","카드로 결제할게요.","ကတ်နဲ့ ပေးပါမယ်။"]],
+ reading:{text:"이 식당은 싸고 맛있습니다. 그래서 사람이 많습니다.",q:"식당에 왜 사람이 많습니까?",opts:["비싸서","싸고 맛있어서","멀어서","작아서"],ans:1,explain:"싸고 맛있습니다 — ဈေးပေါပြီး အရသာရှိလို့ လူများတာပါ။"},
+ listening:{text:"이거 얼마예요? 만 원입니다.",q:"가격은 얼마입니까?",opts:["천 원","오천 원","만 원","이만 원"],ans:2,explain:"만 원 ဆိုတာ ဝမ် တစ်သောင်းပါ။"}},
+{id:5,emo:"🏦",my:"ဘဏ်နှင့် ပိုက်ဆံ",ko:"은행과 돈",desc:"ပိုက်ဆံပို့၊ ဘဏ်သွားတဲ့အခါ သုံးရမယ့် စကားများ",
+ vocab:[["은행","eunhaeng","ဘဏ်"],["돈","don","ပိုက်ဆံ"],["보내다","bonaeda","ပို့သည်"],["계좌","gyejwa","အကောင့်"],["환율","hwanyul","ငွေလဲနှုန်း"],["가족","gajok","မိသားစု"],["여권","yeogwon","ပတ်စ်ပို့"],["서명","seomyeong","လက်မှတ်"]],
+ grammar:{pattern:"~에 돈을 보내요",explain:"ဘယ်သူ့ဆီ ပိုက်ဆံပို့တယ်ဆိုတာ ပြောတဲ့ပုံစံပါ။ မိသားစုဆီ ပို့ရင် 가족에게 돈을 보내요 လို့ ပြောပါတယ်။",exKo:"가족에게 돈을 보내요.",exMy:"မိသားစုဆီ ပိုက်ဆံပို့ပါတယ်။"},
+ dialogue:[["A","돈을 보내고 싶어요.","ပိုက်ဆံ ပို့ချင်ပါတယ်။"],["B","여권을 주세요.","ပတ်စ်ပို့ ပေးပါ။"],["A","환율이 얼마예요?","ငွေလဲနှုန်း ဘယ်လောက်လဲ?"],["B","여기에 서명하세요.","ဒီမှာ လက်မှတ်ထိုးပါ။"]],
+ reading:{text:"모는 매달 가족에게 돈을 보냅니다. 가족은 미얀마에 있습니다.",q:"모는 누구에게 돈을 보냅니까?",opts:["친구","사장님","가족","의사"],ans:2,explain:"가족에게 돈을 보냅니다 — မိသားစုဆီ ပို့တာပါ။"},
+ listening:{text:"은행은 아홉 시에 엽니다.",q:"은행은 몇 시에 엽니까?",opts:["여덟 시","아홉 시","열 시","열두 시"],ans:1,explain:"아홉 시 ဆိုတာ ကိုးနာရီပါ။"}},
+{id:6,emo:"🚨",my:"အရေးပေါ်နှင့် လမ်းညွှန်",ko:"긴급과 길 찾기",desc:"အရေးပေါ်အခြေအနေနဲ့ လမ်းမေးတဲ့အခါ သုံးရမယ့် စကားများ",
+ vocab:[["도와주세요","dowajuseyo","ကူညီပေးပါ"],["경찰","gyeongchal","ရဲ"],["위험해요","wiheomhaeyo","အန္တရာယ်ရှိတယ်"],["길","gil","လမ်း"],["어디예요","eodiyeyo","ဘယ်မှာလဲ"],["가까워요","gakkawoyo","နီးတယ်"],["멀어요","meoreoyo","ဝေးတယ်"],["택시","taeksi","တက္ကစီ"]],
+ grammar:{pattern:"~이/가 어디예요?",explain:"နေရာမေးတဲ့ပုံစံပါ။ 병원 (ဆေးရုံ) နောက်မှာ 이၊ 은행 (ဘဏ်) နောက်မှာ 이 ထည့်ပြီး 어디예요 နဲ့ မေးပါတယ်။",exKo:"병원이 어디예요?",exMy:"ဆေးရုံ ဘယ်မှာလဲ?"},
+ dialogue:[["A","실례합니다. 역이 어디예요?","ခွင့်ပြုပါ။ ဘူတာ ဘယ်မှာလဲ?"],["B","저쪽으로 가세요. 가까워요.","ဟိုဘက်သွားပါ။ နီးပါတယ်။"],["A","걸어서 몇 분이에요?","လမ်းလျှောက် ဘယ်နှမိနစ်လဲ?"],["B","오 분쯤 걸려요.","ငါးမိနစ်လောက် ကြာပါတယ်။"]],
+ reading:{text:"길이 위험합니다. 그래서 천천히 가야 합니다.",q:"왜 천천히 가야 합니까?",opts:["길이 위험해서","시간이 많아서","날씨가 좋아서","가까워서"],ans:0,explain:"길이 위험합니다 — လမ်းက အန္တရာယ်ရှိလို့ ဖြည်းဖြည်းသွားရတာပါ။"},
+ listening:{text:"도와주세요! 경찰을 불러 주세요.",q:"누구를 불러야 합니까?",opts:["의사","경찰","사장님","친구"],ans:1,explain:"경찰을 불러 주세요 — ရဲကို ခေါ်ပေးပါလို့ ပြောထားပါတယ်။"}}
+];
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('moekorean-'+k))??d}catch(e){return d}},set(k,v){localStorage.setItem('moekorean-'+k,JSON.stringify(v))}};
+let bookmarks=new Set(store.get('bookmarks',[])), done=new Set(store.get('done',[])), xp=store.get('xp',0);
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+function touchStreak(){const today=new Date().toDateString(),last=store.get('lastDay','');let s=store.get('streak',0);
+ if(last!==today){const y=new Date(Date.now()-864e5).toDateString();s=(last===y)?s+1:1;store.set('streak',s);store.set('lastDay',today)}return s}
+function refreshStats(){$('st-streak').textContent=store.get('streak',0);$('st-xp').textContent=xp;$('st-done').textContent=done.size+'/6'}
+function addXP(n){xp+=n;store.set('xp',xp);touchStreak();refreshStats()}
+/* ---- audio ---- */
+function speakKo(text){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';u.rate=.85;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('ko'));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){toast('အသံဖတ်လို့ မရပါ')}}
+function speakShoon(key,fallbackText){const a=(window.SHOON_AUDIO||{})[key];if(a){new Audio(a).play();return}speakMy(fallbackText)}
+function speakMy(text){try{const vs=speechSynthesis.getVoices();const v=vs.find(v=>v.lang&&(v.lang.startsWith('my')||/myanmar|burmese/i.test(v.name)));
+ if(v){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='my-MM';u.voice=v;u.rate=.92;speechSynthesis.speak(u)}
+ else toast('ဒီဖုန်းမှာ မြန်မာ TTS မရှိပါ — စာနဲ့ ဖတ်ပြထားပါတယ်')}catch(e){toast(text)}}
+if('speechSynthesis' in window)speechSynthesis.getVoices();
+/* ---- navigation ---- */
+function show(v){document.querySelectorAll('.view').forEach(s=>s.classList.remove('on'));$('view-'+v).classList.add('on');
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));window.scrollTo(0,0);
+ if(v==='search')renderSaved();refreshStats()}
+/* ---- home ---- */
+function renderHome(){$('chapter-grid').innerHTML=CHAPTERS.map(c=>`<button class="chapter" onclick="openChapter(${c.id})"><div class="emo">${c.emo}</div><h3>${c.id}. ${c.my}</h3><div class="ko">${c.ko}</div><p>${c.desc}</p>${done.has(c.id)?'<span class="badge">✅ ပြီးပြီ</span>':''}</button>`).join('');
+ const d=CHAPTERS[new Date().getDate()%CHAPTERS.length];
+ $('daily-text').innerHTML=`<b>${d.emo} ${d.my}</b> (${d.ko}) — စကားလုံး ${d.vocab.length} လုံး၊ သဒ္ဒါ ၁ ခု၊ စကားပြော ၁ ပုဒ်`;
+ $('daily-btn').onclick=()=>openChapter(d.id);refreshStats()}
+/* ---- chapter ---- */
+let curChapter=null,curTab='vocab';
+function openChapter(id){curChapter=CHAPTERS.find(c=>c.id===id);show('chapter');
+ $('chapter-head').innerHTML=`<div class="hero" style="padding:20px"><h1 style="font-size:25px">${curChapter.emo} ${curChapter.my}</h1><p>${curChapter.ko} · ${curChapter.desc}</p></div>`;
+ setTab('vocab')}
+function setTab(t){curTab=t;document.querySelectorAll('#chapter-tabs .tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));renderChapter()}
+function vocabRow(v){const key=v[0];return `<div class="vocab"><div class="main"><div class="k">${v[0]}</div><div class="r">${v[1]}</div><div class="m">${v[2]}</div></div>
+ <button class="iconbtn" onclick="speakKo('${v[0]}')" aria-label="အသံထွက်">🔊</button>
+ <button class="iconbtn ${bookmarks.has(key)?'saved':''}" onclick="toggleBookmark('${key}')" aria-label="သိမ်း">${bookmarks.has(key)?'🔖':'☆'}</button></div>`}
+function toggleBookmark(k){bookmarks.has(k)?bookmarks.delete(k):bookmarks.add(k);store.set('bookmarks',[...bookmarks]);
+ if(curChapter&&curTab==='vocab')renderChapter();renderSaved();const r=$('search-input').value;if(r)doSearch(r)}
+function miniQuiz(kind){const m=curChapter[kind];return `<div class="card">
+ ${kind==='reading'?`<p style="font-size:20px;line-height:1.8;font-weight:700">${m.text}</p><button class="btn small" onclick="speakKo('${m.text}')">🔊 ဖတ်ပြ</button>`
+ :`<button class="btn" onclick="speakKo('${m.text}')">🎧 အသံ နားထောင်မယ်</button> <button class="btn ghost small" onclick="this.nextElementSibling.style.display='block'">စာသား ကြည့်မယ်</button><p style="display:none;font-size:18px;font-weight:700">${m.text}</p>`}
+ <div class="q" style="text-align:left;font-size:20px">${m.q}</div>
+ ${m.opts.map((o,i)=>`<button class="opt" onclick="answerMini(this,${i},${m.ans},'${kind}')">${o}</button>`).join('')}
+ <div class="feedback" id="mini-fb"></div></div>`}
+function answerMini(btn,i,ans,kind){const m=curChapter[kind];const fb=$('mini-fb');
+ btn.parentElement.querySelectorAll('.opt').forEach((o,j)=>{o.disabled=true;if(j===ans)o.classList.add('right')});
+ if(i!==ans)btn.classList.add('wrong');
+ fb.className='feedback show '+(i===ans?'ok':'no');
+ fb.innerHTML=(i===ans?'🎉 မှန်ပါတယ်! +5 XP':'💪 မမှန်သေးပါ။')+'<br>'+m.explain+` <button class="btn small ghost" onclick="speakMy('${m.explain}')">🔊 မြန်မာလို နားထောင်</button>`;
+ if(i===ans)addXP(5)}
+function renderChapter(){const c=curChapter,b=$('chapter-body');
+ if(curTab==='vocab')b.innerHTML=`<div class="card">${c.vocab.map(vocabRow).join('')}</div>`;
+ else if(curTab==='grammar'){const g=c.grammar;b.innerHTML=`<div class="card"><div class="pattern">${g.pattern}</div><p class="explain">${g.explain}</p>
+  <div class="row"><button class="btn small" onclick="speakShoon('grammar${c.id}','${g.explain}')">🔊 Shoon ရှင်းပြချက်</button></div>
+  <div class="example"><div class="k">${g.exKo}</div><div style="color:var(--muted);margin:4px 0 10px">${g.exMy}</div><button class="btn small" onclick="speakKo('${g.exKo}')">🔊 ကိုရီးယား အသံ</button></div></div>`}
+ else if(curTab==='dialogue')b.innerHTML=`<div class="card">${c.dialogue.map(l=>`<div class="line"><div class="avatar">${l[0]}</div><div class="bubble"><div class="k">${l[1]}</div><div class="m">${l[2]}</div><button class="btn small ghost" style="margin-top:8px" onclick="speakKo('${l[1]}')">🔊 နားထောင်</button></div></div>`).join('')}
+  <button class="btn" style="width:100%" onclick="playDialogue()">▶️ စကားပြော တစ်ပုဒ်လုံး နားထောင်</button></div>`;
+ else b.innerHTML=miniQuiz(curTab)}
+function playDialogue(){let i=0;const lines=curChapter.dialogue;
+ (function next(){if(i>=lines.length)return;const u=new SpeechSynthesisUtterance(lines[i][1]);u.lang='ko-KR';u.rate=.85;
+  const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('ko'));if(v)u.voice=v;u.onend=()=>{i++;setTimeout(next,350)};speechSynthesis.speak(u)})()}
+function completeChapter(){if(!done.has(curChapter.id)){done.add(curChapter.id);store.set('done',[...done]);addXP(20);toast('🎉 အခန်း ပြီးပါပြီ! +20 XP')}else toast('ဒီအခန်း ပြီးပြီးသားပါ');renderHome()}
+/* ---- flashcards ---- */
+let flashList=[],flashIdx=0,flashChapter=0;
+function renderFlashTabs(){$('flash-chapters').innerHTML=`<button class="tab ${flashChapter===0?'on':''}" onclick="setFlashChapter(0)">အားလုံး</button>`+
+ CHAPTERS.map(c=>`<button class="tab ${flashChapter===c.id?'on':''}" onclick="setFlashChapter(${c.id})">${c.emo} ${c.id}</button>`).join('')}
+function setFlashChapter(id){flashChapter=id;const src=id?CHAPTERS.filter(c=>c.id===id):CHAPTERS;
+ flashList=src.flatMap(c=>c.vocab.map(v=>({ko:v[0],roman:v[1],my:v[2]})));flashIdx=0;renderFlashTabs();renderFlash()}
+function curFlash(){return flashList[flashIdx]}
+function renderFlash(){const f=curFlash();if(!f)return;$('flash').classList.remove('flipped');
+ $('f-ko').textContent=f.ko;$('f-roman').textContent=f.roman;$('f-my').textContent=f.my;$('f-ko2').textContent=f.ko;
+ $('f-count').textContent=(flashIdx+1)+' / '+flashList.length}
+function flashMove(d){flashIdx=(flashIdx+d+flashList.length)%flashList.length;renderFlash()}
+function shuffleFlash(){flashList.sort(()=>Math.random()-.5);flashIdx=0;renderFlash()}
+/* ---- quiz ---- */
+let quiz=[],qIdx=0,qScore=0,curQ=null,qAnswered=false;
+function shuffle(a){return a.sort(()=>Math.random()-.5)}
+function vocabQuestions(n){const all=CHAPTERS.flatMap(c=>c.vocab.map(v=>({ko:v[0],my:v[2]})));
+ return shuffle([...all]).slice(0,n).map(v=>{const wrong=shuffle(all.filter(x=>x.my!==v.my)).slice(0,3).map(x=>x.my);
+  const opts=shuffle([v.my,...wrong]);return{type:'vocab',text:v.ko,sub:'ဒီစကားလုံးရဲ့ အဓိပ္ပာယ် ဘာလဲ?',speak:v.ko,opts,ans:opts.indexOf(v.my),
+  explain:`${v.ko} ဆိုတာ “${v.my}” လို့ အဓိပ္ပာယ်ရပါတယ်။`,hintMy:'ကိုရီးယားစကားလုံးကို နားထောင်ပြီး မြန်မာအဓိပ္ပာယ် မှန်တာကို ရွေးပါ။'}})}
+function passageQuestions(kind,n){return shuffle([...CHAPTERS]).slice(0,n).map(c=>{const m=c[kind];
+ return{type:kind,text:kind==='reading'?m.text:'🎧 အသံကို နားထောင်ပါ',sub:m.q,speak:m.text,opts:m.opts,ans:m.ans,explain:m.explain,
+ hintMy:kind==='reading'?'ကိုရီးယားစာပိုဒ်ကို ဖတ်ပြီး မေးခွန်းရဲ့ အဖြေမှန်ကို ရွေးပါ။':'ကိုရီးယားအသံကို နားထောင်ပြီး အဖြေမှန်ကို ရွေးပါ။'}})}
+function startQuiz(mode){show('quiz');$('quiz-menu').style.display='none';$('quiz-done').style.display='none';$('quiz-play').style.display='block';
+ quiz=mode==='vocab'?vocabQuestions(10):mode==='reading'?passageQuestions('reading',6):mode==='listening'?passageQuestions('listening',6)
+ :shuffle([...vocabQuestions(6),...passageQuestions('reading',2),...passageQuestions('listening',2)]);
+ qIdx=0;qScore=0;speakShoon('quiz','မေးခွန်း စပါပြီ။ ကိုရီးယားအသံကို နားထောင်ပြီး အဖြေမှန်ကို ရွေးပါ။');setTimeout(renderQ,600)}
+function renderQ(){curQ=quiz[qIdx];qAnswered=false;
+ $('q-num').textContent=`မေးခွန်း ${qIdx+1} / ${quiz.length}`;$('q-score').textContent=`အမှတ် ${qScore}`;
+ $('q-bar').style.width=(qIdx/quiz.length*100)+'%';
+ $('q-text').innerHTML=`${curQ.text}<span class="sub">${curQ.sub}</span>`;
+ $('q-opts').innerHTML=curQ.opts.map((o,i)=>`<button class="opt" onclick="answerQ(this,${i})">${o}</button>`).join('');
+ $('q-feedback').className='feedback';$('q-next').style.display='none';
+ setTimeout(()=>speakKo(curQ.speak),350)}
+function answerQ(btn,i){if(qAnswered)return;qAnswered=true;const ok=i===curQ.ans;
+ document.querySelectorAll('#q-opts .opt').forEach((o,j)=>{o.disabled=true;if(j===curQ.ans)o.classList.add('right')});
+ if(!ok)btn.classList.add('wrong');else qScore++;
+ const fb=$('q-feedback');fb.className='feedback show '+(ok?'ok':'no');
+ fb.innerHTML=(ok?'🎉 မှန်ပါတယ်!':'💪 မမှန်သေးပါ။')+'<br>'+curQ.explain+
+  ` <button class="btn small ghost" onclick="speakMy('${curQ.explain}')">🔊 မြန်မာရှင်းပြချက်</button>`;
+ $('q-score').textContent=`အမှတ် ${qScore}`;$('q-next').style.display='block';
+ $('q-next').textContent=qIdx+1<quiz.length?'နောက်မေးခွန်း →':'ရလဒ် ကြည့်မယ် 🏁'}
+function nextQ(){qIdx++;if(qIdx<quiz.length)renderQ();else finishQuiz()}
+function finishQuiz(){$('quiz-play').style.display='none';const d=$('quiz-done');d.style.display='block';
+ const gained=qScore*5;addXP(gained);
+ d.innerHTML=`<div style="text-align:center;padding:10px"><div style="font-size:56px">${qScore>=quiz.length*.8?'🏆':qScore>=quiz.length*.5?'🎉':'💪'}</div>
+ <h3 style="font-size:24px;margin:8px 0">${qScore} / ${quiz.length} မှန်ပါတယ်</h3>
+ <p style="color:var(--muted)">+${gained} XP ရပါတယ် · 🔥 streak ${store.get('streak',0)} ရက်</p>
+ <div class="row"><button class="btn" onclick="startQuiz('mixed')">🔁 ထပ်ဖြေမယ်</button>
+ <button class="btn ghost" onclick="$('quiz-done').style.display='none';$('quiz-menu').style.display='block'">Quiz မီနူး</button></div></div>`}
+/* ---- search & saved ---- */
+function allVocab(){return CHAPTERS.flatMap(c=>c.vocab.map(v=>({ko:v[0],roman:v[1],my:v[2],ch:c})))}
+function doSearch(q){q=q.trim().toLowerCase();const box=$('search-results');
+ if(!q){box.innerHTML='<p style="color:var(--muted);margin:0">စာရိုက်လိုက်ရင် ရလဒ် ဒီမှာ ပေါ်ပါမယ်။</p>';return}
+ const hits=allVocab().filter(v=>v.ko.includes(q)||v.my.includes(q)||v.roman.includes(q));
+ box.innerHTML=hits.length?hits.map(v=>vocabRow([v.ko,v.roman,v.my+' · အခန်း '+v.ch.id])).join(''):'<p style="margin:0">မတွေ့ပါ။ တခြားစာလုံး စမ်းရှာကြည့်ပါ။</p>'}
+function renderSaved(){const hits=allVocab().filter(v=>bookmarks.has(v.ko));
+ $('saved-list').innerHTML=hits.length?hits.map(v=>vocabRow([v.ko,v.roman,v.my+' · အခန်း '+v.ch.id])).join('')
+ :'<p style="color:var(--muted);margin:0">သိမ်းထားတာ မရှိသေးပါ။ စကားလုံးဘေးက ☆ ကို နှိပ်ပြီး သိမ်းပါ။</p>'}
+/* ---- init ---- */
+renderHome();setFlashChapter(0);refreshStats();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
