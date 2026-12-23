@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Korea လစာ Calculator</title>
+<meta name="description" content="ကိုရီးယားမှာ အလုပ်လုပ်တဲ့ မြန်မာတွေအတွက် လစာ၊ အချိန်ပို၊ ညဆိုင်း တွက်ချက်ပေးတဲ့ app">
+<meta name="theme-color" content="#0a1628">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Noto Sans Myanmar","Pyidaungsu",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:radial-gradient(120% 60% at 50% -10%,#14365e 0%,#0a1628 55%,#060f1e 100%);
+    color:#eaf4ff;min-height:100vh;line-height:1.7;
+    padding:env(safe-area-inset-top) 16px calc(28px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:560px;margin:0 auto}
+  header{text-align:center;padding:30px 8px 6px}
+  .badge{display:inline-block;background:rgba(45,212,191,.14);color:#5eead4;border:1px solid rgba(45,212,191,.4);
+    border-radius:999px;padding:2px 14px;font-size:14px;font-weight:600;letter-spacing:.02em}
+  h1{margin:12px 0 2px;font-size:34px;line-height:1.35;font-weight:800}
+  h1 .won{color:#2dd4bf}
+  .sub{color:#9db8d6;font-size:16px;margin:0}
+  .card{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.03));
+    border:1px solid rgba(147,197,253,.18);border-radius:22px;padding:20px;margin-top:18px;
+    box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .card h2{margin:0 0 14px;font-size:19px;color:#7dd3fc}
+  .field{margin-bottom:16px}
+  .field:last-child{margin-bottom:2px}
+  label{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;font-weight:600;margin-bottom:6px}
+  label .ko{color:#7d97b5;font-size:13px;font-weight:400}
+  .inputrow{display:flex;align-items:center;gap:10px;background:#0d2138;border:1.5px solid rgba(147,197,253,.25);
+    border-radius:14px;padding:4px 14px;transition:border-color .15s}
+  .inputrow:focus-within{border-color:#2dd4bf}
+  .inputrow input{flex:1;min-width:0;background:none;border:none;outline:none;color:#fff;
+    font-size:22px;font-weight:700;padding:10px 0;font-family:inherit}
+  .unit{color:#7d97b5;font-size:15px;white-space:nowrap}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:420px){.grid2{grid-template-columns:1fr}}
+  .toggle{display:flex;justify-content:space-between;align-items:center;gap:12px;
+    background:#0d2138;border:1.5px solid rgba(147,197,253,.18);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+  .toggle:last-child{margin-bottom:2px}
+  .toggle .t{font-size:16px;font-weight:600}
+  .toggle .d{font-size:13px;color:#7d97b5;line-height:1.5}
+  .switch{position:relative;width:56px;height:32px;flex:none}
+  .switch input{opacity:0;width:0;height:0}
+  .slider{position:absolute;inset:0;background:#33475f;border-radius:999px;transition:.2s;cursor:pointer}
+  .slider:before{content:"";position:absolute;width:24px;height:24px;left:4px;top:4px;background:#cbd5e1;border-radius:50%;transition:.2s}
+  .switch input:checked + .slider{background:#0d9488}
+  .switch input:checked + .slider:before{transform:translateX(24px);background:#fff}
+  .total-card{background:linear-gradient(150deg,#0f766e,#115e59 55%,#0b3b4d);border:1px solid rgba(94,234,212,.45);
+    text-align:center;padding:26px 20px}
+  .total-label{font-size:17px;color:#99f6e4;font-weight:600}
+  .total{font-size:44px;font-weight:800;line-height:1.3;color:#fff;word-break:break-all}
+  .total .cur{font-size:24px;color:#5eead4}
+  .daily{color:#ccfbf1;font-size:17px}
+  .daily b{color:#fff;font-size:20px}
+  .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+    padding:11px 2px;border-bottom:1px dashed rgba(147,197,253,.18);font-size:17px}
+  .row:last-child{border-bottom:none}
+  .row .name{color:#c7dcf2}
+  .row .name small{display:block;color:#7d97b5;font-size:13px;line-height:1.5}
+  .row .amt{font-weight:700;white-space:nowrap;color:#fff}
+  .row .amt.zero{color:#5b7290}
+  .note{background:rgba(251,191,36,.09);border:1px solid rgba(251,191,36,.35);color:#fde68a;
+    border-radius:16px;padding:14px 16px;font-size:15px;margin-top:18px;line-height:1.8}
+  .reset{width:100%;margin-top:18px;background:none;border:1.5px solid rgba(147,197,253,.35);color:#bae6fd;
+    border-radius:14px;padding:13px;font-size:16px;font-weight:600;font-family:inherit;cursor:pointer}
+  .reset:active{background:rgba(56,189,248,.12)}
+  footer{text-align:center;color:#5b7290;font-size:13px;margin-top:22px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">🇰🇷 မြန်မာ အလုပ်သမားများအတွက်</span>
+    <h1>Korea <span class="won">လစာ</span> Calculator</h1>
+    <p class="sub">အချိန်ပို · ညဆိုင်း အပါအဝင် တစ်လစာ ခန့်မှန်း တွက်ကြည့်ပါ</p>
+  </header>
+
+  <section class="card">
+    <h2>💼 အလုပ်အချက်အလက်</h2>
+    <div class="field">
+      <label for="wage">တစ်နာရီ လုပ်ခ <span class="ko">시급</span></label>
+      <div class="inputrow"><input id="wage" type="number" inputmode="numeric" min="0" step="10" value="10320"><span class="unit">₩ / နာရီ</span></div>
+    </div>
+    <div class="grid2">
+      <div class="field">
+        <label for="regular">ပုံမှန် အချိန် <span class="ko">기본</span></label>
+        <div class="inputrow"><input id="regular" type="number" inputmode="decimal" min="0" step="0.5" value="8"><span class="unit">နာရီ/ရက်</span></div>
+      </div>
+      <div class="field">
+        <label for="overtime">အချိန်ပို <span class="ko">연장</span></label>
+        <div class="inputrow"><input id="overtime" type="number" inputmode="decimal" min="0" step="0.5" value="2"><span class="unit">နာရီ/ရက်</span></div>
+      </div>
+      <div class="field">
+        <label for="night">ညဆိုင်း အချိန် <span class="ko">야간</span></label>
+        <div class="inputrow"><input id="night" type="number" inputmode="decimal" min="0" step="0.5" value="0"><span class="unit">နာရီ/ရက်</span></div>
+      </div>
+      <div class="field">
+        <label for="days">အလုပ်ရက် <span class="ko">근무일</span></label>
+        <div class="inputrow"><input id="days" type="number" inputmode="numeric" min="0" max="31" step="1" value="22"><span class="unit">ရက်/လ</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>✨ အပိုကြေး (Premium)</h2>
+    <div class="toggle">
+      <div><div class="t">အချိန်ပို ၁.၅ ဆ</div><div class="d">အချိန်ပိုနာရီကို လုပ်ခ × 1.5 နဲ့ တွက်ရန်</div></div>
+      <label class="switch"><input id="otPremium" type="checkbox" checked><span class="slider"></span></label>
+    </div>
+    <div class="toggle">
+      <div><div class="t">ညဆိုင်း +၀.၅ ဆ</div><div class="d">ညဆိုင်းနာရီအတွက် လုပ်ခ၏ ၅၀% အပိုကြေး ထပ်ပေါင်းရန်</div></div>
+      <label class="switch"><input id="nightPremium" type="checkbox" checked><span class="slider"></span></label>
+    </div>
+  </section>
+
+  <section class="card total-card">
+    <div class="total-label">တစ်လ ခန့်မှန်း လစာ စုစုပေါင်း</div>
+    <div class="total"><span id="monthly">0</span> <span class="cur">₩</span></div>
+    <div class="daily">တစ်ရက် ပျမ်းမျှ <b id="daily">0 ₩</b></div>
+  </section>
+
+  <section class="card">
+    <h2>🧾 အသေးစိတ်</h2>
+    <div class="row"><span class="name">ပုံမှန် လုပ်ခ<small id="regularDetail"></small></span><span class="amt" id="regularPay">0 ₩</span></div>
+    <div class="row"><span class="name">အချိန်ပို လုပ်ခ<small id="overtimeDetail"></small></span><span class="amt" id="overtimePay">0 ₩</span></div>
+    <div class="row"><span class="name">ညဆိုင်း အပိုကြေး<small id="nightDetail"></small></span><span class="amt" id="nightPay">0 ₩</span></div>
+  </section>
+
+  <div class="note">⚠️ ဒီတွက်ချက်မှုက <b>ခန့်မှန်းချက်သာ</b> ဖြစ်ပါတယ်။ အမှန်တကယ် လစာက အလုပ်စာချုပ်၊ အခွန်၊ အာမခံကြေးနဲ့ ကုမ္ပဏီစည်းမျဉ်းပေါ် မူတည်ပြီး ကွာခြားနိုင်ပါတယ်။</div>
+
+  <button class="reset" id="resetBtn" type="button">↺ မူလတန်ဖိုးတွေ ပြန်ထားရန်</button>
+  <footer>Browser menu ကနေ “Home screen သို့ ထည့်ရန်” နဲ့ app လို install လုပ်နိုင်ပါတယ်</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var DEFAULTS = {wage:10320, regular:8, overtime:2, night:0, days:22, otPremium:true, nightPremium:true};
+  var ids = ["wage","regular","overtime","night","days","otPremium","nightPremium"];
+  var el = {};
+  ids.forEach(function(id){ el[id] = document.getElementById(id); });
+
+  function num(input){
+    var v = parseFloat(input.value);
+    return (isFinite(v) && v > 0) ? v : 0;
+  }
+  function fmt(n){ return Math.round(n).toLocaleString("en-US"); }
+  function fmtHours(h){ return (Math.round(h*10)/10).toString(); }
+
+  function calc(){
+    var wage = num(el.wage), regular = num(el.regular), overtime = num(el.overtime),
+        night = num(el.night), days = num(el.days);
+    var otRate = el.otPremium.checked ? 1.5 : 1;
+    var regularPay  = wage * regular * days;
+    var overtimePay = wage * otRate * overtime * days;
+    var nightPay    = el.nightPremium.checked ? wage * 0.5 * night * days : 0;
+    var monthly = regularPay + overtimePay + nightPay;
+    var daily = days > 0 ? monthly / days : 0;
+
+    document.getElementById("monthly").textContent = fmt(monthly);
+    document.getElementById("daily").textContent = fmt(daily) + " ₩";
+
+    var rp = document.getElementById("regularPay"),
+        op = document.getElementById("overtimePay"),
+        np = document.getElementById("nightPay");
+    rp.textContent = fmt(regularPay) + " ₩";  rp.classList.toggle("zero", regularPay===0);
+    op.textContent = fmt(overtimePay) + " ₩"; op.classList.toggle("zero", overtimePay===0);
+    np.textContent = fmt(nightPay) + " ₩";    np.classList.toggle("zero", nightPay===0);
+
+    document.getElementById("regularDetail").textContent =
+      fmt(wage) + " ₩ × " + fmtHours(regular) + " နာရီ × " + fmtHours(days) + " ရက်";
+    document.getElementById("overtimeDetail").textContent =
+      fmt(wage) + " ₩ × " + otRate + " × " + fmtHours(overtime) + " နာရီ × " + fmtHours(days) + " ရက်";
+    document.getElementById("nightDetail").textContent = el.nightPremium.checked
+      ? fmt(wage) + " ₩ × 0.5 × " + fmtHours(night) + " နာရီ × " + fmtHours(days) + " ရက်"
+      : "အပိုကြေး ပိတ်ထားပါတယ်";
+  }
+
+  ids.forEach(function(id){
+    el[id].addEventListener("input", calc);
+    el[id].addEventListener("change", calc);
+  });
+  document.getElementById("resetBtn").addEventListener("click", function(){
+    el.wage.value = DEFAULTS.wage; el.regular.value = DEFAULTS.regular;
+    el.overtime.value = DEFAULTS.overtime; el.night.value = DEFAULTS.night;
+    el.days.value = DEFAULTS.days;
+    el.otPremium.checked = DEFAULTS.otPremium; el.nightPremium.checked = DEFAULTS.nightPremium;
+    calc();
+  });
+  calc();
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  }
+})();
+</script>
+</body>
+</html>
