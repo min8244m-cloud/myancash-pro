@@ -1,33 +1,95 @@
 <!DOCTYPE html><html lang="my"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>JUE Video</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#7c3aed">
-<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Noto Sans Myanmar',sans-serif;background:#0f0a1e;color:#fff}header{padding:18px;background:linear-gradient(135deg,#7c3aed,#db2777);position:sticky;top:0;z-index:5}h1{margin:0;font-size:24px}.sub{opacity:.9;font-size:13px;margin-top:4px}main{padding:14px;max-width:900px;margin:auto}input,textarea,button{width:100%;padding:13px;border-radius:12px;border:1px solid #ffffff33;background:#1e1735;color:#fff;font-size:16px;margin:6px 0}button{background:#7c3aed;border:0;font-weight:700;cursor:pointer}.ghost{background:#2a2145}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:12px}.card{background:#1e1735;border-radius:16px;overflow:hidden;cursor:pointer}.thumb{height:110px;background:linear-gradient(135deg,#7c3aed,#db2777);display:flex;align-items:center;justify-content:center;font-size:44px}.thumb img{width:100%;height:100%;object-fit:cover}.card div:last-child{padding:10px}.card b{display:block;line-height:1.4}.card span{opacity:.75;font-size:13px}.modal{position:fixed;inset:0;background:#000e;display:none;z-index:20;padding:14px}.modal.on{display:block}.modal video,.modal iframe{width:100%;max-height:75vh;aspect-ratio:16/9;background:#000;border:0;border-radius:14px}.note{background:#241a45;padding:12px;border-radius:14px;line-height:1.6;font-size:14px}details{margin-top:14px}summary{cursor:pointer;padding:10px}</style></head>
-<body><header><h1>▶ JUE Video</h1><div class="sub">Video ကြည့်ရန်</div></header><main>
-<input id="q" placeholder="🔍 Video ရှာရန်">
-<div id="status" class="note">Loading…</div><div id="grid" class="grid"></div>
-<details><summary>⚙️ Firebase ချိတ်ရန် (တစ်ခါပဲ)</summary>
-<div class="note">Admin ပေးတဲ့ Firebase config ကို ဒီမှာ paste လုပ်ပါ။ Config က ဒီဖုန်းထဲမှာပဲ သိမ်းပါတယ်။</div>
+<title>JUE Video</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:system-ui,'Noto Sans Myanmar',sans-serif;background:#000;color:#fff;padding-bottom:78px}
+a{color:#fff}button{font-family:inherit;cursor:pointer}
+.top{position:fixed;inset:0 0 auto 0;z-index:30;padding:14px 16px 10px;background:linear-gradient(#000d,#0000);display:flex;align-items:center;gap:18px}
+.logo{font-size:30px;font-weight:900;letter-spacing:-1px}.logo b{color:#e50914}.tabs{display:flex;gap:16px;font-size:15px}.tabs span{opacity:.85;padding-bottom:5px}.tabs .on{opacity:1;border-bottom:3px solid #e50914;font-weight:700}.bell{margin-left:auto;font-size:20px;position:relative}.bell:after{content:'';position:absolute;right:0;top:0;width:8px;height:8px;background:#e50914;border-radius:50%}
+.hero{min-height:62vh;position:relative;display:flex;align-items:flex-end;padding:96px 18px 34px;background:radial-gradient(circle at 78% 20%,#7f1d1d 0,#111 38%,#000 72%);overflow:hidden}
+.hero:before{content:'▶';position:absolute;right:-30px;top:70px;font-size:330px;color:#ffffff10;font-weight:900}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#000e,#0003 60%,#0000),linear-gradient(#0000 45%,#000)}
+.hero-in{position:relative;z-index:2;max-width:620px}.kicker{letter-spacing:3px;font-size:12px;font-weight:800}.kicker b{color:#e50914;font-size:18px}
+.hero h1{font-size:clamp(38px,10vw,72px);line-height:1.05;margin:10px 0;text-transform:uppercase}.meta{color:#d4d4d4;font-size:14px}.match{color:#46d369;font-weight:800}.badge{border:1px solid #888;padding:1px 6px;border-radius:3px;font-size:12px}
+.desc{color:#e5e5e5;line-height:1.65;max-width:520px}.actions{display:flex;gap:10px;margin-top:16px}.play{background:#fff;color:#000;border:0;border-radius:5px;padding:11px 24px;font-size:17px;font-weight:800}.listbtn{background:#6d6d6eb3;color:#fff;border:0;border-radius:5px;padding:11px 20px;font-size:16px;font-weight:700}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:18px}.dots i{width:7px;height:7px;border-radius:50%;background:#555}.dots i:first-child{background:#e50914}
+section{padding:8px 0 6px}h2{font-size:19px;margin:14px 16px 10px}.row{display:flex;gap:8px;overflow-x:auto;padding:0 16px 8px;scrollbar-width:none}.row::-webkit-scrollbar{display:none}
+.card{flex:0 0 132px;cursor:pointer}.poster{height:188px;border-radius:6px;overflow:hidden;position:relative;background:linear-gradient(150deg,#450a0a,#111 60%);display:flex;align-items:flex-end;padding:10px}.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.poster span{position:relative;font-weight:900;line-height:1.35;text-shadow:0 2px 8px #000}.poster em{position:absolute;top:8px;left:9px;font-style:normal;color:#e50914;font-weight:900;font-size:22px;text-shadow:0 1px 4px #000}
+.card small{display:block;color:#a3a3a3;margin-top:6px;line-height:1.4}.card .pct{color:#46d369;font-weight:700}
+.discover{padding:86px 16px 10px;display:none}.discover.on{display:block}.discover h1{font-size:36px;margin:8px 0 16px}
+.search{width:100%;padding:15px 16px;border-radius:10px;border:1px solid #333;background:#171717;color:#fff;font-size:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.chip{background:#1f1f1f;color:#fff;border:1px solid #333;border-radius:999px;padding:9px 15px}.chip.on{background:#e50914;border-color:#e50914;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.grid .card{flex:none}.grid .poster{height:210px}
+.status{margin:12px 16px;color:#a3a3a3;font-size:14px;line-height:1.6}
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#000f;border-top:1px solid #222;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.bottom button{background:none;border:0;color:#a3a3a3;font-size:12px;line-height:1.5}.bottom button b{display:block;font-size:21px}.bottom button.on{color:#fff}.bottom button.on b{color:#e50914}
+.player{position:fixed;inset:0;background:#000;z-index:50;display:none;overflow-y:auto;padding-bottom:30px}.player.on{display:block}
+.phead{display:flex;align-items:center;gap:14px;padding:16px}.phead button{background:none;border:0;color:#fff;font-size:26px}.phead h3{margin:0;font-size:19px;text-transform:uppercase}.phead small{color:#a3a3a3}
+.screen video,.screen iframe{width:100%;aspect-ratio:16/9;background:#111;border:0;display:block}
+.pbody{padding:16px}.pbody h2{margin:0 0 8px}.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.opt{background:#171717;border:1px solid #2a2a2a;border-radius:10px;padding:12px;font-size:13px;color:#d4d4d4}.opt b{display:block;color:#fff;font-size:15px;margin-top:3px}
+.next{display:flex;gap:12px;align-items:center;background:#171717;border-radius:10px;padding:10px;cursor:pointer}.next .mini{width:96px;height:58px;border-radius:6px;background:linear-gradient(140deg,#7f1d1d,#111);display:flex;align-items:center;justify-content:center;font-size:24px;overflow:hidden}.next img{width:100%;height:100%;object-fit:cover}
+.settings{padding:86px 16px;display:none;max-width:760px;margin:auto}.settings.on{display:block}textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #333;background:#171717;color:#fff;font-size:15px}.red{background:#e50914;color:#fff;border:0;border-radius:6px;padding:13px 20px;font-weight:800;width:100%;margin:8px 0}.ghost{background:#262626;color:#fff;border:0;border-radius:6px;padding:13px 20px;width:100%}
+@media(min-width:800px){.card{flex-basis:170px}.poster{height:240px}.hero{min-height:72vh;padding-left:48px}h2,.row{margin-left:32px}.row{padding-left:0}}
+</style></head><body>
+<header class="top"><div class="logo"><b>J</b>UE</div><nav class="tabs"><span class="on" id="tabHome">Home</span><span onclick="show('discover')">Movies</span><span onclick="show('discover')">Shows</span></nav><div class="bell">🔔</div></header>
+<div id="view-home">
+ <div class="hero" id="hero"></div><div class="dots"><i></i><i></i><i></i><i></i><i></i></div>
+ <div class="status" id="status">Loading…</div><div id="rows"></div>
+</div>
+<div id="view-discover" class="discover"><h1>Discover</h1>
+<input class="search" id="q" placeholder="🔍  Search videos, categories...">
+<div class="chips" id="chips"></div><div class="grid" id="grid"></div></div>
+<div id="view-list" class="discover"><h1>My List</h1><div class="grid" id="mylist"></div></div>
+<div id="view-settings" class="settings"><h1>Profile</h1><p style="color:#a3a3a3;line-height:1.7">Firebase ချိတ်ရန် Admin ပေးတဲ့ config ကို paste လုပ်ပါ။ Config က ဒီဖုန်းထဲမှာပဲ သိမ်းပါတယ်။</p>
 <textarea id="cfg" rows="7" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}'></textarea>
-<button onclick="saveCfg()">Firebase ချိတ်ပါ</button><button class="ghost" onclick="localStorage.removeItem('fbCfg');location.reload()">Config ဖျက်ပါ</button></details>
-</main>
-<div class="modal" id="modal"><div id="player"></div><h3 id="ptitle"></h3><button onclick="closeP()">✕ ပိတ်ပါ</button></div>
+<button class="red" onclick="saveCfg()">Firebase ချိတ်ပါ</button><button class="ghost" onclick="localStorage.removeItem('fbCfg');location.reload()">Config ဖျက်ပါ</button></div>
+<nav class="bottom">
+<button class="on" data-v="home" onclick="show('home')"><b>⌂</b>Home</button>
+<button data-v="discover" onclick="show('discover')"><b>⌕</b>Search</button>
+<button data-v="list" onclick="show('list')"><b>🔖</b>My List</button>
+<button data-v="settings" onclick="show('settings')"><b>◉</b>Profile</button></nav>
+<div class="player" id="playerView"><div class="phead"><button onclick="closeP()">‹</button><div><h3 id="ptitle"></h3><small id="pcat"></small></div></div>
+<div class="screen" id="screen"></div><div class="pbody"><h2 id="ptitle2"></h2><div class="meta" id="pmeta"></div><p class="desc" id="pdesc"></p>
+<div class="opts"><div class="opt">⚙ Quality<b>1080p</b></div><div class="opt">💬 Subtitles<b>မြန်မာ</b></div><div class="opt">🔊 Audio<b>Original</b></div></div>
+<h2 style="margin-left:0">Up Next</h2><div id="upnext"></div></div></div>
 <script type="module">
-const $=id=>document.getElementById(id);let videos=[];
-const demo=[{title:'ကျေးညီနောင် ဇာတ်တော် (နမူနာ)',category:'တရား',url:'https://www.youtube.com/watch?v=_r4vwqmdpuQ'},{title:'အဝတ်လျှော်ဆိုင် Korean (နမူနာ)',category:'Korean',url:'https://www.youtube.com/watch?v=fM7iH0SG4l0'}];
+const $=id=>document.getElementById(id);let videos=[],cat='All',mylist=JSON.parse(localStorage.getItem('myList')||'[]');
+const demo=[
+{title:'ကျေးညီနောင် ဇာတ်တော်',category:'တရား',desc:'ပတ်ဝန်းကျင်က လူကို ပုံသွင်းတတ်ကြောင်း သင်ခန်းစာပေးတဲ့ ၅၅၀ ဇာတ်တော်။',url:'https://www.youtube.com/watch?v=_r4vwqmdpuQ'},
+{title:'အဝတ်လျှော်ဆိုင် Korean',category:'Korean',desc:'အဝတ်လျှော်ဆိုင်မှာ သုံးရမယ့် ကိုရီးယားစကား ၅ ကြောင်း။',url:'https://www.youtube.com/watch?v=fM7iH0SG4l0'},
+{title:'Fitness Guru အစ်ကို',category:'ဟာသ',desc:'ပြောတာတခြား လုပ်တာတခြား — ရပ်ကွက်ထဲက Fitness Guru။',url:''},
+{title:'Minimalist ဆရာမ',category:'ဟာသ',desc:'ပစ္စည်းနည်းလေ စိတ်ရှင်းလေ ဆိုပေမဲ့ ပါဆယ်က နေ့တိုင်းရောက်တယ်။',url:''}];
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function parseCfg(t){t=t.trim();try{return JSON.parse(t)}catch(e){const o={};for(const k of['apiKey','authDomain','databaseURL','projectId','storageBucket','messagingSenderId','appId']){const m=t.match(new RegExp(k+'\\s*[:=]\\s*["\\\']([^"\\\']+)'));if(m)o[k]=m[1]}if(o.apiKey&&o.projectId)return o;throw e}}
-window.saveCfg=()=>{try{const c=parseCfg($('cfg').value);localStorage.setItem('fbCfg',JSON.stringify(c));location.reload()}catch(e){alert('Config မှားနေပါတယ်။ Firebase console က firebaseConfig အပြည့်အစုံ paste လုပ်ပါ။')}};
-// config from shared link #cfg=base64
+window.saveCfg=()=>{try{localStorage.setItem('fbCfg',JSON.stringify(parseCfg($('cfg').value)));location.reload()}catch(e){alert('Config မှားနေပါတယ်။ Firebase console က firebaseConfig အပြည့်အစုံ paste လုပ်ပါ။')}};
 if(location.hash.startsWith('#cfg=')){try{localStorage.setItem('fbCfg',atob(decodeURIComponent(location.hash.slice(5))));history.replaceState(null,'',location.pathname)}catch(e){}}
 function yt(u){const m=(u||'').match(/(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([\w-]{6,})/);return m?m[1]:null}
-function render(){const q=$('q').value.toLowerCase();$('grid').innerHTML=videos.filter(v=>(v.title+v.category).toLowerCase().includes(q)).map((v,i)=>`<div class="card" onclick="play(${videos.indexOf(v)})"><div class="thumb">${v.thumb?`<img src="${v.thumb}">`:'▶'}</div><div><b>${v.title}</b><span>${v.category||''}</span></div></div>`).join('')||'<p>Video မရှိသေးပါ</p>'}
-$('q').oninput=render;
-window.play=i=>{const v=videos[i],y=yt(v.url);$('ptitle').textContent=v.title;$('player').innerHTML=y?`<iframe src="https://www.youtube.com/embed/${y}?autoplay=1" allowfullscreen allow="autoplay"></iframe>`:`<video src="${v.url}" controls autoplay playsinline></video>`;$('modal').classList.add('on')};
-window.closeP=()=>{$('player').innerHTML='';$('modal').classList.remove('on')};
-async function load(){const raw=localStorage.getItem('fbCfg');if(!raw){videos=demo;$('status').textContent='နမူနာ video များပြထားပါတယ်။ အစစ် video များကြည့်ရန် အောက်မှာ Firebase config paste လုပ်ပါ။';render();return}
+window.show=v=>{for(const x of['home','discover','list','settings']){$('view-'+x).style.display=x===v?'block':'none'}document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('tabHome').classList.toggle('on',v==='home');window.scrollTo(0,0);if(v==='list')renderList()};
+const card=(v,i)=>`<div class="card" onclick="play(${i})"><div class="poster"><em>J</em>${v.thumb?`<img src="${esc(v.thumb)}" alt="">`:`<span>${esc(v.title)}</span>`}</div><small><span class="pct">${98-(i%9)}% Match</span> · ${esc(v.category||'Video')}</small></div>`;
+function render(){const h=videos[0];
+$('hero').innerHTML=h?`${h.thumb?`<img src="${esc(h.thumb)}" alt="">`:''}<div class="hero-in"><div class="kicker"><b>J</b>UE ORIGINAL</div><h1>${esc(h.title)}</h1><div class="meta"><span class="match">98% Match</span> &nbsp;<span class="badge">HD</span> &nbsp;${esc(h.category||'')}</div><p class="desc">${esc(h.desc||'')}</p><div class="actions"><button class="play" onclick="play(0)">▶ Play</button><button class="listbtn" onclick="toggleList(0)">+ My List</button></div></div>`:'';
+const cats=[...new Set(videos.map(v=>v.category).filter(Boolean))];
+$('rows').innerHTML=`<section><h2>Trending Now</h2><div class="row">${videos.map(card).join('')}</div></section>`+
+cats.map(c=>`<section><h2>${esc(c)}</h2><div class="row">${videos.map((v,i)=>v.category===c?card(v,i):'').join('')}</div></section>`).join('')+
+`<section><h2>New on JUE Video</h2><div class="row">${[...videos].reverse().map(v=>card(v,videos.indexOf(v))).join('')}</div></section>`;
+window._cats=['All',...cats];$('chips').innerHTML=window._cats.map((c,ci)=>`<button class="chip ${c===cat?'on':''}" onclick="setCat(window._cats[${ci}])">${esc(c)}</button>`).join('');renderGrid()}
+window.setCat=c=>{cat=c;render()};
+function renderGrid(){const q=$('q').value.toLowerCase();$('grid').innerHTML=videos.map((v,i)=>({v,i})).filter(({v})=>(cat==='All'||v.category===cat)&&(v.title+(v.category||'')).toLowerCase().includes(q)).map(({v,i})=>card(v,i)).join('')||'<p style="color:#a3a3a3">Video မရှိသေးပါ</p>'}
+$('q').oninput=renderGrid;
+window.toggleList=i=>{const t=videos[i].title;mylist=mylist.includes(t)?mylist.filter(x=>x!==t):[...mylist,t];localStorage.setItem('myList',JSON.stringify(mylist));alert(mylist.includes(t)?'My List ထဲ ထည့်ပြီးပါပြီ':'My List က ဖျက်ပြီးပါပြီ')};
+function renderList(){$('mylist').innerHTML=videos.map((v,i)=>mylist.includes(v.title)?card(v,i):'').join('')||'<p style="color:#a3a3a3">My List ထဲမှာ ဘာမှမရှိသေးပါ။ Video တစ်ခုကို + My List နှိပ်ပြီး ထည့်ပါ။</p>'}
+window.play=i=>{const v=videos[i];if(!v)return;const y=yt(v.url);
+$('ptitle').textContent=v.title;$('ptitle2').textContent=v.title;$('pcat').textContent=v.category||'';$('pmeta').innerHTML=`<span class="match">98% Match</span> · <span class="badge">HD</span> · ${esc(v.category||'')}`;$('pdesc').textContent=v.desc||'';
+$('screen').innerHTML=y?`<iframe src="https://www.youtube.com/embed/${y}?autoplay=1" allowfullscreen allow="autoplay"></iframe>`:v.url?`<video src="${esc(v.url)}" controls autoplay playsinline></video>`:`<div style="aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:#a3a3a3">Video မတင်ရသေးပါ</div>`;
+const n=videos[(i+1)%videos.length];$('upnext').innerHTML=n&&videos.length>1?`<div class="next" onclick="play(${(i+1)%videos.length})"><div class="mini">${n.thumb?`<img src="${esc(n.thumb)}">`:'▶'}</div><div><small style="color:#a3a3a3">Up Next</small><br><b>${esc(n.title)}</b></div><span style="margin-left:auto">›</span></div>`:'';
+$('playerView').classList.add('on')};
+window.closeP=()=>{$('screen').innerHTML='';$('playerView').classList.remove('on')};
+async function load(){const raw=localStorage.getItem('fbCfg');if(!raw){videos=demo;$('status').textContent='နမူနာ video များပြထားပါတယ်။ အစစ်ကြည့်ရန် Profile မှာ Firebase config paste လုပ်ပါ။';render();return}
 try{const cfg=JSON.parse(raw);$('cfg').value=JSON.stringify(cfg,null,2);
 const{initializeApp}=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js');
 const{getFirestore,collection,query,orderBy,onSnapshot}=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js');
 const app=initializeApp(cfg),db=getFirestore(app);
-onSnapshot(query(collection(db,'videos'),orderBy('createdAt','desc')),s=>{videos=s.docs.map(d=>({id:d.id,...d.data()}));$('status').textContent=videos.length?`Video ${videos.length} ပုဒ်`:'Firebase ချိတ်ပြီးပါပြီ။ Admin က video တင်ရင် ဒီမှာပေါ်ပါမယ်။';render()},e=>{$('status').textContent='Firestore ဖတ်မရပါ: '+e.message+' (Rules မှာ videos public read ဖွင့်ထားလား စစ်ပါ)'});
+onSnapshot(query(collection(db,'videos'),orderBy('createdAt','desc')),s=>{videos=s.docs.map(d=>({id:d.id,...d.data()}));$('status').textContent=videos.length?`Video ${videos.length} ပုဒ်`:'Firebase ချိတ်ပြီးပါပြီ။ Admin က video တင်ရင် ဒီမှာပေါ်ပါမယ်။';render()},e=>{$('status').textContent='Firestore ဖတ်မရပါ: '+e.message});
 }catch(e){$('status').textContent='Firebase ချိတ်မရပါ: '+e.message;videos=demo;render()}}
 load();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
