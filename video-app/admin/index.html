@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="my"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>JUE Video Admin</title><link rel="manifest" href="../manifest-admin.webmanifest"><meta name="theme-color" content="#db2777">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Noto Sans Myanmar',sans-serif;background:#160b24;color:#fff}header{padding:18px;background:linear-gradient(135deg,#db2777,#7c3aed)}h1{margin:0;font-size:23px}main{padding:14px;max-width:760px;margin:auto}input,textarea,button,select{width:100%;padding:13px;border-radius:12px;border:1px solid #ffffff33;background:#241640;color:#fff;font-size:16px;margin:6px 0}button{background:#db2777;border:0;font-weight:700;cursor:pointer}.ghost{background:#33225c}.note{background:#241640;padding:13px;border-radius:14px;line-height:1.7;font-size:14px;margin:10px 0}h2{margin-top:26px}.item{background:#241640;border-radius:14px;padding:12px;margin:8px 0}.item button{width:auto;padding:8px 14px;background:#991b1b}progress{width:100%;height:18px}code{background:#0006;padding:2px 6px;border-radius:6px;word-break:break-all}</style></head>
+<body><header><h1>⬆ JUE Video Admin</h1><div>Video တင်ရန်</div></header><main>
+<h2>၁။ Firebase ချိတ်ပါ</h2>
+<div class="note">Firebase Console → Project settings → Your apps → Web app → <b>firebaseConfig</b> ကို copy ပြီး paste လုပ်ပါ။ Config က ဒီဖုန်းထဲမှာပဲ သိမ်းပါတယ်၊ ဘယ်သူ့ဆီမှ မပို့ပါ။</div>
+<textarea id="cfg" rows="7" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}'></textarea>
+<button onclick="saveCfg()">Firebase ချိတ်ပါ</button>
+<div id="status" class="note">Config မရှိသေးပါ</div>
+<button class="ghost" onclick="shareLink()">🔗 User app အတွက် config link ထုတ်ပါ</button>
+<input id="share" readonly placeholder="User ကိုပေးရမယ့် link ဒီမှာပေါ်ပါမယ်">
+
+<h2>၂။ Admin ဝင်ပါ</h2>
+<div class="note">Firebase Console → Authentication → Email/Password ဖွင့်ပြီး admin user တစ်ယောက် ဆောက်ထားပါ။</div>
+<input id="email" type="email" placeholder="Admin email"><input id="pass" type="password" placeholder="Password">
+<button onclick="login()">ဝင်ပါ</button><button class="ghost" onclick="logout()">ထွက်ပါ</button>
+
+<h2>၃။ Video တင်ပါ</h2>
+<input id="title" placeholder="Video ခေါင်းစဉ် *"><input id="cat" placeholder="အမျိုးအစား (ဥပမာ ဟာသ)">
+<textarea id="desc" rows="2" placeholder="ဖော်ပြချက်"></textarea>
+<label>Video file ရွေးပါ (MP4)</label><input id="file" type="file" accept="video/*">
+<div class="note">ဒါမှမဟုတ်</div>
+<input id="url" placeholder="Video URL (MP4 / YouTube link)">
+<input id="thumb" placeholder="Thumbnail ပုံ URL (မထည့်လည်းရ)">
+<progress id="prog" value="0" max="100" style="display:none"></progress>
+<button onclick="upload()">⬆ Video တင်ပါ</button>
+
+<h2>တင်ထားသော Video များ</h2><div id="list"></div>
+
+<h2>Firebase Setup အဆင့်များ</h2>
+<div class="note">
+၁။ console.firebase.google.com မှာ project အသစ်ဆောက်ပါ<br>
+၂။ Web app (&lt;/&gt;) ထည့်ပြီး firebaseConfig copy ပါ<br>
+၃။ Build → Firestore Database → Create (production mode)<br>
+၄။ Build → Storage → Get started<br>
+၅။ Build → Authentication → Email/Password ဖွင့်ပြီး admin ဆောက်ပါ<br>
+၆။ Firestore Rules မှာ ဒါထည့်ပါ:<br><code>match /videos/{id} { allow read: if true; allow write: if request.auth != null; }</code><br>
+၇။ Storage Rules မှာ ဒါထည့်ပါ:<br><code>match /videos/{f} { allow read: if true; allow write: if request.auth != null; }</code><br>
+⚠️ Storage က Blaze (ကတ်ချိတ်) plan လိုနိုင်ပါတယ်။ မလိုချင်ရင် Video URL (YouTube/MP4 link) နဲ့ တင်လို့ရပါတယ် — Firestore ပဲ သုံးပါတယ်။
+</div></main>
+<script type="module">
+const $=id=>document.getElementById(id);let app,db,auth,storage,user=null;
+function parseCfg(t){t=t.trim();try{return JSON.parse(t)}catch(e){const o={};for(const k of['apiKey','authDomain','databaseURL','projectId','storageBucket','messagingSenderId','appId']){const m=t.match(new RegExp(k+'\\s*[:=]\\s*["\\\']([^"\\\']+)'));if(m)o[k]=m[1]}if(o.apiKey&&o.projectId)return o;throw e}}
+window.saveCfg=()=>{try{localStorage.setItem('fbCfg',JSON.stringify(parseCfg($('cfg').value)));location.reload()}catch(e){alert('Config မှားနေပါတယ်')}};
+window.shareLink=()=>{const c=localStorage.getItem('fbCfg');if(!c)return alert('အရင် Firebase ချိတ်ပါ');$('share').value=location.origin+location.pathname.replace(/admin\/?$/,'')+'#cfg='+encodeURIComponent(btoa(c));$('share').select();navigator.clipboard&&navigator.clipboard.writeText($('share').value);alert('Link copy ပြီးပါပြီ။ User ကို ဒီ link ပေးပါ။')};
+async function init(){const raw=localStorage.getItem('fbCfg');if(!raw)return;$('cfg').value=JSON.stringify(JSON.parse(raw),null,2);
+const{initializeApp}=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js');
+const F=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js');
+const A=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js');
+const S=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js');
+window._F=F;window._A=A;window._S=S;app=initializeApp(JSON.parse(raw));db=F.getFirestore(app);auth=A.getAuth(app);storage=S.getStorage(app);
+A.onAuthStateChanged(auth,u=>{user=u;$('status').textContent=u?('✅ Firebase ချိတ်ပြီး၊ Admin ဝင်ပြီး: '+u.email):'✅ Firebase ချိတ်ပြီးပါပြီ။ Video တင်ရန် Admin ဝင်ပါ။'});
+F.onSnapshot(F.query(F.collection(db,'videos'),F.orderBy('createdAt','desc')),s=>{$('list').innerHTML=s.docs.map(d=>{const v=d.data();return `<div class="item"><b>${v.title}</b><br><small>${v.category||''}</small><br><button onclick="del('${d.id}')">ဖျက်ပါ</button></div>`}).join('')||'Video မရှိသေးပါ'},e=>$('list').textContent=e.message)}
+window.login=async()=>{if(!auth)return alert('အရင် Firebase ချိတ်ပါ');try{await _A.signInWithEmailAndPassword(auth,$('email').value.trim(),$('pass').value)}catch(e){alert(e.message)}};
+window.logout=()=>auth&&_A.signOut(auth);
+window.del=async id=>{if(confirm('ဖျက်မှာလား?'))await _F.deleteDoc(_F.doc(db,'videos',id))};
+window.upload=async()=>{if(!db)return alert('အရင် Firebase ချိတ်ပါ');if(!user)return alert('အရင် Admin ဝင်ပါ');
+const title=$('title').value.trim();if(!title)return alert('ခေါင်းစဉ် ထည့်ပါ');let url=$('url').value.trim();const f=$('file').files[0];
+try{if(f){const ref=_S.ref(storage,'videos/'+Date.now()+'-'+f.name.replace(/[^\w.\-]/g,'_'));$('prog').style.display='block';
+await new Promise((res,rej)=>{const t=_S.uploadBytesResumable(ref,f);t.on('state_changed',s=>$('prog').value=s.bytesTransferred/s.totalBytes*100,rej,res)});url=await _S.getDownloadURL(ref)}
+if(!url)return alert('Video file ရွေးပါ ဒါမှမဟုတ် URL ထည့်ပါ');
+await _F.addDoc(_F.collection(db,'videos'),{title,category:$('cat').value.trim(),desc:$('desc').value.trim(),url,thumb:$('thumb').value.trim(),createdAt:_F.serverTimestamp()});
+alert('✅ Video တင်ပြီးပါပြီ။ User app မှာ ပေါ်ပါမယ်။');$('title').value=$('url').value=$('file').value='';$('prog').style.display='none'}catch(e){alert('မရပါ: '+e.message)}};
+init();if('serviceWorker'in navigator)navigator.serviceWorker.register('../sw.js');
+</script></body></html>
