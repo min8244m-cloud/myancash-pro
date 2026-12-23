@@ -1,0 +1,44 @@
+name: Build JUE Video APKs
+on:
+  push:
+    branches: [video-apps]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: video-apps
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+      - name: Install SDK packages
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.7'
+      - name: Build both APKs
+        working-directory: video-apps-android
+        run: gradle :admin:assembleDebug :user:assembleDebug --stacktrace 2>&1 | tee ../build.log; test ${PIPESTATUS[0]} -eq 0
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: JueVideo-build-log
+          path: build.log
+      - name: Publish Release
+        if: github.ref == 'refs/heads/video-apps'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: jue-video-v1.0.${{ github.run_number }}
+          name: JUE Video v1.0.${{ github.run_number }}
+          files: |
+            video-apps-android/admin/build/outputs/apk/debug/admin-debug.apk
+            video-apps-android/user/build/outputs/apk/debug/user-debug.apk

@@ -1,0 +1,11 @@
+plugins { id 'com.android.application' }
+android {
+ namespace 'com.jue.video.admin'; compileSdk 34
+ defaultConfig { applicationId 'com.jue.video.admin'; minSdk 24; targetSdk 34; versionCode 1; versionName '1.0' }
+ signingConfigs { stable {
+   def ks=new File(rootDir,'juevideo.p12')
+   if(!ks.exists()){ ks.bytes=java.util.Base64.decoder.decode(new File(rootDir,'keystore.b64').text.replaceAll(/\s/,'')) }
+   storeFile ks; storePassword 'juevideo2026'; keyAlias 'juevideo'; keyPassword 'juevideo2026'; storeType 'PKCS12' } }
+ buildTypes { debug { signingConfig signingConfigs.stable } release { minifyEnabled false; signingConfig signingConfigs.stable } }
+ compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17; encoding 'UTF-8' }
+}
