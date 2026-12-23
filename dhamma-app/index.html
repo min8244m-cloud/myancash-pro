@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3d0a12">
+<title>ဓမ္မအလင်း — ဒေါက်တာ နန္ဒမာလာဘိဝံသ တရားတော်များ</title>
+<meta name="description" content="ဒေါက်တာ နန္ဒမာလာဘိဝံသ ဆရာတော်၏ မထေရ်မြတ်တို့၏ အမှတ်တရ စကားများ တရားတော်များ နားထောင်ရန်">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#1c0509; --bg2:#2b0810; --card:#38101a; --card2:#471624;
+  --gold:#e8b94a; --gold2:#f6d789; --cream:#fdf3dd; --muted:#d9bfae;
+  --line:rgba(232,185,74,.22); --radius:20px;
+  --shadow:0 18px 40px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--cream);
+  font-family:"Noto Sans Myanmar","Pyidaungsu","Myanmar Text",system-ui,sans-serif;
+  background:
+    radial-gradient(900px 500px at 80% -10%, rgba(232,185,74,.20), transparent 60%),
+    radial-gradient(700px 500px at -10% 20%, rgba(140,30,50,.35), transparent 60%),
+    linear-gradient(180deg,var(--bg2),var(--bg) 55%);
+  min-height:100vh; padding-bottom:118px; line-height:1.65;
+}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;text-align:center;padding:44px 20px 30px;
+  background:linear-gradient(160deg,#571222,#3d0a12 55%,#26060d);
+  border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(420px 220px at 50% 0%,rgba(246,215,137,.28),transparent 70%)}
+.hero>*{position:relative}
+.lotus{width:92px;height:92px;margin:0 auto 6px;filter:drop-shadow(0 8px 22px rgba(232,185,74,.45));
+  animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.hero h1{margin:2px 0 2px;font-size:clamp(34px,8vw,52px);letter-spacing:.5px;
+  background:linear-gradient(180deg,#fff3d0,var(--gold) 70%,#b9832a);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .teacher{font-size:clamp(17px,4.4vw,22px);color:var(--gold2);margin:0}
+.hero .series{color:var(--muted);margin:4px 0 0;font-size:15px}
+.stats{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.stat{background:rgba(255,243,208,.07);border:1px solid var(--line);border-radius:14px;
+  padding:8px 18px;min-width:104px}
+.stat b{display:block;font-size:21px;color:var(--gold2);line-height:1.3}
+.stat span{font-size:12.5px;color:var(--muted)}
+/* ---------- Search & chips ---------- */
+.searchbar{position:sticky;top:0;z-index:30;padding:14px 0 10px;
+  background:linear-gradient(180deg,rgba(28,5,9,.96),rgba(28,5,9,.88));backdrop-filter:blur(8px)}
+.search{display:flex;align-items:center;gap:10px;background:var(--card);
+  border:1px solid var(--line);border-radius:999px;padding:4px 8px 4px 18px;box-shadow:var(--shadow)}
+.search svg{flex:0 0 auto;opacity:.85}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--cream);
+  font:inherit;font-size:16.5px;padding:11px 0;min-width:0}
+.search input::placeholder{color:#b98f7c}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:rgba(255,243,208,.05);
+  color:var(--cream);border-radius:999px;padding:8px 16px;font:inherit;font-size:14.5px;cursor:pointer;
+  transition:.2s}
+.chip.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#3d0a12;font-weight:700;border-color:transparent}
+/* ---------- Continue / list ---------- */
+.section-title{font-size:19px;margin:22px 4px 10px;color:var(--gold2);display:flex;align-items:center;gap:10px}
+.section-title::after{content:"";flex:1;height:1px;background:var(--line)}
+.continue-card{display:flex;gap:14px;align-items:center;width:100%;text-align:left;cursor:pointer;
+  background:linear-gradient(135deg,#5c1626,#3d0a12);border:1px solid var(--line);
+  border-radius:var(--radius);padding:16px;color:var(--cream);font:inherit;box-shadow:var(--shadow)}
+.continue-card .play-badge{width:54px;height:54px}
+.continue-card small{color:var(--muted);display:block}
+.continue-card b{font-size:16.5px}
+.progress-line{height:6px;background:rgba(255,243,208,.15);border-radius:99px;margin-top:8px;overflow:hidden}
+.progress-line i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:99px}
+.list{display:grid;gap:12px;margin-top:6px}
+@media(min-width:640px){.list{grid-template-columns:1fr 1fr}}
+.card{display:flex;gap:13px;align-items:center;background:linear-gradient(160deg,var(--card2),var(--card));
+  border:1px solid rgba(232,185,74,.14);border-radius:var(--radius);padding:14px;
+  cursor:pointer;transition:transform .18s,border-color .18s;animation:rise .45s both}
+.card:hover{transform:translateY(-2px);border-color:var(--line)}
+.card.playing{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),var(--shadow)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ep{flex:0 0 auto;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;
+  background:radial-gradient(circle at 30% 25%,#7a1f33,#420d18);border:1px solid var(--line);
+  color:var(--gold2);font-weight:700;font-size:19px;text-align:center;line-height:1.15}
+.ep small{display:block;font-size:10.5px;color:var(--muted);font-weight:400}
+.card .meta{flex:1;min-width:0}
+.card .meta b{display:block;font-size:16px;line-height:1.55}
+.card .meta span{color:var(--muted);font-size:13.5px}
+.icon-btn{flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(255,243,208,.06);color:var(--gold2);cursor:pointer;display:grid;place-items:center;font-size:18px}
+.icon-btn.fav{color:#ff7d9c;border-color:rgba(255,125,156,.5)}
+.play-badge{flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(180deg,var(--gold2),var(--gold));color:#3d0a12;box-shadow:0 8px 18px rgba(232,185,74,.35)}
+.empty{text-align:center;color:var(--muted);padding:44px 10px;font-size:16px}
+footer{margin:36px 0 8px;text-align:center;color:var(--muted);font-size:14px}
+footer a{color:var(--gold2)}
+/* ---------- Mini player ---------- */
+.mini{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:50;
+  max-width:840px;margin:0 auto;display:none;align-items:center;gap:12px;cursor:pointer;
+  background:linear-gradient(135deg,#5c1626,#2b0810);border:1px solid var(--gold);
+  border-radius:20px;padding:10px 14px;box-shadow:var(--shadow)}
+.mini.show{display:flex;animation:rise .3s both}
+.mini .meta{flex:1;min-width:0}
+.mini .meta b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.mini .meta span{color:var(--muted);font-size:12.5px}
+.mini .bar{position:absolute;left:14px;right:14px;bottom:5px;height:3px;border-radius:99px;background:rgba(255,243,208,.18)}
+.mini .bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:99px}
+/* ---------- Full player ---------- */
+.sheet{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;overflow-y:auto;
+  background:radial-gradient(700px 420px at 50% -5%,rgba(232,185,74,.25),transparent 65%),
+             linear-gradient(180deg,#4a0f1d,#1c0509 60%);padding:18px 20px calc(26px + env(safe-area-inset-bottom))}
+.sheet.open{display:flex;animation:rise .35s both}
+.sheet .top{display:flex;justify-content:space-between;align-items:center;max-width:640px;width:100%;margin:0 auto}
+.sheet .art{width:min(300px,72vw);aspect-ratio:1;margin:22px auto 8px;border-radius:34px;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 32%,#8c2740,#420d18 72%);border:1px solid var(--line);box-shadow:var(--shadow)}
+.sheet .art svg{width:58%}
+.sheet h2{text-align:center;font-size:clamp(21px,5.6vw,28px);margin:14px auto 2px;max-width:640px;line-height:1.6}
+.sheet .sub{text-align:center;color:var(--muted);margin:0}
+.seekwrap{max-width:640px;width:100%;margin:26px auto 0}
+input[type=range]{width:100%;accent-color:var(--gold);height:34px;cursor:pointer}
+.times{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-top:-4px}
+.controls{display:flex;align-items:center;justify-content:center;gap:22px;margin:16px 0 6px}
+.ctrl{width:58px;height:58px;border-radius:50%;border:1px solid var(--line);cursor:pointer;
+  background:rgba(255,243,208,.07);color:var(--gold2);display:grid;place-items:center}
+.ctrl.main{width:84px;height:84px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#3d0a12;
+  box-shadow:0 14px 30px rgba(232,185,74,.4);border:0}
+.options{max-width:640px;width:100%;margin:20px auto 0;display:grid;gap:12px}
+.opt-row{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:rgba(255,243,208,.05);border:1px solid rgba(232,185,74,.14);border-radius:16px;padding:12px 16px}
+.opt-row span{font-size:15px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.seg button{border:1px solid var(--line);background:none;color:var(--cream);border-radius:999px;
+  padding:6px 13px;font:inherit;font-size:13.5px;cursor:pointer}
+.seg button.on{background:var(--gold);color:#3d0a12;font-weight:700;border-color:transparent}
+.switch{position:relative;width:54px;height:30px;flex:0 0 auto}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2}
+.switch i{position:absolute;inset:0;border-radius:99px;background:rgba(255,243,208,.18);transition:.2s}
+.switch i::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;
+  background:var(--cream);transition:.2s}
+.switch input:checked + i{background:var(--gold)}
+.switch input:checked + i::after{transform:translateX(24px);background:#3d0a12}
+.src-link{display:block;text-align:center;margin:18px auto 0;color:var(--gold2);font-size:15px}
+.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(20px);z-index:80;
+  background:#fdf3dd;color:#3d0a12;border-radius:999px;padding:10px 20px;font-size:14.5px;font-weight:600;
+  opacity:0;pointer-events:none;transition:.3s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="lotus" viewBox="0 0 100 100" aria-hidden="true">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6d789"/><stop offset="1" stop-color="#c98f2b"/></linearGradient></defs>
+    <path fill="url(#g)" d="M50 12 C58 26 58 40 50 52 C42 40 42 26 50 12Z"/>
+    <path fill="url(#g)" opacity=".85" d="M26 26 C40 32 47 42 47 55 C34 52 27 41 26 26Z"/>
+    <path fill="url(#g)" opacity=".85" d="M74 26 C60 32 53 42 53 55 C66 52 73 41 74 26Z"/>
+    <path fill="url(#g)" opacity=".65" d="M10 48 C24 48 36 54 43 64 C29 66 17 60 10 48Z"/>
+    <path fill="url(#g)" opacity=".65" d="M90 48 C76 48 64 54 57 64 C71 66 83 60 90 48Z"/>
+    <path fill="url(#g)" d="M22 72 C36 82 64 82 78 72 C72 86 60 92 50 92 C40 92 28 86 22 72Z"/>
+  </svg>
+  <h1>ဓမ္မအလင်း</h1>
+  <p class="teacher">ဒေါက်တာ နန္ဒမာလာဘိဝံသ ဆရာတော်</p>
+  <p class="series">မထေရ်မြတ်တို့၏ အမှတ်တရ စကားများ</p>
+  <div class="stats">
+    <div class="stat"><b id="statCount">–</b><span>တရားတော် အပိုင်း</span></div>
+    <div class="stat"><b>၂၀၁၇–၂၀၁၉</b><span>ဟောကြားသည့် ခုနှစ်</span></div>
+    <div class="stat"><b>အခမဲ့</b><span>နားထောင်ရန်</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="searchbar">
+    <label class="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e8b94a" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="အပိုင်းနံပါတ် သို့မဟုတ် ရက်စွဲ ရှာပါ… (ဥပမာ ၅၀)">
+    </label>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div id="continueBox"></div>
+  <h2 class="section-title" id="listTitle">တရားတော်များ</h2>
+  <div class="list" id="list"></div>
+  <div class="empty" id="empty" hidden>ရှာမတွေ့ပါ။ အပိုင်းနံပါတ် ပြောင်းရှာကြည့်ပါ။ 🙏</div>
+
+  <footer>
+    <p>အသံဖိုင်များကို မူရင်း <a href="http://www.dhammadownload.com/Dr-Nandamalabhivamsa-mp3-myanmar-category.htm" target="_blank" rel="noopener">dhammadownload.com</a> မှ တိုက်ရိုက် ထုတ်လွှင့်ထားပါသည်။<br>
+    ဓမ္မဒါနအဖြစ် မျှဝေပေးသော မူရင်းအရင်းအမြစ်အား ကျေးဇူးတင်ပါသည်။ 🙏</p>
+  </footer>
+</div>
+
+<!-- Mini player -->
+<div class="mini" id="mini" role="button" aria-label="Player ဖွင့်ရန်">
+  <span class="play-badge" id="miniPlay"></span>
+  <div class="meta"><b id="miniTitle"></b><span id="miniSub"></span></div>
+  <button class="icon-btn" id="miniNext" aria-label="နောက်တစ်ပိုင်း">⏭</button>
+  <div class="bar"><i id="miniBar"></i></div>
+</div>
+
+<!-- Full player -->
+<section class="sheet" id="sheet" aria-label="တရားနားထောင်ရန်">
+  <div class="top">
+    <button class="icon-btn" id="closeSheet" aria-label="ပိတ်ရန်">⌄</button>
+    <span style="color:var(--gold2)">ဓမ္မအလင်း 🙏</span>
+    <button class="icon-btn" id="sheetFav" aria-label="အကြိုက်ဆုံး">♡</button>
+  </div>
+  <div class="art">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <path fill="#f6d789" d="M50 12 C58 26 58 40 50 52 C42 40 42 26 50 12Z"/>
+      <path fill="#e8b94a" opacity=".85" d="M26 26 C40 32 47 42 47 55 C34 52 27 41 26 26Z"/>
+      <path fill="#e8b94a" opacity=".85" d="M74 26 C60 32 53 42 53 55 C66 52 73 41 74 26Z"/>
+      <path fill="#c98f2b" opacity=".7" d="M10 48 C24 48 36 54 43 64 C29 66 17 60 10 48Z"/>
+      <path fill="#c98f2b" opacity=".7" d="M90 48 C76 48 64 54 57 64 C71 66 83 60 90 48Z"/>
+      <path fill="#f6d789" d="M22 72 C36 82 64 82 78 72 C72 86 60 92 50 92 C40 92 28 86 22 72Z"/>
+    </svg>
+  </div>
+  <h2 id="sheetTitle"></h2>
+  <p class="sub" id="sheetSub"></p>
+
+  <div class="seekwrap">
+    <input type="range" id="seek" min="0" max="1000" value="0" aria-label="အချိန် ရွှေ့ရန်">
+    <div class="times"><span id="cur">၀:၀၀</span><span id="dur">၀:၀၀</span></div>
+  </div>
+
+  <div class="controls">
+    <button class="ctrl" id="prevBtn" aria-label="ရှေ့တစ်ပိုင်း">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button>
+    <button class="ctrl main" id="playBtn" aria-label="ဖွင့်/ရပ်"></button>
+    <button class="ctrl" id="nextBtn" aria-label="နောက်တစ်ပိုင်း">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button>
+  </div>
+
+  <div class="options">
+    <div class="opt-row"><span>⏩ အမြန်နှုန်း</span>
+      <div class="seg" id="speedSeg">
+        <button data-v="0.75">၀.၇၅×</button><button data-v="1" class="on">၁×</button>
+        <button data-v="1.25">၁.၂၅×</button><button data-v="1.5">၁.၅×</button>
+      </div></div>
+    <div class="opt-row"><span>🌙 အိပ်ချိန် timer</span>
+      <div class="seg" id="sleepSeg">
+        <button data-v="0" class="on">ပိတ်</button><button data-v="15">၁၅ မိနစ်</button>
+        <button data-v="30">၃၀ မိနစ်</button><button data-v="60">၆၀ မိနစ်</button>
+      </div></div>
+    <div class="opt-row"><span>🔁 ပြီးရင် နောက်တစ်ပိုင်း အလိုအလျောက်</span>
+      <label class="switch"><input type="checkbox" id="autoNext" checked><i></i></label></div>
+  </div>
+
+  <a class="src-link" id="srcLink" href="#" target="_blank" rel="noopener">⬇ မူရင်းအသံဖိုင် (dhammadownload.com)</a>
+</section>
+
+<div class="toast" id="toast"></div>
+<audio id="audio" preload="metadata"></audio>
+
+<script>
+"use strict";
+/* Catalogue extracted from dhammadownload.com category page (user-supplied link).
+   Audio streams directly from the original site; nothing is re-hosted. */
+const EPISODES = [
+[43,"26-10-2017"],[44,"27-10-2017"],[45,"28-10-2017"],[46,"29-10-2017"],[48,"31-10-2017"],
+[49,"04-11-2017"],[50,"08-11-2017"],[53,"18-11-2017"],[54,"11-12-2017"],[55,"12-12-2017"],
+[56,"13-12-2017"],[57,"14-12-2017"],[58,"15-12-2017"],[59,"16-12-2017"],[60,"18-12-2017"],
+[61,"18-12-2017"],[62,"20-12-2017"],[63,"21-12-2017"],[64,"22-12-2017"],[65,"23-12-2017"],
+[66,"24-12-2017"],[67,"26-12-2017"],[68,"27-12-2017"],[69,"28-12-2017"],[70,"31-12-2017"],
+[71,"02-01-2018"],[72,"17-03-2018"],[73,"31-03-2018"],[74,"23-04-2018"],[75,"25-04-2018"],
+[76,"07-06-2018"],[77,"08-06-2018"],[78,"09-06-2018"],[79,"10-06-2018"],[80,"11-06-2018"],
+[81,"12-06-2018"],[82,"13-06-2018"],[83,"14-06-2018"],[84,"15-06-2018"],[86,"24-06-2018"],
+[87,"25-06-2018"],[88,"07-07-2018"],[90,"14-07-2018"],[91,"23-08-2018"],[92,"24-08-2018"],
+[93,"25-08-2018"],[94,"28-08-2018"],[95,"01-09-2018"],[96,"02-09-2018"],[97,"04-09-2018"],
+[98,"04-09-2018"],[99,"05-09-2018"],[100,"07-09-2018"],[101,"09-09-2018"],[102,"12-09-2018"],
+[103,"15-09-2018"],[104,"16-09-2018"],[107,"20-09-2018"],[108,"21-09-2018"],[109,"13-10-2018"],
+[110,"20-10-2018"],[111,"21-10-2018"],[112,"22-10-2018"],[113,"06-11-2018"],[114,"11-11-2018"],
+[115,"12-11-2018"],[116,"13-11-2018"],[117,"15-11-2018"],[118,"17-11-2018"],[119,"23-11-2018"],
+[120,"24-11-2018"],[121,"25-11-2018"],[122,"26-11-2018"],[123,"27-11-2018"],[124,"27-11-2018"],
+[126,"27-11-2018"],[127,"07-01-2019"],[129,"10-01-2019"],[130,"11-01-2019"],[131,"12-01-2019"],
+[132,"13-01-2019"],[134,"16-01-2019"],[135,"19-01-2019"],[136,"20-01-2019"],[137,"27-01-2019"],
+[138,"28-01-2019"],[139,"29-01-2019"],[140,"30-01-2019"],[141,"30-01-2019"],[142,"05-02-2019"],
+[143,"30-01-2019"],[144,"09-02-2019"],[145,"12-08-2019"],[146,"15-08-2019"],[147,"16-08-2019"],
+[148,"21-08-2019"],[149,"23-08-2019"],[150,"24-08-2019"],[151,"25-08-2019"],[152,"26-08-2019"],
+[153,"27-08-2019"],[154,"29-08-2019"],[155,"30-08-2019"],[156,"31-08-2019"],[157,"01-09-2019"],
+[158,"02-09-2019"],[159,"14-09-2019"],[160,"16-09-2019"],[161,"16-09-2019"],[162,"17-09-2019"],
+[164,"19-09-2019"],[165,"20-09-2019"]
+];
+const SERIES = "မထေရ်မြတ်တို့၏ အမှတ်တရ စကားများ";
+const mm = n => String(n).replace(/\d/g, d => "၀၁၂၃၄၅၆၇၈၉"[d]);
+const TRACKS = EPISODES.map(([ep, date]) => ({
+  ep, date, year: date.slice(6),
+  title: SERIES + " အပိုင်း (" + mm(ep) + ")",
+  url: "https://dhammadownload.com/MP3Library/Dr-Nandamalabhivamsa/" +
+       (ep >= 145 ? "Facebook" : "facebook") +
+       "/2020-6/Dr-Nandamalabhivamsa-MaHtayMyat" + ep + ".mp3"
+}));
+
+const $ = id => document.getElementById(id);
+const audio = $("audio");
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem("dhamma-" + k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem("dhamma-" + k, JSON.stringify(v)); }catch(e){} }
+};
+let favs = new Set(store.get("favs", []));
+let recent = store.get("recent", []);           // episode numbers, newest first
+let positions = store.get("pos", {});           // ep -> seconds
+let filter = "all", query = "", current = null, sleepTimer = null;
+
+$("statCount").textContent = mm(TRACKS.length);
+
+/* ---------- Chips ---------- */
+const CHIPS = [["all","🙏 အားလုံး"],["fav","❤️ အကြိုက်ဆုံး"],["recent","🕘 နောက်ဆုံးနားထောင်ခဲ့"],
+               ["2017","၂၀၁၇"],["2018","၂၀၁၈"],["2019","၂၀၁၉"]];
+$("chips").innerHTML = CHIPS.map(([v,l]) =>
+  `<button class="chip${v==="all"?" on":""}" data-v="${v}">${l}</button>`).join("");
+$("chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if(!b) return;
+  filter = b.dataset.v;
+  document.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c === b));
+  render();
+});
+$("q").addEventListener("input", e => { query = e.target.value.trim(); render(); });
+
+function visibleTracks(){
+  let list = TRACKS;
+  if(filter === "fav") list = list.filter(t => favs.has(t.ep));
+  else if(filter === "recent") list = recent.map(ep => TRACKS.find(t => t.ep === ep)).filter(Boolean);
+  else if(/^\d{4}$/.test(filter)) list = list.filter(t => t.year === filter);
+  if(query){
+    const q = query.replace(/[၀-၉]/g, d => "၀၁၂၃၄၅၆၇၈၉".indexOf(d));
+    list = list.filter(t => String(t.ep).includes(q) || t.date.includes(q) || t.title.includes(query));
+  }
+  return list;
+}
+
+function render(){
+  const list = visibleTracks();
+  $("listTitle").textContent =
+    filter === "fav" ? "❤️ အကြိုက်ဆုံး တရားတော်များ" :
+    filter === "recent" ? "🕘 နောက်ဆုံးနားထောင်ခဲ့သည်များ" :
+    /^\d{4}$/.test(filter) ? mm(filter) + " ခုနှစ် တရားတော်များ" : "တရားတော်များ";
+  $("empty").hidden = list.length > 0;
+  $("list").innerHTML = list.map((t,i) => `
+    <article class="card${current && current.ep === t.ep ? " playing" : ""}" data-ep="${t.ep}" style="animation-delay:${Math.min(i,14)*35}ms">
+      <div class="ep"><div>${mm(t.ep)}<small>အပိုင်း</small></div></div>
+      <div class="meta"><b>${t.title}</b><span>📅 ${mm(t.date)} · ဒေါက်တာ နန္ဒမာလာဘိဝံသ</span></div>
+      <button class="icon-btn${favs.has(t.ep) ? " fav" : ""}" data-fav="${t.ep}" aria-label="အကြိုက်ဆုံး">${favs.has(t.ep) ? "♥" : "♡"}</button>
+      <span class="play-badge">${current && current.ep === t.ep && !audio.paused ? pauseSvg(20) : playSvg(20)}</span>
+    </article>`).join("");
+  renderContinue();
+}
+function playSvg(s){ return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>`; }
+function pauseSvg(s){ return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>`; }
+
+function renderContinue(){
+  const ep = recent[0], t = TRACKS.find(x => x.ep === ep), pos = positions[ep] || 0;
+  if(!t || pos < 20 || (current && current.ep === ep)){ $("continueBox").innerHTML = ""; return; }
+  $("continueBox").innerHTML = `
+    <h2 class="section-title">▶ ဆက်နားထောင်ရန်</h2>
+    <button class="continue-card" id="continueBtn">
+      <span class="play-badge">${playSvg(24)}</span>
+      <span style="flex:1;min-width:0"><small>နောက်ဆုံးရပ်ခဲ့သည့်နေရာ ${fmt(pos)} မှ ဆက်ဖွင့်မည်</small>
+      <b>${t.title}</b>
+      <span class="progress-line"><i style="width:${Math.min(96, pos / 36)}%"></i></span></span>
+    </button>`;
+  $("continueBtn").onclick = () => playTrack(t, true);
+}
+
+$("list").addEventListener("click", e => {
+  const favBtn = e.target.closest("[data-fav]");
+  if(favBtn){
+    const ep = +favBtn.dataset.fav;
+    favs.has(ep) ? favs.delete(ep) : favs.add(ep);
+    store.set("favs", [...favs]); render(); syncSheetFav();
+    toast(favs.has(ep) ? "❤️ အကြိုက်ဆုံးထဲ ထည့်ပြီးပါပြီ" : "အကြိုက်ဆုံးမှ ဖယ်ပြီးပါပြီ");
+    return;
+  }
+  const card = e.target.closest(".card"); if(!card) return;
+  const t = TRACKS.find(x => x.ep === +card.dataset.ep);
+  if(current && current.ep === t.ep){ togglePlay(); openSheet(); }
+  else playTrack(t, true);
+});
+
+/* ---------- Player ---------- */
+function playTrack(t, open){
+  current = t;
+  audio.src = t.url;
+  audio.playbackRate = +document.querySelector("#speedSeg .on").dataset.v;
+  const resume = positions[t.ep] || 0;
+  audio.addEventListener("loadedmetadata", function once(){
+    audio.removeEventListener("loadedmetadata", once);
+    if(resume > 15 && resume < audio.duration - 20) audio.currentTime = resume;
+  });
+  audio.play().catch(() => toast("အသံဖိုင် ဖွင့်၍မရပါ။ အင်တာနက် စစ်ကြည့်ပါ။"));
+  recent = [t.ep, ...recent.filter(x => x !== t.ep)].slice(0, 30);
+  store.set("recent", recent);
+  syncPlayer(); render();
+  if(open) openSheet();
+  if("mediaSession" in navigator){
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: t.title, artist: "ဒေါက်တာ နန္ဒမာလာဘိဝံသ", album: "ဓမ္မအလင်း" });
+    navigator.mediaSession.setActionHandler("play", () => audio.play());
+    navigator.mediaSession.setActionHandler("pause", () => audio.pause());
+    navigator.mediaSession.setActionHandler("nexttrack", () => step(1));
+    navigator.mediaSession.setActionHandler("previoustrack", () => step(-1));
+  }
+}
+function togglePlay(){
+  if(!current){ playTrack(TRACKS[0], true); return; }
+  audio.paused ? audio.play().catch(()=>{}) : audio.pause();
+}
+function step(dir){
+  if(!current) return;
+  const i = TRACKS.findIndex(t => t.ep === current.ep);
+  const n = TRACKS[i + dir];
+  if(n) playTrack(n, $("sheet").classList.contains("open"));
+  else toast(dir > 0 ? "နောက်ဆုံးအပိုင်း ရောက်ပါပြီ 🙏" : "ပထမဆုံးအပိုင်း ဖြစ်ပါသည် 🙏");
+}
+function syncPlayer(){
+  if(!current) return;
+  $("mini").classList.add("show");
+  $("miniTitle").textContent = current.title;
+  $("miniSub").textContent = "ဒေါက်တာ နန္ဒမာလာဘိဝံသ · " + mm(current.date);
+  $("sheetTitle").textContent = current.title;
+  $("sheetSub").textContent = "ဒေါက်တာ နန္ဒမာလာဘိဝံသ ဆရာတော် · 📅 " + mm(current.date);
+  $("srcLink").href = current.url;
+  syncSheetFav(); syncPlayIcons();
+}
+function syncSheetFav(){
+  if(!current) return;
+  const on = favs.has(current.ep);
+  $("sheetFav").textContent = on ? "♥" : "♡";
+  $("sheetFav").classList.toggle("fav", on);
+}
+function syncPlayIcons(){
+  const playing = current && !audio.paused;
+  $("playBtn").innerHTML = playing ? pauseSvg(36) : playSvg(36);
+  $("miniPlay").innerHTML = playing ? pauseSvg(20) : playSvg(20);
+}
+function openSheet(){ $("sheet").classList.add("open"); document.body.style.overflow = "hidden"; }
+function closeSheet(){ $("sheet").classList.remove("open"); document.body.style.overflow = ""; }
+
+$("mini").addEventListener("click", e => {
+  if(e.target.closest("#miniNext")){ step(1); return; }
+  if(e.target.closest("#miniPlay")){ togglePlay(); return; }
+  openSheet();
+});
+$("closeSheet").onclick = closeSheet;
+$("playBtn").onclick = togglePlay;
+$("nextBtn").onclick = () => step(1);
+$("prevBtn").onclick = () => step(-1);
+$("sheetFav").onclick = () => {
+  if(!current) return;
+  favs.has(current.ep) ? favs.delete(current.ep) : favs.add(current.ep);
+  store.set("favs", [...favs]); syncSheetFav(); render();
+};
+
+function fmt(s){
+  if(!isFinite(s) || s < 0) s = 0;
+  const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = Math.floor(s % 60);
+  return mm((h ? h + ":" : "") + String(m).padStart(h ? 2 : 1, "0") + ":" + String(x).padStart(2, "0"));
+}
+let lastSave = 0;
+audio.addEventListener("timeupdate", () => {
+  if(!current) return;
+  const d = audio.duration || 0, c = audio.currentTime || 0;
+  $("cur").textContent = fmt(c); $("dur").textContent = fmt(d);
+  if(d) $("seek").value = Math.round(c / d * 1000);
+  $("miniBar").style.width = d ? (c / d * 100) + "%" : "0";
+  if(Date.now() - lastSave > 5000){
+    lastSave = Date.now(); positions[current.ep] = Math.floor(c); store.set("pos", positions);
+  }
+});
+audio.addEventListener("play", () => { syncPlayIcons(); render(); });
+audio.addEventListener("pause", () => {
+  syncPlayIcons(); render();
+  if(current){ positions[current.ep] = Math.floor(audio.currentTime || 0); store.set("pos", positions); }
+});
+audio.addEventListener("ended", () => {
+  if(current){ delete positions[current.ep]; store.set("pos", positions); }
+  if($("autoNext").checked) step(1); else syncPlayIcons();
+});
+audio.addEventListener("error", () => { if(current) toast("အသံဖိုင် ဖွင့်၍မရပါ။ မူရင်း link ကို စမ်းကြည့်ပါ။"); });
+$("seek").addEventListener("input", e => {
+  if(audio.duration) audio.currentTime = e.target.value / 1000 * audio.duration;
+});
+
+/* speed / sleep */
+$("speedSeg").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  document.querySelectorAll("#speedSeg button").forEach(x => x.classList.toggle("on", x === b));
+  audio.playbackRate = +b.dataset.v;
+});
+$("sleepSeg").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  document.querySelectorAll("#sleepSeg button").forEach(x => x.classList.toggle("on", x === b));
+  clearTimeout(sleepTimer);
+  const mins = +b.dataset.v;
+  if(mins){
+    sleepTimer = setTimeout(() => { audio.pause(); toast("🌙 အိပ်ချိန် timer ပြည့်လို့ ရပ်လိုက်ပါပြီ"); }, mins * 60000);
+    toast("🌙 " + mm(mins) + " မိနစ်ကြာရင် အလိုအလျောက် ရပ်ပါမယ်");
+  }
+});
+
+let toastTimer;
+function toast(msg){
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+render();
+if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
